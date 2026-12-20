@@ -36,7 +36,13 @@ internal sealed class BestSecretTransaction(NpgsqlConnection connection, NpgsqlT
     public async ValueTask DisposeAsync()
     {
         // Disposing an uncommitted transaction rolls it back.
-        await transaction.DisposeAsync();
-        await connection.DisposeAsync();
+        try
+        {
+            await transaction.DisposeAsync();
+        }
+        finally
+        {
+            await connection.DisposeAsync();
+        }
     }
 }

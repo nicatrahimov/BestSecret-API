@@ -41,6 +41,7 @@ public sealed class Startup(IHostEnvironment environment)
         var config = app.ApplicationServices.GetRequiredService<IBestSecretConfiguration>();
 
         app.UseExceptionHandler();
+        app.UseStatusCodePages();
         app.UseRouting();
 
         app.UseEndpoints(endpoints =>
