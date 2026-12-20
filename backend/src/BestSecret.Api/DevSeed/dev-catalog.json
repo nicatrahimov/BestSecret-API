@@ -1,0 +1,1050 @@
+{
+  "categories": [
+    {
+      "key": "perfumes",
+      "parentKey": null,
+      "nameAz": "Ətirlər",
+      "nameEn": "Perfumes"
+    },
+    {
+      "key": "cosmetics",
+      "parentKey": null,
+      "nameAz": "Kosmetika",
+      "nameEn": "Cosmetics"
+    },
+    {
+      "key": "skincare",
+      "parentKey": null,
+      "nameAz": "Dəriyə qulluq",
+      "nameEn": "Skincare"
+    },
+    {
+      "key": "makeup",
+      "parentKey": null,
+      "nameAz": "Makiyaj",
+      "nameEn": "Makeup"
+    },
+    {
+      "key": "makeup-lips",
+      "parentKey": "makeup",
+      "nameAz": "Dodaqlar",
+      "nameEn": "Lips"
+    },
+    {
+      "key": "makeup-face",
+      "parentKey": "makeup",
+      "nameAz": "Üz",
+      "nameEn": "Face"
+    },
+    {
+      "key": "body-care",
+      "parentKey": null,
+      "nameAz": "Bədənə qulluq",
+      "nameEn": "Body Care"
+    },
+    {
+      "key": "hair-care",
+      "parentKey": null,
+      "nameAz": "Saça qulluq",
+      "nameEn": "Hair Care"
+    },
+    {
+      "key": "gift-sets",
+      "parentKey": null,
+      "nameAz": "Hədiyyə dəstləri",
+      "nameEn": "Gift Sets"
+    },
+    {
+      "key": "accessories",
+      "parentKey": null,
+      "nameAz": "Aksesuarlar",
+      "nameEn": "Accessories"
+    }
+  ],
+  "products": [
+    {
+      "externalRef": "poc:p01",
+      "brand": "Dior",
+      "nameAz": "Sauvage Eau de Parfum",
+      "nameEn": "Sauvage Eau de Parfum",
+      "descriptionAz": "Kalabriya berqamotu, ambroksan və dumanlı vanil izi üzərində qurulmuş parlaq, cəsur kompozisiya.",
+      "descriptionEn": "A radiant, raw composition built on Calabrian bergamot, ambroxan and a smoky vanilla trail.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1608528577891-eb055944f2e7?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1610461888750-10bfc601b874?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "60 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 235,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 310,
+          "salePrice": 265,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p02",
+      "brand": "Chanel",
+      "nameAz": "Bleu de Chanel Eau de Parfum",
+      "nameEn": "Bleu de Chanel Eau de Parfum",
+      "descriptionAz": "Sitrus təravəti, sidr və səndəl ağacı notları ilə aromatik-odunsu ətir — özünəinamlı və zamansız.",
+      "descriptionEn": "An aromatic woody fragrance of citrus freshness, cedar and sandalwood — confident and timeless.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "50 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 245,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 330,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p03",
+      "brand": "Giorgio Armani",
+      "nameAz": "Acqua di Giò Parfum",
+      "nameEn": "Acqua di Giò Parfum",
+      "descriptionAz": "Dəniz notları adaçayı və paçuli ilə birləşərək klassik ətrin intensiv, mineral təfsirini yaradır.",
+      "descriptionEn": "Marine notes meet clary sage and patchouli in an intense, mineral interpretation of the classic.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1619994403073-2cec844b8e63?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "75 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 260,
+          "salePrice": 219,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p04",
+      "brand": "Parfums de Marly",
+      "nameAz": "Althaïr Eau de Parfum",
+      "nameEn": "Althaïr Eau de Parfum",
+      "descriptionAz": "Burbon vanili, portağal çiçəyi və pralin odunsu kəhrəba notları ilə — isti və cazibədar.",
+      "descriptionEn": "Bourbon vanilla, orange blossom and praline wrapped in woody amber — warm and magnetic.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "125 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 520,
+          "salePrice": 459,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p05",
+      "brand": "Tom Ford",
+      "nameAz": "Tobacco Vanille Eau de Parfum",
+      "nameEn": "Tobacco Vanille Eau de Parfum",
+      "descriptionAz": "Tütün yarpağı, vanil, kakao və quru meyvələrin dəbdəbəli harmoniyası — zəngin, müasir və uniseks.",
+      "descriptionEn": "An opulent blend of tobacco leaf, vanilla, cocoa and dried fruits — rich, modern and unisex.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "men",
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1622618991746-fe6004db3a47?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "50 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 590,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        },
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 890,
+          "salePrice": 799,
+          "inStock": true,
+          "isDefault": false
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p06",
+      "brand": "Valentino",
+      "nameAz": "Born in Roma Intense",
+      "nameEn": "Born in Roma Intense",
+      "descriptionAz": "Vanil və kəhrəba notları ilə isti, həssas ətir.",
+      "descriptionEn": "A warm, sensual fragrance with vanilla and amber notes.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "50 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 185,
+          "salePrice": 159,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 250,
+          "salePrice": 199,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p07",
+      "brand": "Yves Saint Laurent",
+      "nameAz": "Libre Eau de Parfum",
+      "nameEn": "Libre Eau de Parfum",
+      "descriptionAz": "İsti vanil bazası üzərində lavanda və Mərakeş portağal çiçəyi — azadlığın ətri.",
+      "descriptionEn": "Lavender essence and Moroccan orange blossom on a warm vanilla base — the scent of freedom.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "50 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 225,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": "90 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 289,
+          "salePrice": 249,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p08",
+      "brand": "Carolina Herrera",
+      "nameAz": "Good Girl Eau de Parfum",
+      "nameEn": "Good Girl Eau de Parfum",
+      "descriptionAz": "Sambak jasmini və tuberoza qovrulmuş tonka paxlası və kakao ilə ziddiyyət yaradır.",
+      "descriptionEn": "Jasmine sambac and tuberose contrasted with roasted tonka bean and cocoa.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1563170351-be82bc888aa4?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "80 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 265,
+          "salePrice": 219,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p09",
+      "brand": "Lancôme",
+      "nameAz": "La Vie Est Belle Eau de Parfum",
+      "nameEn": "La Vie Est Belle Eau de Parfum",
+      "descriptionAz": "Paçuli və pralin ilə parlaq süsən qurmanı — şən və zərif.",
+      "descriptionEn": "A luminous iris gourmand with patchouli and praline — joyful and elegant.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 279,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p10",
+      "brand": "MAC",
+      "nameAz": "Mat dodaq boyası",
+      "nameEn": "Matte Lipstick",
+      "descriptionAz": "Zəngin rəngli, rahat və davamlı mat effektli kult dodaq boyası.",
+      "descriptionEn": "A cult matte lipstick with rich colour payoff and a comfortable, long-wearing finish.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "makeup-lips",
+        "cosmetics"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": null,
+          "colorAz": "Ruby Woo — qırmızı",
+          "colorEn": "Ruby Woo — Red",
+          "colorCode": "707",
+          "colorHex": "#9b111e",
+          "price": 52,
+          "salePrice": 42,
+          "inStock": true,
+          "isDefault": true
+        },
+        {
+          "volume": null,
+          "colorAz": "Velvet Teddy — nüd",
+          "colorEn": "Velvet Teddy — Nude",
+          "colorCode": "611",
+          "colorHex": "#a8705e",
+          "price": 52,
+          "salePrice": 42,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": null,
+          "colorAz": "Chili — kərpic qırmızı",
+          "colorEn": "Chili — Brick red",
+          "colorCode": "602",
+          "colorHex": "#9c3b2c",
+          "price": 52,
+          "salePrice": 42,
+          "inStock": false,
+          "isDefault": false
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p11",
+      "brand": "Fenty Beauty",
+      "nameAz": "Pro Filt’r Soft Matte tonal krem",
+      "nameEn": "Pro Filt’r Soft Matte Foundation",
+      "descriptionAz": "Orta-tam örtücülüyə qədər artırıla bilən, yumşaq mat və davamlı tonal krem.",
+      "descriptionEn": "A soft-matte, long-wear foundation with buildable medium-to-full coverage.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "makeup-face",
+        "cosmetics"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1631214540553-ff044a3ff1d4?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "32 ml",
+          "colorAz": "Açıq-orta",
+          "colorEn": "Light medium",
+          "colorCode": "220",
+          "colorHex": "#d6a782",
+          "price": 95,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        },
+        {
+          "volume": "32 ml",
+          "colorAz": "Orta",
+          "colorEn": "Medium",
+          "colorCode": "290",
+          "colorHex": "#ba8659",
+          "price": 95,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": "32 ml",
+          "colorAz": "Qarabuğdayı",
+          "colorEn": "Tan",
+          "colorCode": "330",
+          "colorHex": "#9a6a43",
+          "price": 95,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": false
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p12",
+      "brand": "Best Secret Beauty",
+      "nameAz": "Maye tonal krem",
+      "nameEn": "Liquid Foundation",
+      "descriptionAz": "Təbii və nəfəs alan effektli, yüngül və uzunömürlü tonal krem.",
+      "descriptionEn": "Lightweight, long-lasting foundation with a natural, breathable finish.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "makeup-face",
+        "cosmetics"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "30 ml",
+          "colorAz": "Fil sümüyü",
+          "colorEn": "Ivory",
+          "colorCode": "01",
+          "colorHex": "#efd5b9",
+          "price": 65,
+          "salePrice": 49,
+          "inStock": true,
+          "isDefault": false
+        },
+        {
+          "volume": "30 ml",
+          "colorAz": "Bej",
+          "colorEn": "Beige",
+          "colorCode": "03",
+          "colorHex": "#d9b08c",
+          "price": 65,
+          "salePrice": 49,
+          "inStock": true,
+          "isDefault": true
+        },
+        {
+          "volume": "30 ml",
+          "colorAz": "Qum",
+          "colorEn": "Sand",
+          "colorCode": "05",
+          "colorHex": "#c4956a",
+          "price": 65,
+          "salePrice": 49,
+          "inStock": true,
+          "isDefault": false
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p13",
+      "brand": "CeraVe",
+      "nameAz": "Nəmləndirici krem",
+      "nameEn": "Moisturizing Cream",
+      "descriptionAz": "24 saatlıq nəmləndirmə üçün üç əsas seramid və hialuron turşusu ilə zəngin, yağlı iz qoymayan krem.",
+      "descriptionEn": "Rich, non-greasy cream with three essential ceramides and hyaluronic acid for 24-hour hydration.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "skincare"
+      ],
+      "audienceCodes": [
+        "women",
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "454 g",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 48,
+          "salePrice": 39,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p14",
+      "brand": "La Roche-Posay",
+      "nameAz": "Anthelios UVMune 400 SPF50+ fluid",
+      "nameEn": "Anthelios UVMune 400 SPF50+ Fluid",
+      "descriptionAz": "Gündəlik istifadə üçün çox yüksək UVA/UVB qorumalı, ultra-yüngül, görünməz fluid.",
+      "descriptionEn": "Ultra-light, invisible fluid with very high UVA/UVB protection for everyday use.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "skincare"
+      ],
+      "audienceCodes": [
+        "women",
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "50 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 46,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p15",
+      "brand": "The Ordinary",
+      "nameAz": "Niasinamid 10% + Sink 1%",
+      "nameEn": "Niacinamide 10% + Zinc 1%",
+      "descriptionAz": "Məsamələri görünən şəkildə daraldan və yağlı dərini balanslaşdıran yüksək konsentrasiyalı serum.",
+      "descriptionEn": "A high-strength serum that visibly refines pores and balances oily skin.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "skincare"
+      ],
+      "audienceCodes": [
+        "women",
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "30 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 24,
+          "salePrice": 19,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p16",
+      "brand": "Mustela",
+      "nameAz": "Yumşaq təmizləyici gel",
+      "nameEn": "Gentle Cleansing Gel",
+      "descriptionAz": "Təbii avokado tərkibli, gözləri yandırmayan saç və bədən geli — hətta yenidoğulmuşlar üçün yumşaqdır.",
+      "descriptionEn": "A tear-free hair and body cleansing gel with natural avocado, gentle enough for newborns.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "body-care"
+      ],
+      "audienceCodes": [
+        "kids"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "500 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 36,
+          "salePrice": 29,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p17",
+      "brand": "Chicco",
+      "nameAz": "Baby Moments ətirli su",
+      "nameEn": "Baby Moments Sweet Perfumed Water",
+      "descriptionAz": "Balacalar üçün yumşaq və təmiz qoxulu, spirtsiz incə ətirli su.",
+      "descriptionEn": "A delicate, alcohol-free scented water with a soft, clean fragrance for little ones.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "perfumes"
+      ],
+      "audienceCodes": [
+        "kids"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 22,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p18",
+      "brand": "Johnson’s",
+      "nameAz": "Uşaq şampunu",
+      "nameEn": "Baby Shampoo",
+      "descriptionAz": "Klassik “No More Tears” formulası — yumşaq və parlaq saçlar üçün incə təmizləmə.",
+      "descriptionEn": "The classic No More Tears formula — mild, gentle cleansing for soft, shiny hair.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "hair-care"
+      ],
+      "audienceCodes": [
+        "kids"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "500 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 14,
+          "salePrice": 11,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p19",
+      "brand": "Dior",
+      "nameAz": "Sauvage hədiyyə dəsti",
+      "nameEn": "Sauvage Gift Set",
+      "descriptionAz": "Zərif hədiyyə qutusunda Sauvage Eau de Parfum 100 ml və uyğun duş geli.",
+      "descriptionEn": "Sauvage Eau de Parfum 100 ml with a matching shower gel, presented in an elegant gift box.",
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "gift-sets"
+      ],
+      "audienceCodes": [
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "100 ml + 50 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 360,
+          "salePrice": 309,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p20",
+      "brand": "Yves Saint Laurent",
+      "nameAz": "Libre hədiyyə dəsti",
+      "nameEn": "Libre Gift Set",
+      "descriptionAz": "Libre Eau de Parfum 50 ml, 10 ml səyahət spreyi və ipəksi bədən losyonu.",
+      "descriptionEn": "Libre Eau de Parfum 50 ml with a 10 ml travel spray and a silky body lotion.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "gift-sets"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "50 ml + 10 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 310,
+          "salePrice": null,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p21",
+      "brand": "L’Occitane",
+      "nameAz": "Şi yağlı əl kremi",
+      "nameEn": "Shea Butter Hand Cream",
+      "descriptionAz": "Çox quru əlləri qidalandırmaq və qorumaq üçün 20% şi yağı ilə zənginləşdirilib.",
+      "descriptionEn": "Enriched with 20% shea butter to nourish and protect very dry hands.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "body-care"
+      ],
+      "audienceCodes": [
+        "women",
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "150 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 58,
+          "salePrice": 49,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p22",
+      "brand": "Kérastase",
+      "nameAz": "Elixir Ultime saç yağı",
+      "nameEn": "Elixir Ultime Hair Oil",
+      "descriptionAz": "Güclü parlaqlıq, yumşaqlıq və qabarmaya qarşı nəzarət üçün çoxməqsədli saç yağı.",
+      "descriptionEn": "A multi-use beautifying hair oil for intense shine, softness and frizz control.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": true,
+      "isNew": false,
+      "categoryKeys": [
+        "hair-care"
+      ],
+      "audienceCodes": [
+        "women",
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 115,
+          "salePrice": 95,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p23",
+      "brand": "Real Techniques",
+      "nameAz": "Everyday Essentials fırça dəsti",
+      "nameEn": "Everyday Essentials Brush Set",
+      "descriptionAz": "Qüsursuz tonal krem, konsiler və pudra üçün dörd əsas fırça və süngər.",
+      "descriptionEn": "Four essential brushes and a sponge for flawless foundation, concealer and powder.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "accessories"
+      ],
+      "audienceCodes": [
+        "women"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": null,
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 55,
+          "salePrice": 45,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p24",
+      "brand": "Nivea Men",
+      "nameAz": "Sensitive təraşdan sonra balzam",
+      "nameEn": "Sensitive After Shave Balm",
+      "descriptionAz": "Təraşdan sonra dərini sakitləşdirmək üçün çobanyastığı və E vitamini ilə spirtsiz balzam.",
+      "descriptionEn": "Alcohol-free balm with chamomile and vitamin E to soothe skin after shaving.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": false,
+      "categoryKeys": [
+        "skincare"
+      ],
+      "audienceCodes": [
+        "men"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": "100 ml",
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 18,
+          "salePrice": null,
+          "inStock": false,
+          "isDefault": true
+        }
+      ]
+    },
+    {
+      "externalRef": "poc:p25",
+      "brand": "Chicco",
+      "nameAz": "Baby Moments hədiyyə dəsti",
+      "nameEn": "Baby Moments Gift Set",
+      "descriptionAz": "Bədən geli, şampun və ətirli sudan ibarət incə vanna dəsti — gənc valideynlər üçün gözəl hədiyyə.",
+      "descriptionEn": "A gentle bath set with body wash, shampoo and perfumed water — a lovely gift for new parents.",
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "isNew": true,
+      "categoryKeys": [
+        "gift-sets",
+        "body-care"
+      ],
+      "audienceCodes": [
+        "kids"
+      ],
+      "imageUrls": [
+        "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=900&q=80"
+      ],
+      "variants": [
+        {
+          "volume": null,
+          "colorAz": null,
+          "colorEn": null,
+          "colorCode": null,
+          "colorHex": null,
+          "price": 45,
+          "salePrice": 38,
+          "inStock": true,
+          "isDefault": true
+        }
+      ]
+    }
+  ]
+}

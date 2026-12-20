@@ -1,0 +1,283 @@
+root=true
+
+[*]
+indent_style=space
+charset=utf-8
+
+[*.json]
+indent_size=2
+
+[*.csproj]
+indent_size=2
+
+[*.cs]
+indent_size=4
+trim_trailing_whitespace=true
+csharp_style_namespace_declarations = file_scoped:warning
+
+# Microsoft .NET properties
+csharp_new_line_before_members_in_object_initializers=false
+csharp_space_before_colon_in_inheritance_clause=true
+csharp_preferred_modifier_order=public, private, protected, internal, new, abstract, virtual, sealed, override, static, readonly, extern, unsafe, volatile, async:suggestion
+csharp_style_var_elsewhere=true:error
+csharp_style_var_for_built_in_types=true:error
+csharp_style_var_when_type_is_apparent=true:error
+csharp_style_throw_expression=true:error
+csharp_style_inlined_variable_declaration=true:error
+csharp_style_unused_value_expression_statement_preference=unused_local_variable:none
+csharp_prefer_simple_default_expression=true:error
+csharp_style_expression_bodied_constructors=false:error
+csharp_style_expression_bodied_methods=false:error
+csharp_style_expression_bodied_properties=true:error
+csharp_style_expression_bodied_accessors=true:error
+csharp_style_pattern_matching_over_as_with_null_check=true:error
+csharp_style_pattern_matching_over_is_with_cast_check=true:error
+csharp_style_prefer_switch_expression=true:error
+csharp_style_prefer_pattern_matching=true:error
+csharp_style_prefer_not_pattern=true:error
+csharp_using_directive_placement=outside_namespace:error
+dotnet_code_quality_unused_parameters=non_public:error
+dotnet_style_namespace_match_folder=true:error
+#decided to not use this option
+#csharp_style_namespace_declarations=file_scoped:error
+csharp_style_prefer_null_check_over_type_check=true:error
+
+csharp_indent_case_content=true
+csharp_indent_block_contents=true
+csharp_space_after_cast=false
+csharp_space_after_keywords_in_control_flow_statements=true
+csharp_space_after_colon_in_inheritance_clause=true
+csharp_space_between_method_declaration_parameter_list_parentheses=false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses=false
+csharp_space_between_method_declaration_name_and_open_parenthesis=false
+csharp_space_between_method_call_parameter_list_parentheses=false
+csharp_space_between_method_call_empty_parameter_list_parentheses=false
+csharp_space_between_method_call_name_and_opening_parenthesis=false
+csharp_space_after_comma=true
+csharp_space_before_comma=false
+csharp_space_after_dot=false
+csharp_space_before_dot=false
+csharp_space_after_semicolon_in_for_statement=true
+csharp_space_before_semicolon_in_for_statement=false
+csharp_space_around_declaration_statements=false
+csharp_space_before_open_square_brackets=false
+csharp_space_between_empty_square_brackets=false
+csharp_space_between_square_brackets=false
+csharp_preserve_single_line_statements=false
+csharp_preserve_single_line_blocks=true
+
+#TODO: temp disabled
+#dotnet_diagnostic.ASP0000.severity=error
+
+dotnet_diagnostic.CA1507.severity=error
+dotnet_diagnostic.CA1825.severity=error
+dotnet_diagnostic.CA1841.severity=error
+dotnet_diagnostic.CA1047.severity=error
+dotnet_diagnostic.CA1000.severity=error
+dotnet_diagnostic.CA1005.severity=error
+dotnet_diagnostic.CA1018.severity=error
+dotnet_diagnostic.CA1044.severity=error
+dotnet_diagnostic.CA1045.severity=error
+dotnet_diagnostic.CA1050.severity=error
+dotnet_diagnostic.CA1051.severity=error
+dotnet_diagnostic.CA1061.severity=error
+dotnet_diagnostic.CA1068.severity=error
+dotnet_diagnostic.CA1069.severity=error
+dotnet_diagnostic.CA1508.severity=error
+dotnet_diagnostic.CA2012.severity=error
+dotnet_diagnostic.CA2009.severity=error
+dotnet_diagnostic.CA1813.severity=error
+dotnet_diagnostic.CA1823.severity=error
+dotnet_diagnostic.CA1827.severity=error
+dotnet_diagnostic.CA1828.severity=error
+dotnet_diagnostic.CA1829.severity=error
+dotnet_diagnostic.CA1836.severity=error
+dotnet_diagnostic.CA1842.severity=error
+dotnet_diagnostic.CA1843.severity=error
+dotnet_diagnostic.CA1821.severity=error
+dotnet_diagnostic.CA1840.severity=error
+dotnet_diagnostic.CA1839.severity=error
+dotnet_diagnostic.CA2245.severity=error
+dotnet_diagnostic.CA2248.severity=error
+dotnet_diagnostic.CA2211.severity=error
+dotnet_diagnostic.CA1021.severity=error
+
+dotnet_style_require_accessibility_modifiers=for_non_interface_members:error
+# Forbid .this usage
+dotnet_style_qualification_for_event = false:error
+dotnet_style_qualification_for_field = false:error
+dotnet_style_qualification_for_method = false:error
+dotnet_style_predefined_type_for_locals_parameters_members = true:error
+dotnet_style_predefined_type_for_member_access = true:error
+dotnet_style_readonly_field = true:error
+dotnet_style_qualification_for_property = false:error
+
+# Sort System.* using directives alphabetically, and place them before other using directives
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+# Prefer curly braces even for one line of code
+csharp_prefer_braces = true:error
+
+# Require braces to be on a new line for all expressions
+csharp_new_line_before_open_brace = all
+
+# Place catch statements on a new line.
+csharp_new_line_before_catch = true
+
+# Require finally statements to be on a new line after the closing brace.
+csharp_new_line_before_finally = true
+sharp_new_line_before_else=true
+
+# Indent switch case contents and labels
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# Prefer null coalescing expressions to ternary operator checking
+dotnet_style_coalesce_expression = true:error
+
+# Prefer simplified interpolated strings
+dotnet_style_prefer_simplified_interpolation = true:error
+dotnet_style_null_propagation=true:error
+dotnet_style_prefer_is_null_check_over_reference_equality_method=true:error
+
+# ReSharper properties
+resharper_quote_style=single_quoted
+resharper_js_quote_style=single_quoted
+resharper_braces_for_for=required
+resharper_braces_for_foreach=required
+resharper_braces_for_ifelse=required
+resharper_braces_for_while=required
+resharper_csharp_max_line_length=120
+resharper_place_accessorholder_attribute_on_same_line=False
+resharper_space_before_colon_in_inheritance_clause=false
+
+# ReSharper inspection severities
+resharper_arrange_this_qualifier_highlighting=none
+
+#TODO: temp disabled
+dotnet_diagnostic.IDE1006.severity = none
+#TODO: temp disabled
+dotnet_diagnostic.IDE0060.severity = warning
+#TODO: temp disabled
+dotnet_diagnostic.IDE0038.severity = warning
+#TODO: temp disabled
+dotnet_diagnostic.IDE0022.severity = none
+#TODO: temp disabled
+dotnet_diagnostic.CS0266.severity = warning
+
+# naming styles
+dotnet_naming_style.pascal_case_style.capitalization=pascal_case
+dotnet_naming_style.camel_case_style.capitalization=camel_case
+dotnet_naming_style.async_method_style.capitalization=pascal_case
+dotnet_naming_style.async_method_style.required_suffix=Async
+dotnet_naming_style.interface_style.capitalization=pascal_case
+dotnet_naming_style.interface_style.required_prefix=I
+dotnet_naming_style.test_method_style.capitalization=pascal_case
+dotnet_naming_style.test_method_style.required_prefix=When_
+dotnet_naming_style.test_method_style.word_separator=_
+dotnet_naming_style.starts_with_underscore.capitalization=camel_case
+dotnet_naming_style.starts_with_underscore.required_prefix=_
+
+# general naming rule
+dotnet_naming_symbols.type_symbols.applicable_kinds=namespace,class,struct,enum,property,event,delegate,local_function
+dotnet_naming_symbols.type_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.type_symbols.required_modifiers=
+dotnet_naming_rule.type_rule.symbols=type_symbols
+dotnet_naming_rule.type_rule.style=pascal_case_style
+dotnet_naming_rule.type_rule.severity=error
+
+# method naming rule
+dotnet_naming_symbols.method_symbols.applicable_kinds=method
+dotnet_naming_symbols.method_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.method_symbols.required_modifiers=
+dotnet_naming_rule.method_rule.symbols=method_symbols
+dotnet_naming_rule.method_rule.style=pascal_case_style
+dotnet_naming_rule.method_rule.severity=error
+
+# interface naming rule
+dotnet_naming_symbols.interface_symbols.applicable_kinds=interface
+dotnet_naming_symbols.interface_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.interface_symbols.required_modifiers=
+dotnet_naming_rule.interface_rule.symbols=interface_symbols
+dotnet_naming_rule.interface_rule.style=interface_style
+dotnet_naming_rule.interface_rule.severity=error
+
+# parameter naming rule
+dotnet_naming_symbols.parameter_symbols.applicable_kinds=parameter
+dotnet_naming_symbols.parameter_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.parameter_symbols.required_modifiers=
+dotnet_naming_rule.parameter_rule.symbols=parameter_symbols
+dotnet_naming_rule.parameter_rule.style=camel_case_style
+dotnet_naming_rule.parameter_rule.severity=error
+
+# local variable naming rule
+dotnet_naming_symbols.local_symbols.applicable_kinds=local
+dotnet_naming_symbols.local_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.local_symbols.required_modifiers=
+dotnet_naming_rule.local_rule.symbols=local_symbols
+dotnet_naming_rule.local_rule.style=camel_case_style
+dotnet_naming_rule.local_rule.severity=error
+
+# const field naming rule
+dotnet_naming_symbols.const_field_symbols.applicable_kinds=field
+dotnet_naming_symbols.const_field_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.const_field_symbols.required_modifiers=const
+dotnet_naming_rule.const_field_rule.symbols=const_field_symbols
+dotnet_naming_rule.const_field_rule.style=pascal_case_style
+dotnet_naming_rule.const_field_rule.severity=error
+
+# static field naming rule
+dotnet_naming_symbols.static_field_symbols.applicable_kinds=field
+dotnet_naming_symbols.static_field_symbols.applicable_accessibilities=public,internal,protected,protected_internal,private_protected
+dotnet_naming_symbols.static_field_symbols.required_modifiers=static
+dotnet_naming_rule.static_field_rule.symbols=static_field_symbols
+dotnet_naming_rule.static_field_rule.style=pascal_case_style
+dotnet_naming_rule.static_field_rule.severity=error
+
+# field naming rule
+dotnet_naming_symbols.field_symbols.applicable_kinds=field
+dotnet_naming_symbols.field_symbols.applicable_accessibilities=public,internal,protected,protected_internal,private_protected
+dotnet_naming_symbols.field_symbols.required_modifiers=
+dotnet_naming_rule.field_rule.symbols=field_symbols
+dotnet_naming_rule.field_rule.style=camel_case_style
+dotnet_naming_rule.field_rule.severity=error
+
+# private field naming rule
+dotnet_naming_symbols.private_field_symbols.applicable_kinds=field
+dotnet_naming_symbols.private_field_symbols.applicable_accessibilities=private
+dotnet_naming_symbols.private_field_symbols.required_modifiers=
+dotnet_naming_rule.private_field_rule.symbols=private_field_symbols
+dotnet_naming_rule.private_field_rule.style=starts_with_underscore
+dotnet_naming_rule.private_field_rule.severity=error
+
+# async method naming rule
+dotnet_naming_symbols.async_method_symbols.applicable_kinds=method
+dotnet_naming_symbols.async_method_symbols.applicable_accessibilities=*
+dotnet_naming_symbols.async_method_symbols.required_modifiers=async
+dotnet_naming_rule.async_method_rule.symbols=async_method_symbols
+dotnet_naming_rule.async_method_rule.style=async_method_style
+dotnet_naming_rule.async_method_rule.severity=error
+
+[*Tests.cs]
+dotnet_naming_symbols.test_method_symbols.applicable_kinds=method
+dotnet_naming_symbols.test_method_symbols.applicable_accessibilities=public
+dotnet_naming_symbols.test_method_symbols.required_modifiers=
+dotnet_naming_rule.test_method_rule.symbols=test_method_symbols
+dotnet_naming_rule.test_method_rule.style=test_method_style
+dotnet_naming_rule.test_method_rule.severity=error
+
+dotnet_naming_symbols.async_test_method_symbols.applicable_kinds=method
+dotnet_naming_symbols.async_test_method_symbols.applicable_accessibilities=public
+dotnet_naming_symbols.async_test_method_symbols.required_modifiers=async
+dotnet_naming_rule.async_test_method_rule.symbols=async_test_method_symbols
+dotnet_naming_rule.async_test_method_rule.style=test_method_style
+dotnet_naming_rule.async_test_method_rule.severity=error
+
+dotnet_naming_rule.async_method_rule.severity=none
+dotnet_naming_rule.method_rule.severity=none
+
+[*Controller.cs]
+dotnet_naming_rule.async_method_rule.severity=none
+
+dotnet_diagnostic.IDE0005.severity = error

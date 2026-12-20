@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Best Secret — Luxury Perfume &amp; Beauty</title>
+<meta name="description" content="Best Secret — luxury fragrances, cosmetics and beauty essentials. Order easily via WhatsApp.">
+<meta name="theme-color" content="#17130f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17130f; --ink-2:#2b251e; --ink-3:#4d453b;
+  --ivory:#fbf8f3; --cream:#f4eee4; --beige:#ebe2d3; --sand:#d9ccb6;
+  --gold:#a8844f; --gold-2:#c9ad7f; --gold-3:#efe4cf;
+  --grey:#857e74; --line:#e7dfd2; --sale:#8c2f2f; --ok:#3d6b4f; --wa:#1e6b47;
+  --serif:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --r:12px; --r-lg:20px;
+  --shadow:0 12px 30px -14px rgba(23,19,15,.22);
+  --shadow-lg:0 30px 70px -24px rgba(23,19,15,.4);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --container:1280px; --header-h:78px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--ivory);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+a{color:inherit;text-decoration:none}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.container{width:min(100% - 48px,var(--container));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.muted{color:var(--grey)}
+.ic{width:20px;height:20px;flex:none}
+.skip{position:absolute;left:-9999px;top:8px;z-index:999;background:var(--ink);color:var(--ivory);padding:10px 16px;border-radius:8px}
+.skip:focus{left:8px}
+
+/* Announcement + header */
+.announce{background:var(--ink);color:var(--gold-3);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:9px 16px;line-height:1.4}
+.header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.header.scrolled{border-color:var(--line);box-shadow:0 8px 24px -20px rgba(0,0,0,.35)}
+.header-inner{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:var(--header-h);gap:24px}
+.header-inner > .logo{order:-1;align-items:flex-start}
+.header-inner > .logo .logo-word{margin-right:0}
+.header-left{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.nav-main{display:flex;gap:28px;align-items:center}
+.nav-link{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;position:relative;padding:6px 0;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-link:hover::after,.nav-link[aria-current="page"]::after{transform:scaleX(1)}
+.nav-link .ic{width:14px;height:14px;transition:transform .3s}
+.dd.open .dd-btn .ic{transform:rotate(180deg)}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1;padding:6px 0}
+.logo-word{font-family:var(--serif);font-size:29px;font-weight:600;letter-spacing:.3em;margin-right:-.3em;white-space:nowrap}
+.logo-sub{font-size:9px;letter-spacing:.44em;color:var(--gold);margin-top:7px;margin-right:-.44em;text-transform:uppercase;white-space:nowrap}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background .2s;position:relative;flex:none}
+.icon-btn:hover{background:var(--cream)}
+.badge-count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:#fff;font-size:10.5px;font-weight:600;display:grid;place-items:center;line-height:1}
+.badge-count[data-zero]{display:none}
+.bump{animation:bump .55s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 6px;flex:none}
+.lang button{font-size:11px;font-weight:600;letter-spacing:.12em;padding:6px 11px;border-radius:999px;color:var(--grey);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--ivory)}
+.lang.dark{border-color:rgba(255,255,255,.2)}
+.lang.dark button{color:#b8ae9f}
+.lang.dark button[aria-pressed="true"]{background:var(--ivory);color:var(--ink)}
+.menu-btn{display:none}
+
+/* Categories dropdown */
+.dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 22px);left:50%;margin-left:-280px;width:560px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:26px 30px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px 34px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
+.dd-panel::before{content:"";position:absolute;top:-24px;left:0;right:0;height:24px}
+.dd.open .dd-panel{opacity:1;visibility:visible;transform:none}
+@media (hover:hover) and (min-width:1081px){.dd:hover .dd-panel{opacity:1;visibility:visible;transform:none}}
+.dd-group{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:8px 0}
+.dd-group a{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-family:var(--serif);font-size:20px;transition:color .2s}
+.dd-group a small{font-family:var(--sans);font-size:11px;color:var(--grey);letter-spacing:.08em}
+.dd-group a.sub{font-family:var(--sans);font-size:13.5px;color:var(--ink-3);padding-left:14px}
+.dd-group a:hover{color:var(--gold)}
+.dd-all{grid-column:1/-1;margin-top:14px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;border-radius:999px;font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,transform .2s;white-space:nowrap;border:1px solid transparent}
+.btn:active{transform:scale(.98)}
+.btn .ic{width:18px;height:18px}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:var(--ink-3)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#94723f}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+.btn-light{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-light:hover{background:#fff;color:var(--ink)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#17573a}
+.btn-block{width:100%}
+.btn-sm{height:42px;padding:0 20px;font-size:11.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.text-btn{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
+.text-btn:hover{color:var(--gold)}
+.link-arrow{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid currentColor;padding-bottom:5px;white-space:nowrap}
+.link-arrow .ic{width:16px;height:16px;transition:transform .3s var(--ease)}
+.link-arrow:hover .ic{transform:translateX(4px)}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--cream) 0%,var(--ivory) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12%;top:-30%;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(201,173,127,.22),rgba(201,173,127,0) 65%);pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;min-height:min(800px,calc(100svh - var(--header-h) - 36px));padding:40px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(48px,6.6vw,96px);line-height:.98;letter-spacing:-.01em;margin:24px 0}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:18.5px;color:var(--ink-3);max-width:470px;font-weight:300}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hero-meta{display:flex;gap:40px;margin-top:52px;padding-top:28px;border-top:1px solid var(--line);max-width:480px}
+.hero-meta strong{font-family:var(--serif);font-size:34px;font-weight:500;display:block;line-height:1}
+.hero-meta span{font-size:11.5px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
+.hero-visual{position:relative;height:100%;min-height:600px}
+.arch-frame{position:absolute;right:calc(4% - 16px);top:-16px;bottom:16px;width:70%;border:1px solid var(--gold-2);border-radius:999px 999px 20px 20px}
+.arch{position:absolute;right:4%;top:0;bottom:0;width:70%;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:var(--shadow-lg);background:var(--beige)}
+.arch img,.orb img{width:100%;height:100%;object-fit:cover}
+.orb{position:absolute;left:0;bottom:16%;width:36%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--ivory);box-shadow:var(--shadow-lg);background:var(--beige)}
+.float-card{position:absolute;right:0;bottom:6%;background:rgba(251,248,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 18px 12px 12px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);max-width:300px;text-align:left;transition:transform .35s var(--ease),box-shadow .35s}
+.float-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.float-card img{width:60px;height:72px;border-radius:10px;object-fit:cover;background:var(--cream)}
+.float-card small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.float-card b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.15}
+
+/* Sections */
+.section{padding:100px 0}
+.section.tight{padding-top:0}
+.section.alt{background:var(--cream)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.section-title{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.2vw,56px);line-height:1.04;margin-top:12px}
+.section-sub{color:var(--grey);margin-top:10px;max-width:540px}
+
+/* Audience */
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.aud-card{position:relative;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;color:#fff;display:block;background:var(--beige);isolation:isolate}
+.aud-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.aud-card:hover img{transform:scale(1.06)}
+.aud-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,19,15,0) 38%,rgba(23,19,15,.78));z-index:0}
+.aud-body{position:absolute;left:28px;right:28px;bottom:28px;z-index:1}
+.aud-body h3{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1}
+.aud-body p{margin:8px 0 18px;opacity:.88;font-weight:300}
+.aud-cta{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:5px}
+.aud-cta .ic{width:15px;height:15px;transition:transform .3s var(--ease)}
+.aud-card:hover .aud-cta .ic{transform:translateX(4px)}
+.pill-glass{position:absolute;top:20px;left:20px;z-index:1;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:6px 13px;border-radius:999px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
+.cat-card{display:block;text-align:center}
+.cat-media{aspect-ratio:1/1.12;border-radius:999px 999px var(--r) var(--r);overflow:hidden;background:var(--beige);margin-bottom:16px}
+.cat-media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.cat-card:hover .cat-media img{transform:scale(1.06)}
+.cat-card h3{font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.1;transition:color .2s}
+.cat-card:hover h3{color:var(--gold)}
+.cat-card span{font-size:11.5px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
+
+/* Product grid + card */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 22px}
+.card{position:relative;display:flex;flex-direction:column;cursor:pointer;min-width:0}
+.card-media{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--cream)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-media::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(23,19,15,.04);border-radius:inherit;pointer-events:none}
+.badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;z-index:1}
+.badge{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--ivory);color:var(--ink);line-height:1.2}
+.badge-sale{background:var(--sale);color:#fff}
+.badge-new{background:var(--ink);color:var(--ivory)}
+.badge-best{background:var(--gold-3);color:var(--ink)}
+.badge-oos{background:rgba(255,255,255,.92);color:var(--grey)}
+.quick-add{position:absolute;left:12px;right:12px;bottom:12px;height:46px;border-radius:999px;background:rgba(23,19,15,.92);color:var(--ivory);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateY(14px);opacity:0;transition:transform .35s var(--ease),opacity .35s var(--ease),background .2s;z-index:1}
+.quick-add .ic{width:16px;height:16px}
+.card:hover .quick-add,.card:focus-within .quick-add{transform:none;opacity:1}
+.quick-add:hover{background:var(--gold)}
+.quick-add[disabled]{background:rgba(133,126,116,.9);cursor:not-allowed}
+.quick-add.added,.card-add.added{background:var(--ok);color:#fff;border-color:var(--ok)}
+.card-body{padding:16px 2px 0;display:flex;flex-direction:column;gap:3px;flex:1}
+.card-brand{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card-title{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.18}
+.card-title button{text-align:left}
+.card-title button:hover{color:var(--gold)}
+.card-meta{font-size:13px;color:var(--grey);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.swatches{display:inline-flex;gap:4px;align-items:center}
+.swatch-dot{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.12);display:inline-block}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.price-now{font-size:17px;font-weight:600;letter-spacing:.01em}
+.price-now.is-sale{color:var(--sale)}
+.price-old{font-size:14px;color:var(--grey);text-decoration:line-through}
+.price-off{font-size:11px;font-weight:600;color:var(--sale);letter-spacing:.06em}
+.card-add{display:none;margin-top:12px;height:42px;border-radius:999px;border:1px solid var(--ink);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
+.card-add .ic{width:15px;height:15px}
+.card-add[disabled]{opacity:.45;border-color:var(--grey)}
+@media (hover:none){.quick-add{display:none}.card-add{display:flex}}
+.fade-in{animation:fadeIn .5s var(--ease) both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Offer band */
+.offer-band{background:var(--ink);color:var(--ivory);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;margin-bottom:52px;position:relative}
+.offer-copy{padding:64px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.offer-copy .eyebrow{color:var(--gold-2)}
+.offer-copy .section-title{color:var(--ivory)}
+.offer-copy .section-sub{color:#bdb3a4}
+.offer-big{display:flex;align-items:baseline;gap:16px;margin:18px 0 26px}
+.offer-big small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bdb3a4}
+.offer-big b{font-family:var(--serif);font-size:clamp(70px,9vw,124px);line-height:.85;color:var(--gold-2);font-style:italic;font-weight:500}
+.offer-media{position:relative;min-height:380px;background:var(--ink-2)}
+.offer-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+
+/* Trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-item{display:flex;gap:16px;align-items:flex-start}
+.trust-icon{width:48px;height:48px;border-radius:50%;background:var(--cream);color:var(--gold);display:grid;place-items:center;flex:none}
+.trust-item h4{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.2}
+.trust-item p{font-size:14px;color:var(--grey);margin-top:4px}
+
+/* Shop */
+.page-head{padding:52px 0 36px;background:linear-gradient(180deg,var(--cream),var(--ivory));border-bottom:1px solid var(--line)}
+.crumbs{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);display:flex;gap:10px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--ink)}
+.page-title{font-family:var(--serif);font-size:clamp(42px,5vw,68px);font-weight:500;margin-top:12px;line-height:1}
+.page-sub{color:var(--grey);margin-top:10px}
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:52px;padding:44px 0 100px;align-items:start}
+.filters{position:sticky;top:calc(var(--header-h) + 24px);display:flex;flex-direction:column;gap:30px;max-height:calc(100vh - var(--header-h) - 48px);overflow:auto;padding:2px 8px 8px 2px;scrollbar-width:thin}
+.f-mobile-head,.f-mobile-foot{display:none}
+.f-title{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.search-field{position:relative}
+.search-field input{width:100%;height:48px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 18px 0 44px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-field input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(168,132,79,.12)}
+.search-field .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;color:var(--grey);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;transition:background .2s,border-color .2s,color .2s;background:#fff}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.cat-list{list-style:none;margin:0;padding:0}
+.cat-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 0;font-size:15px;border-bottom:1px solid var(--line);transition:color .2s}
+.cat-btn:hover{color:var(--gold)}
+.cat-btn[aria-pressed="true"]{color:var(--gold);font-weight:500}
+.cat-btn .n{font-size:12px;color:var(--grey);font-weight:400}
+.cat-btn.sub{padding-left:16px;font-size:14px;color:var(--ink-3)}
+.cat-btn.sub[aria-pressed="true"]{color:var(--gold)}
+.cat-btn[data-empty]{color:#b6ada0}
+.toggle{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:14.5px;line-height:1.3}
+.toggle input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:999px;background:var(--sand);position:relative;transition:background .25s;cursor:pointer;flex:none;margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggle input:checked{background:var(--ink)}
+.toggle input:checked::after{transform:translateX(18px)}
+.toggle input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.toggle.sm input{width:36px;height:20px}
+.toggle.sm input::after{width:14px;height:14px}
+.toggle.sm input:checked::after{transform:translateX(16px)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.result-count{font-size:14px;color:var(--grey)}
+.sort{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grey)}
+.select{height:44px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2317130f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;padding:0 40px 0 18px;appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--ink);outline:none}
+.select:focus{border-color:var(--gold)}
+.active-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.active-chips:empty{display:none}
+.active-chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 8px 0 14px;border-radius:999px;background:var(--cream);font-size:13px;border:1px solid var(--line)}
+.active-chip:hover{border-color:var(--ink)}
+.active-chip .ic{width:14px;height:14px}
+.filters-toggle{display:none}
+.empty{text-align:center;padding:72px 24px;border:1px dashed var(--sand);border-radius:var(--r-lg);background:var(--cream)}
+.empty-icon{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;background:var(--ivory);color:var(--gold)}
+.empty-icon .ic{width:30px;height:30px}
+.empty h3{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+.empty p{color:var(--grey);margin:10px auto 26px;max-width:420px}
+
+/* Layers (modal / drawer / sheet) */
+.layer{position:fixed;inset:0;z-index:100;display:flex}
+.layer[hidden]{display:none}
+.layer-backdrop{position:absolute;inset:0;background:rgba(23,19,15,.48);opacity:0;transition:opacity .35s var(--ease)}
+.layer.open .layer-backdrop{opacity:1}
+.layer.center{align-items:center;justify-content:center;padding:24px}
+.modal{position:relative;background:var(--ivory);border-radius:var(--r-lg);width:min(1080px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(18px) scale(.985);transition:opacity .4s var(--ease),transform .4s var(--ease);overscroll-behavior:contain}
+.modal.sm{width:min(560px,100%)}
+.modal.md{width:min(760px,100%)}
+.layer.open .modal{opacity:1;transform:none}
+.modal-close{position:absolute;top:14px;right:14px;z-index:3;background:rgba(251,248,243,.92);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.layer.drawer{justify-content:flex-end}
+.layer.drawer.left{justify-content:flex-start}
+.drawer-panel{position:relative;width:min(440px,100%);height:100%;background:var(--ivory);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--ease);box-shadow:var(--shadow-lg)}
+.layer.left .drawer-panel{transform:translateX(-100%);width:min(380px,88%)}
+.layer.open .drawer-panel{transform:none}
+.layer.top{align-items:flex-start}
+.sheet{position:relative;width:100%;background:var(--ivory);padding:26px 0 40px;transform:translateY(-100%);transition:transform .45s var(--ease);max-height:88vh;overflow:auto;box-shadow:var(--shadow-lg)}
+.layer.open .sheet{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+.drawer-head p{font-size:13px;color:var(--grey);margin-top:4px}
+.drawer-body{flex:1;overflow:auto;padding:4px 24px;overscroll-behavior:contain}
+.drawer-foot{border-top:1px solid var(--line);padding:20px 24px calc(22px + env(safe-area-inset-bottom));background:var(--cream)}
+
+/* Product details */
+.pd{display:grid;grid-template-columns:1.05fr 1fr}
+.pd-gallery{background:var(--cream);padding:28px;display:flex;flex-direction:column;gap:14px}
+.pd-main{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--beige);position:relative}
+.pd-main img{width:100%;height:100%;object-fit:cover;animation:fadeIn .45s var(--ease)}
+.pd-thumbs{display:flex;gap:10px}
+.pd-thumb{width:68px;height:84px;border-radius:8px;overflow:hidden;opacity:.6;transition:opacity .2s,box-shadow .2s;background:var(--beige)}
+.pd-thumb img{width:100%;height:100%;object-fit:cover}
+.pd-thumb[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.pd-info{padding:46px 44px 36px;display:flex;flex-direction:column;gap:20px}
+.pd-name{font-family:var(--serif);font-size:42px;font-weight:500;line-height:1.04;margin-top:6px}
+.pd-tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-3);background:#fff}
+.pd-price{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pd-price .price-now{font-size:30px;font-weight:500;font-family:var(--serif)}
+.pd-price .price-old{font-size:17px}
+.save-badge{background:var(--sale);color:#fff;font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:999px;letter-spacing:.04em}
+.save-text{font-size:13px;color:var(--sale);width:100%;margin-top:-6px}
+.opt-label{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px;display:flex;gap:8px;align-items:baseline}
+.opt-label span{font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-3);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-width:78px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt[data-oos]{color:#aaa196;text-decoration:line-through}
+.shade{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.shade:hover{transform:scale(1.06)}
+.shade[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.shade[data-oos]{opacity:.35}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(61,107,79,.14)}
+.avail.no::before{background:var(--sale);box-shadow:0 0 0 4px rgba(140,47,47,.12)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:52px;background:#fff;flex:none}
+.qty button{width:46px;height:100%;display:grid;place-items:center;border-radius:999px}
+.qty button:hover:not(:disabled){color:var(--gold)}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.qty button .ic{width:16px;height:16px}
+.qty output{min-width:26px;text-align:center;font-weight:500}
+.qty.sm{height:38px}
+.qty.sm button{width:36px}
+.pd-buy{display:flex;gap:12px}
+.pd-buy .btn{flex:1}
+.pd-desc{color:var(--ink-3);font-weight:300;font-size:16.5px}
+.specs{margin:0;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.specs dt{color:var(--grey)}
+.specs dd{margin:0;font-weight:500;text-align:right}
+
+/* Cart */
+.cart-line{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cart-line:last-child{border-bottom:0}
+.cl-img{width:86px;height:106px;border-radius:10px;overflow:hidden;background:var(--cream)}
+.cl-img img{width:100%;height:100%;object-fit:cover}
+.cl-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cl-name{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.15;margin-top:2px}
+.cl-name button:hover{color:var(--gold)}
+.cl-attrs{font-size:12.5px;color:var(--grey);margin-top:4px}
+.cl-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12px}
+.cl-price{text-align:right;line-height:1.3}
+.cl-price b{display:block;font-size:16px}
+.cl-price small{display:block;font-size:12px;color:var(--grey)}
+.cl-price .price-old{font-size:12px}
+.icon-btn.sm{width:34px;height:34px}
+.icon-btn.sm .ic{width:16px;height:16px}
+.sum-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:var(--ink-3)}
+.sum-row.save{color:var(--sale)}
+.sum-row.total{font-size:22px;color:var(--ink);font-family:var(--serif);font-weight:600;margin:12px 0 16px;padding-top:12px;border-top:1px solid var(--line)}
+.foot-note{font-size:12px;color:var(--grey);text-align:center;margin-top:12px;line-height:1.5}
+.foot-links{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.cart-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 32px;gap:6px}
+.cart-empty h3{font-family:var(--serif);font-size:30px;font-weight:500}
+.cart-empty p{color:var(--grey);max-width:300px;margin-bottom:22px}
+
+/* Order preview */
+.order-wrap{padding:36px}
+.order-wrap h2{font-family:var(--serif);font-size:34px;font-weight:500;line-height:1.1;padding-right:40px}
+.order-wrap > p{color:var(--grey);margin-top:8px;font-size:14.5px}
+
+/* Search sheet */
+.search-head{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.search-head .ic{width:26px;height:26px;color:var(--gold)}
+.search-head input{flex:1;border:0;background:none;outline:none;font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);min-width:0}
+.search-head input::-webkit-search-cancel-button{display:none}
+#searchResults{padding-top:26px}
+.sr-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.sr-item{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;transition:background .2s;text-align:left}
+.sr-item:hover,.sr-item:focus-visible{background:var(--cream)}
+.sr-item img{width:62px;height:76px;border-radius:10px;object-fit:cover;background:var(--cream);flex:none}
+.sr-item small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sr-item b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.15}
+.sr-item span.p{font-size:13px;color:var(--ink-3)}
+
+/* Mobile menu */
+.m-nav{display:flex;flex-direction:column;padding:12px 24px}
+.m-nav a{font-family:var(--serif);font-size:30px;font-weight:500;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.m-nav a .ic{width:18px;height:18px;color:var(--gold)}
+.m-cats{padding:18px 24px}
+.m-cats a{display:flex;justify-content:space-between;padding:9px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.m-cats a small{color:var(--grey)}
+.m-foot{margin-top:auto;padding:20px 24px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--cream)}
+
+/* Toasts */
+.toasts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
+.toast{pointer-events:auto;background:var(--ink);color:var(--ivory);padding:11px 12px 11px 18px;border-radius:999px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:var(--shadow-lg);animation:toastIn .4s var(--ease);transition:opacity .3s,transform .3s}
+.toast .ic{color:var(--gold-2);width:18px;height:18px}
+.toast button{color:var(--gold-2);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.toast button:hover{background:rgba(255,255,255,.08)}
+.toast.out{opacity:0;transform:translateY(8px)}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Footer */
+.footer{background:var(--ink);color:#c9bfb0;padding:84px 0 30px;font-size:14.5px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:48px}
+.footer .logo{align-items:flex-start}
+.footer .logo-word{color:var(--ivory);margin-right:0}
+.footer-about{margin-top:20px;max-width:320px;line-height:1.7}
+.footer h4{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);margin-bottom:18px;font-weight:500}
+.footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.footer a,.footer button.flink{transition:color .2s}
+.footer a:hover,.footer button.flink:hover{color:var(--gold-2)}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials button{width:42px;height:42px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:grid;place-items:center;transition:border-color .2s,color .2s}
+.socials button:hover{border-color:var(--gold-2);color:var(--gold-2)}
+.socials .ic{width:18px;height:18px}
+.wa-link{display:inline-flex;align-items:center;gap:10px;color:var(--ivory);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 18px;margin-bottom:12px;font-size:13px;letter-spacing:.08em}
+.wa-link:hover{border-color:var(--gold-2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:60px;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#9a907f}
+
+/* Admin */
+.admin{padding:44px 0 100px}
+.admin-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.admin-top-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.demo-note{background:var(--gold-3);color:var(--ink-2);padding:10px 16px;border-radius:10px;font-size:13px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:30px;overflow-x:auto;scrollbar-width:none}
+.tab{padding:13px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--grey);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stat b{font-family:var(--serif);font-size:46px;font-weight:500;display:block;line-height:1}
+.stat span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.panel h3{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:18px}
+.panel + .panel{margin-top:20px}
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:160px 1fr 34px;gap:14px;align-items:center;font-size:14px}
+.bar{height:8px;background:var(--cream);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold));border-radius:99px}
+.admin-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.admin-bar .search-field{flex:1;max-width:360px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:900px}
+.tbl th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:600;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--ivory);white-space:nowrap}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.inactive td{opacity:.55}
+.tbl img{width:44px;height:54px;object-fit:cover;border-radius:6px;background:var(--cream)}
+.tbl .pcell{display:flex;gap:12px;align-items:center}
+.tbl .pcell b{font-weight:500;display:block;line-height:1.25}
+.tbl .pcell small{color:var(--gold);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.row-actions{display:flex;gap:4px}
+.tbl input.inline{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;width:100%;min-width:140px;background:#fff;outline:none}
+.tbl input.inline:focus{border-color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field > label,.field > span.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink-3)}
+.field input,.field select,.field textarea{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:#fff;outline:none;transition:border-color .2s}
+.field select{appearance:auto}
+.field textarea{height:auto;min-height:84px;padding:10px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field input:disabled{background:var(--cream);color:var(--grey)}
+.field.full{grid-column:1/-1}
+.field small{color:var(--grey);font-size:12.5px}
+.checks{display:flex;gap:18px;flex-wrap:wrap;padding:6px 0}
+.checks label{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink)}
+.form-err{color:var(--sale);font-size:13.5px;min-height:20px}
+.form-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:8px}
+.note-box{background:var(--cream);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-3)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1280px){
+  .nav-main{gap:20px}
+  .nav-link{font-size:11.5px;letter-spacing:.12em}
+  .logo-word{font-size:25px}
+}
+@media (max-width:1180px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:1080px){
+  .header-inner{grid-template-columns:1fr auto 1fr;gap:12px}
+  .header-inner > .logo{order:0;align-items:center}
+  .header-inner > .logo .logo-word{margin-right:-.3em}
+  .header-left{justify-content:flex-start}
+  .nav-main,.header-lang{display:none}
+  .menu-btn{display:grid}
+}
+@media (max-width:960px){
+  :root{--header-h:66px}
+  .container{width:min(100% - 40px,var(--container))}
+  .logo-word{font-size:23px}
+  .logo-sub{font-size:8px;margin-top:5px}
+  .hero-inner{grid-template-columns:1fr;gap:28px;padding:36px 0 64px;min-height:auto}
+  .hero-visual{min-height:460px}
+  .section{padding:76px 0}
+  .aud-body h3{font-size:34px}
+  .cat-grid{grid-template-columns:repeat(4,1fr);gap:26px 14px}
+  .shop-layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+  .filters{position:fixed;inset:0;z-index:120;background:var(--ivory);max-height:none;padding:0;gap:0;transform:translateY(100%);transition:transform .45s var(--ease);visibility:hidden;overflow:hidden}
+  .filters.open{transform:none;visibility:visible}
+  .filters .f-scroll{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:28px}
+  .f-mobile-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .f-mobile-head h2{font-family:var(--serif);font-size:28px;font-weight:500}
+  .f-mobile-foot{display:block;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--cream)}
+  .filters-toggle{display:inline-flex}
+  .pd{grid-template-columns:1fr}
+  .pd-gallery{padding:16px}
+  .pd-main{aspect-ratio:1/1}
+  .pd-info{padding:26px 22px 30px}
+  .offer-band{grid-template-columns:1fr}
+  .offer-media{min-height:260px;order:-1}
+  .offer-copy{padding:40px 28px}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .sr-list{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:961px){.filters .f-scroll{display:flex;flex-direction:column;gap:30px}}
+@media (max-width:640px){
+  body{font-size:15px}
+  .container{width:min(100% - 32px,var(--container))}
+  .header-inner{gap:6px}
+  .header-inner > .logo .logo-word{font-size:19px;letter-spacing:.22em;margin-right:-.22em}
+  .header-inner > .logo .logo-sub{letter-spacing:.3em;margin-right:-.3em}
+  .header .icon-btn{width:40px;height:40px}
+  .announce{font-size:10px;letter-spacing:.1em}
+  .lead{font-size:16.5px}
+  .hero h1{margin:18px 0}
+  .hero-ctas .btn{flex:1;padding:0 18px}
+  .hero-meta{gap:26px;margin-top:36px}
+  .hero-meta strong{font-size:28px}
+  .hero-visual{min-height:400px}
+  .arch,.arch-frame{width:76%}
+  .orb{width:40%;bottom:22%}
+  .float-card{max-width:250px;padding:10px 14px 10px 10px}
+  .float-card b{font-size:16px}
+  .section{padding:64px 0}
+  .section-head{flex-direction:column;align-items:flex-start;margin-bottom:30px}
+  .aud-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scroll-padding-inline:16px;scrollbar-width:none;gap:14px}
+  .aud-grid::-webkit-scrollbar{display:none}
+  .aud-card{scroll-snap-align:start}
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .cat-card h3{font-size:21px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:30px 12px}
+  .card-title{font-size:17px}
+  .card-body{padding-top:12px}
+  .price-now{font-size:15px}
+  .price-old{font-size:12.5px}
+  .badges{top:8px;left:8px}
+  .badge{font-size:9px;padding:4px 8px}
+  .offer-copy{padding:34px 24px}
+  .trust{grid-template-columns:1fr;gap:22px;padding:40px 0}
+  .footer-grid{grid-template-columns:1fr;gap:36px}
+  .layer.center{padding:0;align-items:flex-end}
+  .modal{border-radius:22px 22px 0 0;max-height:94vh;max-height:94dvh;transform:translateY(40px)}
+  .pd-name{font-size:32px}
+  .pd-buy{flex-direction:column}
+  .pd-buy .qty{align-self:flex-start}
+  .order-wrap{padding:28px 20px calc(24px + env(safe-area-inset-bottom))}
+  .toolbar{gap:10px}
+  .sort span{display:none}
+  .result-count{order:3;width:100%}
+  .sr-list{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:110px 1fr 28px}
+  .btn{height:50px;padding:0 22px}
+  .btn-sm{height:42px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" data-action="skip" data-i18n="skip">Skip to content</a>
+<div class="announce" data-i18n="announce"></div>
+
+<header class="header" id="header">
+  <div class="container header-inner">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" data-action="menu-open" data-i18n-aria="nav.menu" data-icon="menu"></button>
+      <nav class="nav-main" data-i18n-aria="nav.main">
+        <a class="nav-link" href="#/" data-nav="home" data-i18n="nav.home"></a>
+        <a class="nav-link" href="#/shop?aud=men" data-nav="men" data-i18n="nav.men"></a>
+        <a class="nav-link" href="#/shop?aud=women" data-nav="women" data-i18n="nav.women"></a>
+        <a class="nav-link" href="#/shop?aud=kids" data-nav="kids" data-i18n="nav.kids"></a>
+        <div class="dd" id="catDD">
+          <button class="nav-link dd-btn" data-action="dd-toggle" aria-expanded="false" aria-controls="catPanel" data-nav="cats"><span data-i18n="nav.categories"></span><span data-icon="chevron"></span></button>
+          <div class="dd-panel" id="catPanel"></div>
+        </div>
+      </nav>
+    </div>
+    <a href="#/" class="logo" aria-label="Best Secret">
+      <span class="logo-word">BEST SECRET</span>
+      <span class="logo-sub" data-i18n="logo.sub"></span>
+    </a>
+    <div class="actions">
+      <div class="lang header-lang" role="group" data-i18n-aria="nav.lang">
+        <button data-action="lang" data-lang="en" aria-pressed="false">EN</button>
+        <button data-action="lang" data-lang="az" aria-pressed="false">AZ</button>
+      </div>
+      <button class="icon-btn" data-action="search-open" data-i18n-aria="nav.search" data-icon="search"></button>
+      <button class="icon-btn cart-btn" data-action="cart-open" id="cartBtn"><span data-icon="bag"></span><span class="badge-count" id="cartCount" data-zero>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+<footer class="footer" id="footer"></footer>
+
+<!-- Product details -->
+<div class="layer center" id="productLayer" hidden role="dialog" aria-modal="true" aria-labelledby="pdName">
+  <div class="layer-backdrop" data-action="close"></div>
+  <div class="modal" id="productModal"></div>
+</div>
+<!-- Cart drawer -->
+<div class="layer drawer" id="cartLayer" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="layer-backdrop" data-action="close"></div>
+  <aside class="drawer-panel" id="cartPanel"></aside>
+</div>
+<!-- Mobile menu -->
+<div class="layer drawer left" id="menuLayer" hidden role="dialog" aria-modal="true" data-i18n-aria="nav.menu">
+  <div class="layer-backdrop" data-action="close"></div>
+  <aside class="drawer-panel" id="menuPanel"></aside>
+</div>
+<!-- Search -->
+<div class="layer top" id="searchLayer" hidden role="dialog" aria-modal="true" data-i18n-aria="nav.search">
+  <div class="layer-backdrop" data-action="close"></div>
+  <div class="sheet">
+    <div class="container">
+      <div class="search-head">
+        <span data-icon="search"></span>
+        <input type="search" id="searchInput" autocomplete="off" data-i18n-ph="shop.search" data-i18n-aria="nav.search">
+        <button class="icon-btn" data-action="close" data-i18n-aria="nav.close" data-icon="close"></button>
+      </div>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+</div>
+<!-- Admin product form -->
+<div class="layer center" id="adminLayer" hidden role="dialog" aria-modal="true" aria-labelledby="adminFormTitle">
+  <div class="layer-backdrop" data-action="close"></div>
+  <div class="modal md" id="adminModal"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   CONFIGURATION — business settings live here, not in the UI code
+   ========================================================= */
+const CONFIG = {
+  brand: 'Best Secret',
+  // Store WhatsApp number (+994 70 340 84 34) — international format, digits only.
+  // "Order via WhatsApp" opens this chat with the order message pre-filled.
+  // Admin → Settings can override it at runtime (saved in this browser only).
+  whatsappNumber: '994703408434',
+  currency: 'AZN',
+  defaultLang: 'en',
+  languages: ['en', 'az']
+};
+const KEYS = { cart: 'bestsecret.cart.v1', lang: 'bestsecret.lang.v1', catalog: 'bestsecret.catalog.v1' };
+
+/* =========================================================
+   TRANSLATIONS — one structured dictionary per language
+   ========================================================= */
+const I18N = {
+  en: {
+    'skip':'Skip to content',
+    'announce':'Order in seconds via WhatsApp · Curated luxury fragrances & beauty',
+    'logo.sub':'Perfume · Beauty',
+    'nav.main':'Main navigation','nav.home':'Home','nav.men':'Men','nav.women':'Women','nav.kids':'Kids','nav.categories':'Categories','nav.shop':'Shop','nav.all':'All products','nav.menu':'Menu','nav.search':'Search','nav.cart':'Shopping cart','nav.cartCount':'Shopping cart, {n} items','nav.close':'Close','nav.lang':'Language','nav.allCats':'View all products',
+    'hero.eyebrow':'Luxury perfume & beauty boutique',
+    'hero.title':'Discover Your <em>Signature</em> Scent',
+    'hero.lead':'Luxury fragrances and beauty essentials, curated for every personality.',
+    'hero.cta':'Shop Now','hero.cta2':'Explore Categories',
+    'hero.products':'Products','hero.brands':'Brands','hero.categories':'Categories','hero.cardLabel':'Best seller',
+    'aud.eyebrow':'Collections','aud.title':'Who are you shopping for?','aud.sub':'Signature scents and beauty rituals for men, for women and for the little ones.','aud.cta':'Explore','aud.count':'{n} products',
+    'cat.eyebrow':'Categories','cat.title':'Shop by Category','cat.sub':'From iconic fragrances to everyday rituals — everything in one boutique.','cat.count':'{n} products',
+    'feat.eyebrow':'Editor’s selection','feat.title':'Featured','feat.sub':'Hand-picked icons our clients come back for.',
+    'best.eyebrow':'Most loved','best.title':'Best Sellers','best.sub':'The fragrances and formulas everyone is talking about.',
+    'new.eyebrow':'Just in','new.title':'New Arrivals','new.sub':'Fresh additions to the Best Secret collection.',
+    'offer.eyebrow':'Limited time','offer.title':'Special Offers','offer.sub':'Exceptional prices on selected fragrances and beauty essentials.','offer.upto':'Up to','offer.cta':'Shop the offers',
+    'viewAll':'View all',
+    'trust.1.t':'Curated selection','trust.1.d':'Every product is chosen with care by our beauty team.',
+    'trust.2.t':'Order via WhatsApp','trust.2.d':'No sign-up, no online payment — just send your cart.',
+    'trust.3.t':'Personal advice','trust.3.d':'Ask us about notes, shades and the perfect gift.',
+    'trust.4.t':'Gift-ready','trust.4.d':'Elegant packaging for every special occasion.',
+    'card.add':'Add to Cart','card.added':'Added','card.new':'New','card.best':'Best seller','card.oos':'Sold out','card.shades':'{n} shades','card.view':'View details: {name}',
+    'pd.brand':'Brand','pd.category':'Category','pd.audience':'For','pd.volume':'Volume','pd.colour':'Colour','pd.code':'Colour code','pd.shade':'Shade','pd.quantity':'Quantity','pd.description':'Description','pd.availability':'Availability','pd.inStock':'In stock','pd.oos':'Out of stock','pd.original':'Original price','pd.discounted':'Discounted price','pd.save':'You save {amount}','pd.details':'Details','pd.add':'Add to Cart','pd.decrease':'Decrease quantity','pd.increase':'Increase quantity','pd.image':'Show image {n}',
+    'shop.title':'All Products','shop.search':'Search by name, brand, category or shade code…','shop.filters':'Filters','shop.audience':'Audience','shop.all':'All','shop.categories':'Categories','shop.allCats':'All categories','shop.offers':'Offers','shop.saleOnly':'Discounted products only','shop.clear':'Clear filters','shop.sort':'Sort by',
+    'sort.recommended':'Recommended','sort.priceAsc':'Price: Low to High','sort.priceDesc':'Price: High to Low','sort.name':'Name: A–Z','sort.discount':'Biggest Discount',
+    'shop.results':'{n} products','shop.result1':'1 product','shop.searchFor':'Results for “{q}”','shop.showFilters':'Filters','shop.showResults':'Show results ({n})','shop.remove':'Remove filter: {name}','shop.sale':'On sale','shop.saleTitle':'Special Offers',
+    'empty.search.t':'No products found','empty.search.d':'We couldn’t find anything matching “{q}”. Try another name, brand or shade code.',
+    'empty.filter.t':'No products match these filters','empty.filter.d':'Try removing a filter or exploring another category.',
+    'empty.cat.t':'This category is being curated','empty.cat.d':'New products will arrive here soon. Meanwhile, discover the rest of the collection.',
+    'empty.cta':'Clear filters',
+    'cart.title':'Your Cart','cart.items':'{n} items','cart.item1':'1 item','cart.empty.t':'Your cart is empty','cart.empty.d':'Discover our fragrances and beauty essentials and add your favourites here.','cart.continue':'Continue Shopping','cart.clear':'Clear cart','cart.subtotal':'Subtotal','cart.savings':'You save','cart.total':'Total','cart.order':'Order via WhatsApp','cart.note':'No online payment. Your order is confirmed personally on WhatsApp.','cart.remove':'Remove {name}','cart.each':'{price} each','cart.confirmClear':'Remove all products from your cart?',
+    'toast.added':'Added to cart','toast.view':'View cart','toast.cleared':'Cart cleared','toast.emptyCart':'Your cart is empty','toast.social':'Social media links will be connected in the production version.','toast.saved':'Saved','toast.deleted':'Deleted','toast.reset':'Demo data restored','toast.oos':'This option is out of stock','toast.waOpened':'Your order is ready in WhatsApp — tap Send to place it.',
+    'search.popular':'Popular searches','search.viewAll':'View all {n} results','search.none':'No matches — try another name, brand or shade code.','search.cats':'Browse categories',
+    'wa.greeting':'Hello, Best Secret! I would like to order the following products:','wa.volume':'Volume','wa.colour':'Colour','wa.code':'Colour code','wa.qty':'Quantity','wa.price':'Price','wa.was':'original price','wa.subtotal':'Subtotal','wa.savings':'Total savings','wa.total':'Total','wa.closing':'Please confirm product availability.','wa.hello':'Hello, Best Secret! I have a question.',
+    'footer.about':'Luxury fragrances, cosmetics and beauty essentials — thoughtfully curated for you and the people you love.','footer.shop':'Shop','footer.categories':'Categories','footer.contact':'Contact','footer.whatsapp':'Chat on WhatsApp','footer.number':'WhatsApp: {n}','footer.placeholder':'WhatsApp number: placeholder (set in Admin)','footer.follow':'Follow us','footer.lang':'Language','footer.rights':'All rights reserved.','footer.admin':'Admin panel (demo)','footer.poc':'Prototype for presentation',
+    'admin.title':'Admin Panel','admin.note':'Demo preview — changes are saved in this browser only.','admin.dashboard':'Dashboard','admin.products':'Products','admin.categories':'Categories','admin.settings':'Settings','admin.back':'Back to store',
+    'admin.stat.total':'Total products','admin.stat.active':'Active','admin.stat.cats':'Categories','admin.stat.disc':'Discounted','admin.stat.feat':'Featured','admin.stat.oos':'Out of stock','admin.perCat':'Products per category',
+    'admin.add':'Add product','admin.edit':'Edit','admin.delete':'Delete','admin.search':'Search products…','admin.empty':'No products found.',
+    'admin.th.product':'Product','admin.th.cats':'Categories','admin.th.price':'Price','admin.th.active':'Active','admin.th.featured':'Featured','admin.th.best':'Best seller','admin.th.new':'New','admin.th.actions':'Actions','admin.th.name':'Name','admin.th.count':'Products','admin.th.order':'Order',
+    'admin.confirmDelete':'Delete “{name}”? This cannot be undone in the demo.',
+    'admin.form.addTitle':'New product','admin.form.editTitle':'Edit product',
+    'admin.f.brand':'Brand','admin.f.nameEn':'Name (English)','admin.f.nameAz':'Name (Azerbaijani)','admin.f.category':'Category','admin.f.audiences':'Audience','admin.f.price':'Original price (AZN)','admin.f.sale':'Discounted price (AZN, optional)','admin.f.volume':'Volume / size (optional)','admin.f.colourEn':'Colour — English (optional)','admin.f.colourAz':'Colour — Azerbaijani (optional)','admin.f.code':'Colour code (optional)','admin.f.image':'Image URL','admin.f.imageHint':'Leave empty to use an elegant placeholder.','admin.f.descEn':'Description (English)','admin.f.descAz':'Description (Azerbaijani)','admin.f.flags':'Status','admin.f.inStock':'In stock','admin.f.variantsNote':'This product has {n} variants (volumes or shades) with their own prices. Variant editing is part of the production admin.',
+    'admin.save':'Save','admin.cancel':'Cancel',
+    'admin.err.required':'Please fill in the brand, both names and a valid price.','admin.err.sale':'The discounted price must be lower than the original price.','admin.err.aud':'Choose at least one audience.','admin.err.neg':'Prices cannot be negative.',
+    'admin.cat.add':'Add category','admin.cat.nameEn':'Name (English)','admin.cat.nameAz':'Name (Azerbaijani)','admin.cat.parent':'Parent category','admin.cat.none':'— Top level —','admin.cat.up':'Move up','admin.cat.down':'Move down','admin.cat.confirmDelete':'Delete category “{name}”? Its products stay in the catalog.','admin.cat.err':'Enter the name in both languages.','admin.cat.list':'Category tree','admin.cat.hint':'Rename a category by editing its fields — changes apply instantly across the store.',
+    'admin.set.title':'Store settings','admin.set.wa':'WhatsApp number','admin.set.waHint':'International format, digits only — e.g. 994501234567. Leave empty to use the default store number.','admin.set.waErr':'Enter 8–15 digits.','admin.set.save':'Save settings','admin.set.reset':'Reset demo data','admin.set.resetHint':'Restores the original sample products and categories.','admin.set.confirmReset':'Restore the original demo catalog? Your admin changes will be lost.'
+  },
+  az: {
+    'skip':'Məzmuna keç',
+    'announce':'WhatsApp ilə bir neçə saniyəyə sifariş · Seçilmiş lüks ətirlər və gözəllik məhsulları',
+    'logo.sub':'Ətir · Gözəllik',
+    'nav.main':'Əsas menyu','nav.home':'Ana səhifə','nav.men':'Kişilər','nav.women':'Qadınlar','nav.kids':'Uşaqlar','nav.categories':'Kateqoriyalar','nav.shop':'Mağaza','nav.all':'Bütün məhsullar','nav.menu':'Menyu','nav.search':'Axtarış','nav.cart':'Səbət','nav.cartCount':'Səbət, {n} məhsul','nav.close':'Bağla','nav.lang':'Dil','nav.allCats':'Bütün məhsullara bax',
+    'hero.eyebrow':'Lüks ətir və gözəllik butiki',
+    'hero.title':'İmza <em>ətrinizi</em> kəşf edin',
+    'hero.lead':'Hər xarakterə uyğun seçilmiş lüks ətirlər və gözəllik məhsulları.',
+    'hero.cta':'İndi alış-veriş et','hero.cta2':'Kateqoriyalara bax',
+    'hero.products':'Məhsul','hero.brands':'Brend','hero.categories':'Kateqoriya','hero.cardLabel':'Ən çox satılan',
+    'aud.eyebrow':'Kolleksiyalar','aud.title':'Kim üçün seçirsiniz?','aud.sub':'Kişilər, qadınlar və balacalar üçün imza ətirlər və gözəllik ritualları.','aud.cta':'Kəşf et','aud.count':'{n} məhsul',
+    'cat.eyebrow':'Kateqoriyalar','cat.title':'Kateqoriyaya görə seçin','cat.sub':'Məşhur ətirlərdən gündəlik qulluğa qədər — hamısı bir butikdə.','cat.count':'{n} məhsul',
+    'feat.eyebrow':'Redaktor seçimi','feat.title':'Seçilmiş məhsullar','feat.sub':'Müştərilərimizin dönə-dönə qayıtdığı ikonik məhsullar.',
+    'best.eyebrow':'Ən sevimlilər','best.title':'Ən çox satılanlar','best.sub':'Hamının danışdığı ətirlər və formulalar.',
+    'new.eyebrow':'Təzə gəlib','new.title':'Yeni gələnlər','new.sub':'Best Secret kolleksiyasına yeni əlavələr.',
+    'offer.eyebrow':'Məhdud müddətə','offer.title':'Xüsusi təkliflər','offer.sub':'Seçilmiş ətirlər və gözəllik məhsullarına xüsusi qiymətlər.','offer.upto':'Maksimum endirim','offer.cta':'Təkliflərə bax',
+    'viewAll':'Hamısına bax',
+    'trust.1.t':'Seçilmiş kolleksiya','trust.1.d':'Hər məhsul gözəllik komandamız tərəfindən diqqətlə seçilir.',
+    'trust.2.t':'WhatsApp ilə sifariş','trust.2.d':'Qeydiyyat və onlayn ödəniş yoxdur — sadəcə səbətinizi göndərin.',
+    'trust.3.t':'Fərdi məsləhət','trust.3.d':'Notlar, tonlar və ideal hədiyyə barədə bizdən soruşun.',
+    'trust.4.t':'Hədiyyəyə hazır','trust.4.d':'Hər xüsusi an üçün zərif qablaşdırma.',
+    'card.add':'Səbətə əlavə et','card.added':'Əlavə edildi','card.new':'Yeni','card.best':'Populyar','card.oos':'Stokda yoxdur','card.shades':'{n} ton','card.view':'Ətraflı bax: {name}',
+    'pd.brand':'Brend','pd.category':'Kateqoriya','pd.audience':'Kim üçün','pd.volume':'Həcm','pd.colour':'Rəng','pd.code':'Rəng kodu','pd.shade':'Ton','pd.quantity':'Say','pd.description':'Təsvir','pd.availability':'Mövcudluq','pd.inStock':'Stokda var','pd.oos':'Stokda yoxdur','pd.original':'Əvvəlki qiymət','pd.discounted':'Endirimli qiymət','pd.save':'Qənaət: {amount}','pd.details':'Məlumat','pd.add':'Səbətə əlavə et','pd.decrease':'Sayı azalt','pd.increase':'Sayı artır','pd.image':'{n}. şəkli göstər',
+    'shop.title':'Bütün məhsullar','shop.search':'Ad, brend, kateqoriya və ya ton kodu ilə axtarın…','shop.filters':'Filtrlər','shop.audience':'Kim üçün','shop.all':'Hamısı','shop.categories':'Kateqoriyalar','shop.allCats':'Bütün kateqoriyalar','shop.offers':'Təkliflər','shop.saleOnly':'Yalnız endirimli məhsullar','shop.clear':'Filtrləri təmizlə','shop.sort':'Sırala',
+    'sort.recommended':'Tövsiyə olunan','sort.priceAsc':'Qiymət: ucuzdan bahaya','sort.priceDesc':'Qiymət: bahadan ucuza','sort.name':'Ad: A–Z','sort.discount':'Ən böyük endirim',
+    'shop.results':'{n} məhsul','shop.result1':'1 məhsul','shop.searchFor':'“{q}” üzrə nəticələr','shop.showFilters':'Filtrlər','shop.showResults':'Nəticələri göstər ({n})','shop.remove':'Filtri sil: {name}','shop.sale':'Endirimdə','shop.saleTitle':'Xüsusi təkliflər',
+    'empty.search.t':'Heç nə tapılmadı','empty.search.d':'“{q}” üzrə uyğun məhsul tapılmadı. Başqa ad, brend və ya ton kodu yoxlayın.',
+    'empty.filter.t':'Bu filtrlərə uyğun məhsul yoxdur','empty.filter.d':'Filtrlərdən birini silin və ya başqa kateqoriyaya baxın.',
+    'empty.cat.t':'Bu kateqoriya hazırlanır','empty.cat.d':'Tezliklə burada yeni məhsullar olacaq. Hələlik kolleksiyanın qalan hissəsini kəşf edin.',
+    'empty.cta':'Filtrləri təmizlə',
+    'cart.title':'Səbət','cart.items':'{n} məhsul','cart.item1':'1 məhsul','cart.empty.t':'Səbətiniz boşdur','cart.empty.d':'Ətirlərimizi və gözəllik məhsullarımızı kəşf edin, sevimlilərinizi bura əlavə edin.','cart.continue':'Alış-verişə davam et','cart.clear':'Səbəti təmizlə','cart.subtotal':'Ara cəm','cart.savings':'Qənaətiniz','cart.total':'Cəmi','cart.order':'WhatsApp ilə sifariş et','cart.note':'Onlayn ödəniş yoxdur. Sifarişiniz WhatsApp-da şəxsən təsdiqlənir.','cart.remove':'Sil: {name}','cart.each':'Ədədi {price}','cart.confirmClear':'Bütün məhsullar səbətdən silinsin?',
+    'toast.added':'Səbətə əlavə edildi','toast.view':'Səbətə bax','toast.cleared':'Səbət təmizləndi','toast.emptyCart':'Səbətiniz boşdur','toast.social':'Sosial şəbəkə linkləri real versiyada qoşulacaq.','toast.saved':'Yadda saxlanıldı','toast.deleted':'Silindi','toast.reset':'Demo məlumatlar bərpa edildi','toast.oos':'Bu seçim stokda yoxdur','toast.waOpened':'Sifarişiniz WhatsApp-da hazırdır — göndərmək üçün “Göndər” düyməsini basın.',
+    'search.popular':'Populyar axtarışlar','search.viewAll':'Bütün {n} nəticəyə bax','search.none':'Uyğunluq tapılmadı — başqa ad, brend və ya ton kodu yoxlayın.','search.cats':'Kateqoriyalar',
+    'wa.greeting':'Salam, Best Secret! Aşağıdakı məhsulları sifariş etmək istəyirəm:','wa.volume':'Həcm','wa.colour':'Rəng','wa.code':'Rəng kodu','wa.qty':'Say','wa.price':'Qiymət','wa.was':'əvvəlki qiymət','wa.subtotal':'Ara cəm','wa.savings':'Ümumi qənaət','wa.total':'Cəmi','wa.closing':'Zəhmət olmasa, məhsulların mövcudluğunu təsdiqləyin.','wa.hello':'Salam, Best Secret! Bir sualım var.',
+    'footer.about':'Lüks ətirlər, kosmetika və gözəllik məhsulları — sizin və sevdikləriniz üçün zövqlə seçilmiş.','footer.shop':'Mağaza','footer.categories':'Kateqoriyalar','footer.contact':'Əlaqə','footer.whatsapp':'WhatsApp-da yazın','footer.number':'WhatsApp: {n}','footer.placeholder':'WhatsApp nömrəsi: nümunə (Admin-də təyin edin)','footer.follow':'Bizi izləyin','footer.lang':'Dil','footer.rights':'Bütün hüquqlar qorunur.','footer.admin':'İdarəetmə paneli (demo)','footer.poc':'Təqdimat üçün prototip',
+    'admin.title':'İdarəetmə paneli','admin.note':'Demo baxış — dəyişikliklər yalnız bu brauzerdə saxlanılır.','admin.dashboard':'Panel','admin.products':'Məhsullar','admin.categories':'Kateqoriyalar','admin.settings':'Tənzimləmələr','admin.back':'Mağazaya qayıt',
+    'admin.stat.total':'Ümumi məhsul','admin.stat.active':'Aktiv','admin.stat.cats':'Kateqoriya','admin.stat.disc':'Endirimli','admin.stat.feat':'Seçilmiş','admin.stat.oos':'Stokda yoxdur','admin.perCat':'Kateqoriyalar üzrə məhsullar',
+    'admin.add':'Məhsul əlavə et','admin.edit':'Redaktə et','admin.delete':'Sil','admin.search':'Məhsul axtar…','admin.empty':'Məhsul tapılmadı.',
+    'admin.th.product':'Məhsul','admin.th.cats':'Kateqoriyalar','admin.th.price':'Qiymət','admin.th.active':'Aktiv','admin.th.featured':'Seçilmiş','admin.th.best':'Populyar','admin.th.new':'Yeni','admin.th.actions':'Əməliyyatlar','admin.th.name':'Ad','admin.th.count':'Məhsul','admin.th.order':'Sıra',
+    'admin.confirmDelete':'“{name}” silinsin? Demo rejimində bu geri qaytarılmır.',
+    'admin.form.addTitle':'Yeni məhsul','admin.form.editTitle':'Məhsulu redaktə et',
+    'admin.f.brand':'Brend','admin.f.nameEn':'Ad (ingiliscə)','admin.f.nameAz':'Ad (azərbaycanca)','admin.f.category':'Kateqoriya','admin.f.audiences':'Kim üçün','admin.f.price':'Əvvəlki qiymət (AZN)','admin.f.sale':'Endirimli qiymət (AZN, istəyə bağlı)','admin.f.volume':'Həcm / ölçü (istəyə bağlı)','admin.f.colourEn':'Rəng — ingiliscə (istəyə bağlı)','admin.f.colourAz':'Rəng — azərbaycanca (istəyə bağlı)','admin.f.code':'Rəng kodu (istəyə bağlı)','admin.f.image':'Şəkil linki','admin.f.imageHint':'Boş qoysanız, zərif nümunə şəkil göstəriləcək.','admin.f.descEn':'Təsvir (ingiliscə)','admin.f.descAz':'Təsvir (azərbaycanca)','admin.f.flags':'Status','admin.f.inStock':'Stokda var','admin.f.variantsNote':'Bu məhsulun öz qiymətləri olan {n} variantı var (həcm və ya ton). Variantların redaktəsi real admin paneldə olacaq.',
+    'admin.save':'Yadda saxla','admin.cancel':'Ləğv et',
+    'admin.err.required':'Brendi, hər iki adı və düzgün qiyməti daxil edin.','admin.err.sale':'Endirimli qiymət əvvəlki qiymətdən aşağı olmalıdır.','admin.err.aud':'Ən azı bir “Kim üçün” seçimi edin.','admin.err.neg':'Qiymət mənfi ola bilməz.',
+    'admin.cat.add':'Kateqoriya əlavə et','admin.cat.nameEn':'Ad (ingiliscə)','admin.cat.nameAz':'Ad (azərbaycanca)','admin.cat.parent':'Əsas kateqoriya','admin.cat.none':'— Yuxarı səviyyə —','admin.cat.up':'Yuxarı','admin.cat.down':'Aşağı','admin.cat.confirmDelete':'“{name}” kateqoriyası silinsin? Məhsullar kataloqda qalacaq.','admin.cat.err':'Adı hər iki dildə daxil edin.','admin.cat.list':'Kateqoriya ağacı','admin.cat.hint':'Kateqoriyanın adını sahələrdə dəyişin — dəyişiklik bütün mağazada dərhal tətbiq olunur.',
+    'admin.set.title':'Mağaza tənzimləmələri','admin.set.wa':'WhatsApp nömrəsi','admin.set.waHint':'Beynəlxalq format, yalnız rəqəmlər — məsələn, 994501234567. Boş qalsa, mağazanın əsas nömrəsi istifadə olunacaq.','admin.set.waErr':'8–15 rəqəm daxil edin.','admin.set.save':'Yadda saxla','admin.set.reset':'Demo məlumatları bərpa et','admin.set.resetHint':'İlkin nümunə məhsulları və kateqoriyaları bərpa edir.','admin.set.confirmReset':'İlkin demo kataloq bərpa edilsin? Admin dəyişiklikləriniz silinəcək.'
+  }
+};
+
+/* =========================================================
+   MOCK CATALOG — categories & audiences are data, not code
+   ========================================================= */
+const IMG = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
+const HERO = { main: IMG('1594035910387-fea47794261f'), orb: IMG('1596462502278-27bfdc403348'), offer: IMG('1541643600914-78b084683601') };
+
+const SEED = {
+  version: 3,
+  settings: { whatsapp: '' },
+  audiences: [
+    { id:'men',   name:{en:'Men',  az:'Kişilər'},  tagline:{en:'Bold, refined signatures', az:'Cəsur və zərif imzalar'},   image: IMG('1507003211169-0a1dd7228f2d') },
+    { id:'women', name:{en:'Women',az:'Qadınlar'}, tagline:{en:'Timeless elegance',        az:'Zamansız zəriflik'},       image: IMG('1487412947147-5cebf100ffc2') },
+    { id:'kids',  name:{en:'Kids', az:'Uşaqlar'},  tagline:{en:'Gentle care for little ones', az:'Balacalar üçün incə qulluq'}, image: IMG('1503944583220-79d8926ad5e2') }
+  ],
+  categories: [
+    { id:'perfumes',    parentId:null, order:1, name:{en:'Perfumes',   az:'Ətirlər'},          image: IMG('1592945403244-b3fbafd7f539') },
+    { id:'cosmetics',   parentId:null, order:2, name:{en:'Cosmetics',  az:'Kosmetika'},        image: IMG('1596462502278-27bfdc403348') },
+    { id:'skincare',    parentId:null, order:3, name:{en:'Skincare',   az:'Dəriyə qulluq'},    image: IMG('1598440947619-2c35fc9aa908') },
+    { id:'makeup',      parentId:null, order:4, name:{en:'Makeup',     az:'Makiyaj'},          image: IMG('1522335789203-aabd1fc54bc9') },
+    { id:'makeup-lips', parentId:'makeup', order:1, name:{en:'Lips', az:'Dodaqlar'} },
+    { id:'makeup-face', parentId:'makeup', order:2, name:{en:'Face', az:'Üz'} },
+    { id:'body-care',   parentId:null, order:5, name:{en:'Body Care',  az:'Bədənə qulluq'},    image: IMG('1608248597279-f99d160bfcbc') },
+    { id:'hair-care',   parentId:null, order:6, name:{en:'Hair Care',  az:'Saça qulluq'},      image: IMG('1522337360788-8b13dee7a37e') },
+    { id:'gift-sets',   parentId:null, order:7, name:{en:'Gift Sets',  az:'Hədiyyə dəstləri'}, image: IMG('1549465220-1a8b9238cd48') },
+    { id:'accessories', parentId:null, order:8, name:{en:'Accessories',az:'Aksesuarlar'},      image: IMG('1512496015851-a90fb38ba796') }
+  ],
+  products: [
+    { id:'p01', brand:'Dior', name:{en:'Sauvage Eau de Parfum', az:'Sauvage Eau de Parfum'}, categories:['perfumes'], audiences:['men'],
+      images:[IMG('1608528577891-eb055944f2e7'), IMG('1610461888750-10bfc601b874')], price:310, salePrice:265,
+      variants:[{id:'60', volume:'60 ml', price:235, salePrice:null},{id:'100', volume:'100 ml', price:310, salePrice:265}], defaultVid:'100',
+      desc:{en:'A radiant, raw composition built on Calabrian bergamot, ambroxan and a smoky vanilla trail.', az:'Kalabriya berqamotu, ambroksan və dumanlı vanil izi üzərində qurulmuş parlaq, cəsur kompozisiya.'},
+      inStock:true, featured:true, bestSeller:true, isNew:false, active:true },
+    { id:'p02', brand:'Chanel', name:{en:'Bleu de Chanel Eau de Parfum', az:'Bleu de Chanel Eau de Parfum'}, categories:['perfumes'], audiences:['men'],
+      images:[IMG('1523293182086-7651a899d37f'), IMG('1592945403244-b3fbafd7f539')], price:330, salePrice:null,
+      variants:[{id:'50', volume:'50 ml', price:245, salePrice:null},{id:'100', volume:'100 ml', price:330, salePrice:null}], defaultVid:'100',
+      desc:{en:'An aromatic woody fragrance of citrus freshness, cedar and sandalwood — confident and timeless.', az:'Sitrus təravəti, sidr və səndəl ağacı notları ilə aromatik-odunsu ətir — özünəinamlı və zamansız.'},
+      inStock:true, featured:true, bestSeller:false, isNew:false, active:true },
+    { id:'p03', brand:'Giorgio Armani', name:{en:'Acqua di Giò Parfum', az:'Acqua di Giò Parfum'}, categories:['perfumes'], audiences:['men'],
+      images:[IMG('1619994403073-2cec844b8e63')], price:260, salePrice:219, volume:'75 ml',
+      desc:{en:'Marine notes meet clary sage and patchouli in an intense, mineral interpretation of the classic.', az:'Dəniz notları adaçayı və paçuli ilə birləşərək klassik ətrin intensiv, mineral təfsirini yaradır.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p04', brand:'Parfums de Marly', name:{en:'Althaïr Eau de Parfum', az:'Althaïr Eau de Parfum'}, categories:['perfumes'], audiences:['men'],
+      images:[IMG('1588405748880-12d1d2a59f75')], price:520, salePrice:459, volume:'125 ml',
+      desc:{en:'Bourbon vanilla, orange blossom and praline wrapped in woody amber — warm and magnetic.', az:'Burbon vanili, portağal çiçəyi və pralin odunsu kəhrəba notları ilə — isti və cazibədar.'},
+      inStock:true, featured:true, bestSeller:false, isNew:true, active:true },
+    { id:'p05', brand:'Tom Ford', name:{en:'Tobacco Vanille Eau de Parfum', az:'Tobacco Vanille Eau de Parfum'}, categories:['perfumes'], audiences:['men','women'],
+      images:[IMG('1622618991746-fe6004db3a47')], price:890, salePrice:799,
+      variants:[{id:'50', volume:'50 ml', price:590, salePrice:null},{id:'100', volume:'100 ml', price:890, salePrice:799}], defaultVid:'50',
+      desc:{en:'An opulent blend of tobacco leaf, vanilla, cocoa and dried fruits — rich, modern and unisex.', az:'Tütün yarpağı, vanil, kakao və quru meyvələrin dəbdəbəli harmoniyası — zəngin, müasir və uniseks.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p06', brand:'Valentino', name:{en:'Born in Roma Intense', az:'Born in Roma Intense'}, categories:['perfumes'], audiences:['women'],
+      images:[IMG('1595425970377-c9703cf48b6d'), IMG('1615634260167-c8cdede054de')], price:250, salePrice:199,
+      variants:[{id:'50', volume:'50 ml', price:185, salePrice:159},{id:'100', volume:'100 ml', price:250, salePrice:199}], defaultVid:'100',
+      desc:{en:'A warm, sensual fragrance with vanilla and amber notes.', az:'Vanil və kəhrəba notları ilə isti, həssas ətir.'},
+      inStock:true, featured:true, bestSeller:true, isNew:false, active:true },
+    { id:'p07', brand:'Yves Saint Laurent', name:{en:'Libre Eau de Parfum', az:'Libre Eau de Parfum'}, categories:['perfumes'], audiences:['women'],
+      images:[IMG('1600612253971-422e7f7faeb6')], price:289, salePrice:249,
+      variants:[{id:'50', volume:'50 ml', price:225, salePrice:null},{id:'90', volume:'90 ml', price:289, salePrice:249}], defaultVid:'90',
+      desc:{en:'Lavender essence and Moroccan orange blossom on a warm vanilla base — the scent of freedom.', az:'İsti vanil bazası üzərində lavanda və Mərakeş portağal çiçəyi — azadlığın ətri.'},
+      inStock:true, featured:true, bestSeller:false, isNew:false, active:true },
+    { id:'p08', brand:'Carolina Herrera', name:{en:'Good Girl Eau de Parfum', az:'Good Girl Eau de Parfum'}, categories:['perfumes'], audiences:['women'],
+      images:[IMG('1563170351-be82bc888aa4')], price:265, salePrice:219, volume:'80 ml',
+      desc:{en:'Jasmine sambac and tuberose contrasted with roasted tonka bean and cocoa.', az:'Sambak jasmini və tuberoza qovrulmuş tonka paxlası və kakao ilə ziddiyyət yaradır.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p09', brand:'Lancôme', name:{en:'La Vie Est Belle Eau de Parfum', az:'La Vie Est Belle Eau de Parfum'}, categories:['perfumes'], audiences:['women'],
+      images:[IMG('1557170334-a9632e77c6e4')], price:279, salePrice:null, volume:'100 ml',
+      desc:{en:'A luminous iris gourmand with patchouli and praline — joyful and elegant.', az:'Paçuli və pralin ilə parlaq süsən qurmanı — şən və zərif.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true },
+    { id:'p10', brand:'MAC', name:{en:'Matte Lipstick', az:'Mat dodaq boyası'}, categories:['makeup-lips','cosmetics'], audiences:['women'],
+      images:[IMG('1586495777744-4413f21062fa')], price:52, salePrice:42,
+      variants:[
+        {id:'707', color:{en:'Ruby Woo — Red', az:'Ruby Woo — qırmızı'}, code:'707', hex:'#9b111e'},
+        {id:'611', color:{en:'Velvet Teddy — Nude', az:'Velvet Teddy — nüd'}, code:'611', hex:'#a8705e'},
+        {id:'602', color:{en:'Chili — Brick red', az:'Chili — kərpic qırmızı'}, code:'602', hex:'#9c3b2c', inStock:false}
+      ],
+      desc:{en:'A cult matte lipstick with rich colour payoff and a comfortable, long-wearing finish.', az:'Zəngin rəngli, rahat və davamlı mat effektli kult dodaq boyası.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p11', brand:'Fenty Beauty', name:{en:'Pro Filt’r Soft Matte Foundation', az:'Pro Filt’r Soft Matte tonal krem'}, categories:['makeup-face','cosmetics'], audiences:['women'],
+      images:[IMG('1631214540553-ff044a3ff1d4')], price:95, salePrice:null, volume:'32 ml',
+      variants:[
+        {id:'220', color:{en:'Light medium', az:'Açıq-orta'}, code:'220', hex:'#d6a782'},
+        {id:'290', color:{en:'Medium', az:'Orta'}, code:'290', hex:'#ba8659'},
+        {id:'330', color:{en:'Tan', az:'Qarabuğdayı'}, code:'330', hex:'#9a6a43'}
+      ],
+      desc:{en:'A soft-matte, long-wear foundation with buildable medium-to-full coverage.', az:'Orta-tam örtücülüyə qədər artırıla bilən, yumşaq mat və davamlı tonal krem.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true },
+    { id:'p12', brand:'Best Secret Beauty', name:{en:'Liquid Foundation', az:'Maye tonal krem'}, categories:['makeup-face','cosmetics'], audiences:['women'],
+      images:[IMG('1599305090598-fe179d501227')], price:65, salePrice:49, volume:'30 ml',
+      variants:[
+        {id:'01', color:{en:'Ivory', az:'Fil sümüyü'}, code:'01', hex:'#efd5b9'},
+        {id:'03', color:{en:'Beige', az:'Bej'}, code:'03', hex:'#d9b08c'},
+        {id:'05', color:{en:'Sand', az:'Qum'}, code:'05', hex:'#c4956a'}
+      ], defaultVid:'03',
+      desc:{en:'Lightweight, long-lasting foundation with a natural, breathable finish.', az:'Təbii və nəfəs alan effektli, yüngül və uzunömürlü tonal krem.'},
+      inStock:true, featured:true, bestSeller:false, isNew:false, active:true },
+    { id:'p13', brand:'CeraVe', name:{en:'Moisturizing Cream', az:'Nəmləndirici krem'}, categories:['skincare'], audiences:['women','men'],
+      images:[IMG('1556228578-8c89e6adf883')], price:48, salePrice:39, volume:'454 g',
+      desc:{en:'Rich, non-greasy cream with three essential ceramides and hyaluronic acid for 24-hour hydration.', az:'24 saatlıq nəmləndirmə üçün üç əsas seramid və hialuron turşusu ilə zəngin, yağlı iz qoymayan krem.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p14', brand:'La Roche-Posay', name:{en:'Anthelios UVMune 400 SPF50+ Fluid', az:'Anthelios UVMune 400 SPF50+ fluid'}, categories:['skincare'], audiences:['women','men'],
+      images:[IMG('1571781926291-c477ebfd024b')], price:46, salePrice:null, volume:'50 ml',
+      desc:{en:'Ultra-light, invisible fluid with very high UVA/UVB protection for everyday use.', az:'Gündəlik istifadə üçün çox yüksək UVA/UVB qorumalı, ultra-yüngül, görünməz fluid.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true },
+    { id:'p15', brand:'The Ordinary', name:{en:'Niacinamide 10% + Zinc 1%', az:'Niasinamid 10% + Sink 1%'}, categories:['skincare'], audiences:['women','men'],
+      images:[IMG('1620916566398-39f1143ab7be')], price:24, salePrice:19, volume:'30 ml',
+      desc:{en:'A high-strength serum that visibly refines pores and balances oily skin.', az:'Məsamələri görünən şəkildə daraldan və yağlı dərini balanslaşdıran yüksək konsentrasiyalı serum.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true },
+    { id:'p16', brand:'Mustela', name:{en:'Gentle Cleansing Gel', az:'Yumşaq təmizləyici gel'}, categories:['body-care'], audiences:['kids'],
+      images:[IMG('1608248597279-f99d160bfcbc')], price:36, salePrice:29, volume:'500 ml',
+      desc:{en:'A tear-free hair and body cleansing gel with natural avocado, gentle enough for newborns.', az:'Təbii avokado tərkibli, gözləri yandırmayan saç və bədən geli — hətta yenidoğulmuşlar üçün yumşaqdır.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p17', brand:'Chicco', name:{en:'Baby Moments Sweet Perfumed Water', az:'Baby Moments ətirli su'}, categories:['perfumes'], audiences:['kids'],
+      images:[IMG('1526947425960-945c6e72858f')], price:22, salePrice:null, volume:'100 ml',
+      desc:{en:'A delicate, alcohol-free scented water with a soft, clean fragrance for little ones.', az:'Balacalar üçün yumşaq və təmiz qoxulu, spirtsiz incə ətirli su.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true },
+    { id:'p18', brand:'Johnson’s', name:{en:'Baby Shampoo', az:'Uşaq şampunu'}, categories:['hair-care'], audiences:['kids'],
+      images:[IMG('1535585209827-a15fcdbc4c2d')], price:14, salePrice:11, volume:'500 ml',
+      desc:{en:'The classic No More Tears formula — mild, gentle cleansing for soft, shiny hair.', az:'Klassik “No More Tears” formulası — yumşaq və parlaq saçlar üçün incə təmizləmə.'},
+      inStock:true, featured:false, bestSeller:false, isNew:false, active:true },
+    { id:'p19', brand:'Dior', name:{en:'Sauvage Gift Set', az:'Sauvage hədiyyə dəsti'}, categories:['gift-sets'], audiences:['men'],
+      images:[IMG('1549465220-1a8b9238cd48')], price:360, salePrice:309, volume:'100 ml + 50 ml',
+      desc:{en:'Sauvage Eau de Parfum 100 ml with a matching shower gel, presented in an elegant gift box.', az:'Zərif hədiyyə qutusunda Sauvage Eau de Parfum 100 ml və uyğun duş geli.'},
+      inStock:true, featured:true, bestSeller:false, isNew:false, active:true },
+    { id:'p20', brand:'Yves Saint Laurent', name:{en:'Libre Gift Set', az:'Libre hədiyyə dəsti'}, categories:['gift-sets'], audiences:['women'],
+      images:[IMG('1513885535751-8b9238bd345a')], price:310, salePrice:null, volume:'50 ml + 10 ml',
+      desc:{en:'Libre Eau de Parfum 50 ml with a 10 ml travel spray and a silky body lotion.', az:'Libre Eau de Parfum 50 ml, 10 ml səyahət spreyi və ipəksi bədən losyonu.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true },
+    { id:'p21', brand:'L’Occitane', name:{en:'Shea Butter Hand Cream', az:'Şi yağlı əl kremi'}, categories:['body-care'], audiences:['women','men'],
+      images:[IMG('1612817288484-6f916006741a')], price:58, salePrice:49, volume:'150 ml',
+      desc:{en:'Enriched with 20% shea butter to nourish and protect very dry hands.', az:'Çox quru əlləri qidalandırmaq və qorumaq üçün 20% şi yağı ilə zənginləşdirilib.'},
+      inStock:true, featured:false, bestSeller:false, isNew:false, active:true },
+    { id:'p22', brand:'Kérastase', name:{en:'Elixir Ultime Hair Oil', az:'Elixir Ultime saç yağı'}, categories:['hair-care'], audiences:['women','men'],
+      images:[IMG('1611930022073-b7a4ba5fcccd')], price:115, salePrice:95, volume:'100 ml',
+      desc:{en:'A multi-use beautifying hair oil for intense shine, softness and frizz control.', az:'Güclü parlaqlıq, yumşaqlıq və qabarmaya qarşı nəzarət üçün çoxməqsədli saç yağı.'},
+      inStock:true, featured:false, bestSeller:true, isNew:false, active:true },
+    { id:'p23', brand:'Real Techniques', name:{en:'Everyday Essentials Brush Set', az:'Everyday Essentials fırça dəsti'}, categories:['accessories'], audiences:['women'],
+      images:[IMG('1512496015851-a90fb38ba796')], price:55, salePrice:45,
+      desc:{en:'Four essential brushes and a sponge for flawless foundation, concealer and powder.', az:'Qüsursuz tonal krem, konsiler və pudra üçün dörd əsas fırça və süngər.'},
+      inStock:true, featured:false, bestSeller:false, isNew:false, active:true },
+    { id:'p24', brand:'Nivea Men', name:{en:'Sensitive After Shave Balm', az:'Sensitive təraşdan sonra balzam'}, categories:['skincare'], audiences:['men'],
+      images:[IMG('1621607512214-68297480165e')], price:18, salePrice:null, volume:'100 ml',
+      desc:{en:'Alcohol-free balm with chamomile and vitamin E to soothe skin after shaving.', az:'Təraşdan sonra dərini sakitləşdirmək üçün çobanyastığı və E vitamini ilə spirtsiz balzam.'},
+      inStock:false, featured:false, bestSeller:false, isNew:false, active:true },
+    { id:'p25', brand:'Chicco', name:{en:'Baby Moments Gift Set', az:'Baby Moments hədiyyə dəsti'}, categories:['gift-sets','body-care'], audiences:['kids'],
+      images:[IMG('1607344645866-009c320b63e0')], price:45, salePrice:38,
+      desc:{en:'A gentle bath set with body wash, shampoo and perfumed water — a lovely gift for new parents.', az:'Bədən geli, şampun və ətirli sudan ibarət incə vanna dəsti — gənc valideynlər üçün gözəl hədiyyə.'},
+      inStock:true, featured:false, bestSeller:false, isNew:true, active:true }
+  ]
+};
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
+const store = {
+  get(k, fb) { try { const v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch { return fb; } },
+  set(k, v)  { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable: keep working in memory */ } },
+  del(k)     { try { localStorage.removeItem(k); } catch {} }
+};
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const norm = s => String(s ?? '').toLowerCase()
+  .replace(/ə/g,'e').replace(/ı/g,'i').replace(/İ/g,'i')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`]/g,'');
+
+let lang = (() => {
+  const saved = store.get(KEYS.lang, null);
+  if (CONFIG.languages.includes(saved)) return saved;
+  return (navigator.language || '').toLowerCase().startsWith('az') ? 'az' : CONFIG.defaultLang;
+})();
+function t(key, vars) {
+  let s = I18N[lang]?.[key] ?? I18N.en[key] ?? key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(vars[k]);
+  return s;
+}
+const L = o => (o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.en || ''));
+const fmtNum = n => { const r = Math.round(n * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(2); };
+const money = n => `${fmtNum(n)} ${CONFIG.currency}`;
+
+/* Icons */
+const ICONS = {
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  bag:'<path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h11"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  chat:'<path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 10.5h6M9 13.5h4"/>',
+  sparkle:'<path d="M12 3.5l1.7 5.1 5.3 1.7-5.3 1.7L12 17.1l-1.7-5.1L5 10.3l5.3-1.7L12 3.5Z"/><path d="M18.5 16v4M16.5 18h4"/>',
+  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8s-1.5-4.5-4-3.8C6 4.8 7 8 12 8Zm0 0s1.5-4.5 4-3.8C18 4.8 17 8 12 8Z"/>',
+  filter:'<path d="M4 7h16M7 12h10M10 17h4"/>',
+  trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+  instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+  facebook:'<path d="M14.5 8.5H17V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V8.5Z"/>',
+  tiktok:'<path d="M14 4v10.8a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 4c.4 2.6 2.4 4.5 5 4.7"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4V8Z"/><path d="M4 8l8 4 8-4M12 12v8"/>'
+};
+const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n] || ''}</svg>`;
+
+/* Elegant fallback artwork used when an external image fails or is missing */
+function fallbackSVG(kind) {
+  const g = 'url(#g)', st = '#b79a6a';
+  const shapes = {
+    perfume:`<rect x="168" y="92" width="64" height="48" rx="6" fill="#b08d57"/><rect x="186" y="138" width="28" height="22" fill="#cdb892"/><rect x="112" y="158" width="176" height="208" rx="30" fill="${g}" stroke="${st}" stroke-width="3"/><rect x="152" y="238" width="96" height="52" rx="3" fill="none" stroke="${st}" stroke-width="2"/>`,
+    lipstick:`<rect x="166" y="258" width="68" height="120" rx="6" fill="#2b251e"/><rect x="173" y="206" width="54" height="56" fill="#c9ad7f"/><path d="M180 206V150l40-22v78Z" fill="#8c2f2f"/>`,
+    tube:`<path d="M156 110h88l-6 226h-76Z" fill="${g}" stroke="${st}" stroke-width="3"/><rect x="166" y="334" width="68" height="44" rx="6" fill="#b08d57"/><rect x="176" y="190" width="48" height="70" rx="3" fill="none" stroke="${st}" stroke-width="2"/>`,
+    jar:`<rect x="122" y="196" width="156" height="50" rx="10" fill="#b08d57"/><rect x="110" y="242" width="180" height="124" rx="24" fill="${g}" stroke="${st}" stroke-width="3"/>`,
+    gift:`<rect x="112" y="206" width="176" height="160" fill="${g}" stroke="${st}" stroke-width="3"/><rect x="102" y="180" width="196" height="40" fill="#e3d4ba" stroke="${st}" stroke-width="3"/><rect x="190" y="180" width="20" height="186" fill="#8c2f2f"/><ellipse cx="180" cy="168" rx="24" ry="14" fill="none" stroke="#8c2f2f" stroke-width="6"/><ellipse cx="220" cy="168" rx="24" ry="14" fill="none" stroke="#8c2f2f" stroke-width="6"/>`
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#faf5ec"/><stop offset="1" stop-color="#e2d3b9"/></linearGradient></defs><rect width="400" height="500" fill="#f4eee4"/><circle cx="200" cy="250" r="170" fill="#efe6d6"/>${shapes[kind] || shapes.jar}<text x="200" y="440" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="6" fill="#8b7350">BEST SECRET</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const imgTag = (src, alt, kind = 'jar', { eager = false, cls = '' } = {}) =>
+  `<img src="${esc(src || fallbackSVG(kind))}" alt="${esc(alt)}" data-kind="${kind}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || img.dataset.fallen) return;
+  img.dataset.fallen = '1';
+  img.src = fallbackSVG(img.dataset.kind || 'jar');
+}, true);
+
+/* =========================================================
+   STATE
+   ========================================================= */
+function loadCatalog() {
+  const saved = store.get(KEYS.catalog, null);
+  if (saved && saved.version === SEED.version && Array.isArray(saved.products) && Array.isArray(saved.categories)) return saved;
+  return clone(SEED);
+}
+let catalog = loadCatalog();
+const saveCatalog = () => store.set(KEYS.catalog, catalog);
+let cart = (store.get(KEYS.cart, []) || []).filter(i => i && i.pid && i.qty > 0);
+const saveCart = () => store.set(KEYS.cart, cart);
+let shop = { aud: '', cat: '', q: '', sale: false, sort: 'recommended' };
+let pd = null;           // product details state
+let adminTab = 'dashboard', adminQ = '';
+
+/* =========================================================
+   CATALOG HELPERS (business logic, independent of the UI)
+   ========================================================= */
+const getProduct = id => catalog.products.find(p => p.id === id);
+const activeProducts = () => catalog.products.filter(p => p.active);
+const catById = id => catalog.categories.find(c => c.id === id);
+const audById = id => catalog.audiences.find(a => a.id === id);
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+const topCats = () => catalog.categories.filter(c => !c.parentId).sort(byOrder);
+const childCats = id => catalog.categories.filter(c => c.parentId === id).sort(byOrder);
+function descendants(id) {
+  const set = new Set([id]); let grew = true;
+  while (grew) { grew = false; for (const c of catalog.categories) if (c.parentId && set.has(c.parentId) && !set.has(c.id)) { set.add(c.id); grew = true; } }
+  return set;
+}
+const inCat = (p, catId) => { const s = descendants(catId); return p.categories.some(c => s.has(c)); };
+const variantOf = (p, vid) => (p.variants || []).find(v => v.id === vid) || null;
+function defaultVariant(p) {
+  if (!p.variants?.length) return null;
+  const pref = variantOf(p, p.defaultVid);
+  if (pref && pref.inStock !== false) return pref;
+  return p.variants.find(v => v.inStock !== false) || pref || p.variants[0];
+}
+function pricing(p, v) {
+  const own = v && v.price != null;
+  const price = own ? v.price : p.price;
+  const raw = own ? v.salePrice : p.salePrice;
+  const valid = raw != null && raw !== '' && raw >= 0 && raw < price;
+  const sale = valid ? Number(raw) : null;
+  return { price, sale, final: valid ? sale : price, pct: valid ? Math.round((1 - sale / price) * 100) : 0 };
+}
+const inStock = (p, v) => p.inStock !== false && (!v || v.inStock !== false);
+const anyInStock = p => p.inStock !== false && (!p.variants?.length || p.variants.some(v => v.inStock !== false));
+const maxPct = p => p.variants?.length ? Math.max(...p.variants.map(v => pricing(p, v).pct)) : pricing(p, null).pct;
+const attrs = (p, v) => ({ volume: v?.volume ?? p.volume ?? '', color: v?.color ?? p.color ?? null, code: v?.code ?? p.code ?? '' });
+const isShade = p => !!p.variants?.some(v => v.hex);
+function kindOf(p) {
+  const c = p.categories || [];
+  if (c.includes('gift-sets')) return 'gift';
+  if (c.includes('perfumes')) return 'perfume';
+  if (c.includes('makeup-lips')) return 'lipstick';
+  if (c.some(x => ['hair-care','body-care','makeup-face'].includes(x))) return 'tube';
+  return 'jar';
+}
+const pName = p => `${p.brand} ${L(p.name)}`;
+function haystack(p) {
+  const parts = [p.brand, p.name?.en, p.name?.az, p.volume, p.code, p.color?.en, p.color?.az];
+  p.categories.forEach(id => { let c = catById(id); while (c) { parts.push(c.name.en, c.name.az); c = c.parentId ? catById(c.parentId) : null; } });
+  (p.variants || []).forEach(v => parts.push(v.volume, v.code, v.color?.en, v.color?.az));
+  return norm(parts.filter(Boolean).join(' '));
+}
+function filterProducts({ aud = '', cat = '', q = '', sale = false } = {}) {
+  let list = activeProducts();
+  if (aud) list = list.filter(p => p.audiences.includes(aud));
+  if (cat) { const s = descendants(cat); list = list.filter(p => p.categories.some(c => s.has(c))); }
+  if (sale) list = list.filter(p => maxPct(p) > 0);
+  if (q && q.trim()) { const terms = norm(q).split(/\s+/).filter(Boolean); list = list.filter(p => { const h = haystack(p); return terms.every(tk => h.includes(tk)); }); }
+  return list;
+}
+function sortProducts(list, sort) {
+  const idx = new Map(catalog.products.map((p, i) => [p.id, i]));
+  const fin = p => pricing(p, defaultVariant(p)).final;
+  const score = p => (anyInStock(p) ? 10 : 0) + (p.featured ? 3 : 0) + (p.bestSeller ? 2 : 0) + (p.isNew ? 1 : 0);
+  const arr = [...list];
+  switch (sort) {
+    case 'price-asc': arr.sort((a, b) => fin(a) - fin(b)); break;
+    case 'price-desc': arr.sort((a, b) => fin(b) - fin(a)); break;
+    case 'name': arr.sort((a, b) => pName(a).localeCompare(pName(b), lang === 'az' ? 'az' : 'en')); break;
+    case 'discount': arr.sort((a, b) => maxPct(b) - maxPct(a) || idx.get(a.id) - idx.get(b.id)); break;
+    default: arr.sort((a, b) => score(b) - score(a) || idx.get(a.id) - idx.get(b.id));
+  }
+  return arr;
+}
+const waNumber = () => String(catalog.settings?.whatsapp || CONFIG.whatsappNumber || '').replace(/\D/g, '');
+const waUrl = text => `https://wa.me/${waNumber()}?text=${encodeURIComponent(text)}`;
+
+/* =========================================================
+   CART
+   ========================================================= */
+function cartLines() {
+  return cart.map(it => {
+    const p = getProduct(it.pid);
+    if (!p || !p.active) return null;
+    const v = it.vid ? variantOf(p, it.vid) : null;
+    if (it.vid && !v) return null;
+    const pr = pricing(p, v);
+    return { ...it, p, v, pr, at: attrs(p, v), sub: pr.final * it.qty, saved: (pr.price - pr.final) * it.qty };
+  }).filter(Boolean);
+}
+function cartTotals(lines = cartLines()) {
+  return lines.reduce((a, l) => ({ count: a.count + l.qty, total: a.total + l.sub, original: a.original + l.pr.price * l.qty, saved: a.saved + l.saved }), { count: 0, total: 0, original: 0, saved: 0 });
+}
+function addToCart(pid, vid, qty = 1) {
+  const p = getProduct(pid); if (!p) return false;
+  const v = vid ? variantOf(p, vid) : defaultVariant(p);
+  if (!inStock(p, v)) { toast(t('toast.oos')); return false; }
+  const key = `${pid}|${v?.id || ''}`;
+  const ex = cart.find(i => i.key === key);
+  if (ex) ex.qty = Math.min(99, ex.qty + qty); else cart.push({ key, pid, vid: v?.id || null, qty: Math.min(99, qty) });
+  saveCart(); updateCartUI(true);
+  toast(`${t('toast.added')} · ${p.brand}`, { label: t('toast.view'), run: openCart });
+  return true;
+}
+function setQty(key, qty) {
+  const it = cart.find(i => i.key === key); if (!it) return;
+  if (qty < 1) cart = cart.filter(i => i.key !== key); else it.qty = Math.min(99, qty);
+  saveCart(); updateCartUI();
+}
+function updateCartUI(bump = false) {
+  const { count } = cartTotals();
+  const el = $('#cartCount');
+  el.textContent = count > 99 ? '99+' : count;
+  el.toggleAttribute('data-zero', count === 0);
+  $('#cartBtn').setAttribute('aria-label', t('nav.cartCount', { n: count }));
+  if (bump && !reduceMotion) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  if (isOpen('#cartLayer')) renderCart();
+}
+function buildOrderMessage() {
+  const lines = cartLines(), tt = cartTotals(lines), out = [t('wa.greeting'), ''];
+  lines.forEach((l, i) => {
+    out.push(`${i + 1}. ${pName(l.p)}`);
+    if (l.at.volume) out.push(`   - ${t('wa.volume')}: ${l.at.volume}`);
+    if (l.at.color) out.push(`   - ${t('wa.colour')}: ${L(l.at.color)}`);
+    if (l.at.code) out.push(`   - ${t('wa.code')}: ${l.at.code}`);
+    out.push(`   - ${t('wa.qty')}: ${l.qty}`);
+    out.push(l.pr.sale != null
+      ? `   - ${t('wa.price')}: ${money(l.pr.sale)} (${t('wa.was')}: ${money(l.pr.price)}, -${l.pr.pct}%)`
+      : `   - ${t('wa.price')}: ${money(l.pr.price)}`);
+    out.push(`   - ${t('wa.subtotal')}: ${money(l.sub)}`, '');
+  });
+  if (tt.saved > 0) out.push(`${t('wa.savings')}: ${money(tt.saved)}`);
+  out.push(`${t('wa.total')}: ${money(tt.total)}`, '', t('wa.closing'));
+  return out.join('\n');
+}
+
+/* =========================================================
+   LAYERS (modal, drawers, sheets) with focus management
+   ========================================================= */
+const layerStack = [];
+const isOpen = sel => { const el = typeof sel === 'string' ? $(sel) : sel; return !!el && layerStack.some(l => l.el === el); };
+function openLayer(el, focusSel) {
+  if (isOpen(el)) return;
+  el.hidden = false;
+  layerStack.push({ el, ret: document.activeElement });
+  document.body.classList.add('locked');
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (isOpen(el)) el.classList.add('open'); }));
+  setTimeout(() => {
+    const f = (focusSel && $(focusSel, el)) || $('[data-autofocus]', el) || $('button, a[href], input', el);
+    f?.focus({ preventScroll: true });
+  }, 60);
+}
+function closeLayer(el, { restore = true } = {}) {
+  el = el || layerStack.at(-1)?.el; if (!el) return;
+  const i = layerStack.findIndex(l => l.el === el); if (i < 0) return;
+  const { ret } = layerStack.splice(i, 1)[0];
+  el.classList.remove('open');
+  setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, reduceMotion ? 0 : 420);
+  if (!layerStack.length && !$('#filters.open')) document.body.classList.remove('locked');
+  if (restore && ret && document.contains(ret)) ret.focus({ preventScroll: true });
+}
+const closeAllLayers = () => { while (layerStack.length) closeLayer(layerStack.at(-1).el, { restore: false }); };
+
+/* =========================================================
+   TOASTS
+   ========================================================= */
+function toast(msg, act) {
+  const box = $('#toasts');
+  const el = document.createElement('div');
+  el.className = 'toast'; el.setAttribute('role', 'status');
+  el.innerHTML = `${icon('check')}<span>${esc(msg)}</span>${act ? `<button type="button">${esc(act.label)}</button>` : ''}`;
+  const dismiss = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+  if (act) el.querySelector('button').addEventListener('click', () => { dismiss(); act.run(); });
+  box.appendChild(el);
+  while (box.children.length > 2) box.firstElementChild.remove();
+  setTimeout(dismiss, 3400);
+}
+
+/* =========================================================
+   RENDER: shared pieces
+   ========================================================= */
+function priceHTML(pr, { off = true } = {}) {
+  return pr.sale != null
+    ? `<span class="price-now is-sale"><span class="sr-only">${t('pd.discounted')}: </span>${money(pr.sale)}</span><span class="price-old"><span class="sr-only">${t('pd.original')}: </span>${money(pr.price)}</span>${off ? `<span class="price-off">-${pr.pct}%</span>` : ''}`
+    : `<span class="price-now">${money(pr.price)}</span>`;
+}
+function productCard(p) {
+  const v = defaultVariant(p), pr = pricing(p, v), at = attrs(p, v), ok = anyInStock(p);
+  const cat = catById(p.categories[0]);
+  const shades = (p.variants || []).filter(x => x.hex);
+  const vols = (p.variants || []).filter(x => x.volume);
+  let meta;
+  if (shades.length) meta = `<span class="swatches">${shades.slice(0, 4).map(s => `<i class="swatch-dot" style="background:${esc(s.hex)}"></i>`).join('')}</span><span>${t('card.shades', { n: shades.length })}${at.code ? ` · ${esc(at.code)}` : ''}</span>`;
+  else meta = esc([cat && L(cat.name), vols.length > 1 ? vols.map(x => x.volume).join(' / ') : at.volume, at.code && `${t('pd.code')} ${at.code}`].filter(Boolean).join(' · '));
+  const pct = maxPct(p);
+  const badges = [
+    pct > 0 ? `<span class="badge badge-sale">-${pct}%</span>` : '',
+    p.isNew ? `<span class="badge badge-new">${t('card.new')}</span>` : '',
+    p.bestSeller && !p.isNew ? `<span class="badge badge-best">${t('card.best')}</span>` : '',
+    !ok ? `<span class="badge badge-oos">${t('card.oos')}</span>` : ''
+  ].join('');
+  const addAttrs = `data-action="add" data-pid="${p.id}" ${ok ? '' : 'disabled'}`;
+  return `<article class="card" data-action="open" data-pid="${p.id}">
+    <div class="card-media">
+      ${imgTag(p.images?.[0], pName(p), kindOf(p))}
+      <div class="badges">${badges}</div>
+      <button class="quick-add" ${addAttrs} tabindex="-1" aria-hidden="true">${icon('bag')}<span>${ok ? t('card.add') : t('card.oos')}</span></button>
+    </div>
+    <div class="card-body">
+      <p class="card-brand">${esc(p.brand)}</p>
+      <h3 class="card-title"><button data-action="open" data-pid="${p.id}" aria-label="${esc(t('card.view', { name: pName(p) }))}">${esc(L(p.name))}</button></h3>
+      <p class="card-meta">${meta}</p>
+      <div class="price">${priceHTML(pr)}</div>
+      <button class="card-add" ${addAttrs}>${icon('bag')}<span>${ok ? t('card.add') : t('card.oos')}</span></button>
+    </div>
+  </article>`;
+}
+/* Keyboard users get the visible card-add button via focus; hover users get the quick-add overlay */
+function sectionHead(eyebrow, title, sub, link) {
+  return `<div class="section-head reveal"><div><p class="eyebrow">${eyebrow}</p><h2 class="section-title">${title}</h2>${sub ? `<p class="section-sub">${sub}</p>` : ''}</div>${link ? `<a class="link-arrow" href="${link}">${t('viewAll')} ${icon('arrow')}</a>` : ''}</div>`;
+}
+const gridHTML = list => `<div class="grid">${list.map(productCard).join('')}</div>`;
+
+/* =========================================================
+   VIEW: Home
+   ========================================================= */
+function renderHome() {
+  const act = activeProducts();
+  const brands = new Set(act.map(p => p.brand)).size;
+  const hp = getProduct('p06')?.active ? getProduct('p06') : act.find(p => p.bestSeller) || act[0];
+  const hv = hp ? defaultVariant(hp) : null, hpr = hp ? pricing(hp, hv) : null;
+  const feat = sortProducts(act.filter(p => p.featured), 'recommended').slice(0, 4);
+  const best = sortProducts(act.filter(p => p.bestSeller), 'recommended').slice(0, 4);
+  const fresh = act.filter(p => p.isNew).slice(0, 4);
+  const offers = sortProducts(act.filter(p => maxPct(p) > 0), 'discount').slice(0, 4);
+  const maxOff = offers.length ? maxPct(offers[0]) : 0;
+  const cats = topCats();
+
+  return `
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">${t('hero.eyebrow')}</p>
+        <h1>${t('hero.title')}</h1>
+        <p class="lead">${t('hero.lead')}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-dark" href="#/shop">${t('hero.cta')} ${icon('arrow')}</a>
+          <button class="btn btn-ghost" data-action="scroll" data-target="home-cats">${t('hero.cta2')}</button>
+        </div>
+        <div class="hero-meta">
+          <div><strong>${act.length}</strong><span>${t('hero.products')}</span></div>
+          <div><strong>${brands}</strong><span>${t('hero.brands')}</span></div>
+          <div><strong>${cats.length}</strong><span>${t('hero.categories')}</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="false">
+        <div class="arch-frame" aria-hidden="true"></div>
+        <div class="arch">${imgTag(HERO.main, 'Luxury perfume bottle', 'perfume', { eager: true })}</div>
+        <div class="orb">${imgTag(HERO.orb, 'Cosmetics', 'jar', { eager: true })}</div>
+        ${hp ? `<button class="float-card" data-action="open" data-pid="${hp.id}">
+          ${imgTag(hp.images?.[0], pName(hp), kindOf(hp), { eager: true })}
+          <span><small>${t('hero.cardLabel')}</small><b>${esc(L(hp.name))}</b><span class="price">${priceHTML(hpr, { off: false })}</span></span>
+        </button>` : ''}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="home-aud">
+    <div class="container">
+      ${sectionHead(t('aud.eyebrow'), t('aud.title'), t('aud.sub'))}
+      <div class="aud-grid">
+        ${catalog.audiences.map(a => `
+          <a class="aud-card reveal" href="#/shop?aud=${a.id}">
+            ${imgTag(a.image, L(a.name), 'perfume')}
+            <span class="pill-glass">${t('aud.count', { n: filterProducts({ aud: a.id }).length })}</span>
+            <span class="aud-body"><h3>${esc(L(a.name))}</h3><p>${esc(L(a.tagline))}</p><span class="aud-cta">${t('aud.cta')} ${icon('arrow')}</span></span>
+          </a>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="home-cats">
+    <div class="container">
+      ${sectionHead(t('cat.eyebrow'), t('cat.title'), t('cat.sub'), '#/shop')}
+      <div class="cat-grid">
+        ${cats.map(c => `
+          <a class="cat-card reveal" href="#/shop?cat=${c.id}">
+            <div class="cat-media">${imgTag(c.image, L(c.name), 'jar')}</div>
+            <h3>${esc(L(c.name))}</h3>
+            <span>${t('cat.count', { n: filterProducts({ cat: c.id }).length })}</span>
+          </a>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  ${feat.length ? `<section class="section"><div class="container">${sectionHead(t('feat.eyebrow'), t('feat.title'), t('feat.sub'), '#/shop')}<div class="reveal">${gridHTML(feat)}</div></div></section>` : ''}
+
+  ${offers.length ? `<section class="section tight"><div class="container">
+    <div class="offer-band reveal">
+      <div class="offer-copy">
+        <p class="eyebrow">${t('offer.eyebrow')}</p>
+        <h2 class="section-title">${t('offer.title')}</h2>
+        <p class="section-sub">${t('offer.sub')}</p>
+        <div class="offer-big"><small>${t('offer.upto')}</small><b>-${maxOff}%</b></div>
+        <div><a class="btn btn-gold" href="#/shop?sale=1&sort=discount">${t('offer.cta')} ${icon('arrow')}</a></div>
+      </div>
+      <div class="offer-media">${imgTag(HERO.offer, t('offer.title'), 'perfume')}</div>
+    </div>
+    <div class="reveal">${gridHTML(offers)}</div>
+  </div></section>` : ''}
+
+  ${best.length ? `<section class="section alt"><div class="container">${sectionHead(t('best.eyebrow'), t('best.title'), t('best.sub'), '#/shop')}<div class="reveal">${gridHTML(best)}</div></div></section>` : ''}
+
+  ${fresh.length ? `<section class="section"><div class="container">${sectionHead(t('new.eyebrow'), t('new.title'), t('new.sub'), '#/shop')}<div class="reveal">${gridHTML(fresh)}</div></div></section>` : ''}
+
+  <section class="container">
+    <div class="trust reveal">
+      ${[['sparkle', 1], ['chat', 2], ['heart', 3], ['gift', 4]].map(([ic, n]) => `
+        <div class="trust-item"><span class="trust-icon">${icon(ic)}</span><div><h4>${t(`trust.${n}.t`)}</h4><p>${t(`trust.${n}.d`)}</p></div></div>`).join('')}
+    </div>
+  </section>
+  <div style="height:96px"></div>`;
+}
+
+/* =========================================================
+   VIEW: Shop / catalog
+   ========================================================= */
+function renderShop() {
+  const sorts = [['recommended', 'sort.recommended'], ['price-asc', 'sort.priceAsc'], ['price-desc', 'sort.priceDesc'], ['name', 'sort.name'], ['discount', 'sort.discount']];
+  return `
+  <section class="page-head"><div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">${t('nav.home')}</a><span aria-hidden="true">/</span><a href="#/shop">${t('nav.shop')}</a><span aria-hidden="true" id="crumbSep">/</span><span id="crumbCur" aria-current="page"></span></nav>
+    <h1 class="page-title" id="shopTitle"></h1>
+    <p class="page-sub" id="shopSub"></p>
+  </div></section>
+  <div class="container shop-layout">
+    <aside class="filters" id="filters" aria-label="${t('shop.filters')}">
+      <div class="f-mobile-head"><h2>${t('shop.filters')}</h2><button class="icon-btn" data-action="filters-toggle" aria-label="${t('nav.close')}">${icon('close')}</button></div>
+      <div class="f-scroll">
+        <div class="search-field">${icon('search')}<input type="search" id="shopSearch" value="${esc(shop.q)}" placeholder="${esc(t('shop.search'))}" aria-label="${t('nav.search')}" autocomplete="off"></div>
+        <div><h3 class="f-title">${t('shop.audience')}</h3><div class="chips" id="fAud"></div></div>
+        <div><h3 class="f-title">${t('shop.categories')}</h3><ul class="cat-list" id="fCats"></ul></div>
+        <div><h3 class="f-title">${t('shop.offers')}</h3><label class="toggle"><input type="checkbox" id="fSale" ${shop.sale ? 'checked' : ''}><span>${t('shop.saleOnly')}</span></label></div>
+        <div><button class="btn btn-ghost btn-sm" data-action="shop-clear">${t('shop.clear')}</button></div>
+      </div>
+      <div class="f-mobile-foot"><button class="btn btn-dark btn-block" data-action="filters-toggle" id="fApply"></button></div>
+    </aside>
+    <div class="shop-main">
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-sm filters-toggle" data-action="filters-toggle" aria-controls="filters" aria-expanded="false">${icon('filter')} ${t('shop.showFilters')}</button>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <label class="sort"><span>${t('shop.sort')}</span>
+          <select class="select" id="sortSel" aria-label="${t('shop.sort')}">${sorts.map(([v, k]) => `<option value="${v}" ${shop.sort === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select>
+        </label>
+      </div>
+      <div class="active-chips" id="activeChips"></div>
+      <div id="shopGrid"></div>
+    </div>
+  </div>`;
+}
+function shopHash() {
+  const p = new URLSearchParams();
+  if (shop.aud) p.set('aud', shop.aud);
+  if (shop.cat) p.set('cat', shop.cat);
+  if (shop.q.trim()) p.set('q', shop.q.trim());
+  if (shop.sale) p.set('sale', '1');
+  if (shop.sort !== 'recommended') p.set('sort', shop.sort);
+  const s = p.toString();
+  return '#/shop' + (s ? '?' + s : '');
+}
+function refreshShop() {
+  if (!$('#shopGrid')) return;
+  const aud = audById(shop.aud), cat = catById(shop.cat);
+  // Audience chips
+  $('#fAud').innerHTML = [{ id: '', label: t('shop.all') }, ...catalog.audiences.map(a => ({ id: a.id, label: L(a.name) }))]
+    .map(a => `<button class="chip" data-action="f-aud" data-id="${a.id}" aria-pressed="${shop.aud === a.id}">${esc(a.label)}</button>`).join('');
+  // Category list with live counts (respecting the other filters)
+  const base = filterProducts({ aud: shop.aud, q: shop.q, sale: shop.sale });
+  const count = id => base.filter(p => inCat(p, id)).length;
+  const catBtn = (c, sub) => { const n = count(c.id); return `<li><button class="cat-btn${sub ? ' sub' : ''}" data-action="f-cat" data-id="${c.id}" aria-pressed="${shop.cat === c.id}" ${n ? '' : 'data-empty'}><span>${esc(L(c.name))}</span><span class="n">${n}</span></button></li>`; };
+  $('#fCats').innerHTML = `<li><button class="cat-btn" data-action="f-cat" data-id="" aria-pressed="${!shop.cat}"><span>${t('shop.allCats')}</span><span class="n">${base.length}</span></button></li>` +
+    topCats().map(c => catBtn(c, false) + childCats(c.id).map(s => catBtn(s, true)).join('')).join('');
+  $('#fSale').checked = shop.sale;
+  // Title & breadcrumb
+  const title = cat ? L(cat.name) : aud ? L(aud.name) : shop.sale ? t('shop.saleTitle') : t('shop.title');
+  $('#shopTitle').textContent = title;
+  $('#crumbCur').textContent = (cat || aud || shop.sale) ? title : '';
+  $('#crumbSep').hidden = !(cat || aud || shop.sale);
+  $('#shopSub').textContent = shop.q.trim() ? t('shop.searchFor', { q: shop.q.trim() }) : (cat && aud ? L(aud.name) : '');
+  // Results
+  const list = sortProducts(filterProducts(shop), shop.sort);
+  const countTxt = list.length === 1 ? t('shop.result1') : t('shop.results', { n: list.length });
+  $('#resultCount').textContent = countTxt;
+  $('#fApply').textContent = t('shop.showResults', { n: list.length });
+  // Active filter chips
+  const chips = [];
+  if (aud) chips.push(['aud', L(aud.name)]);
+  if (cat) chips.push(['cat', L(cat.name)]);
+  if (shop.sale) chips.push(['sale', t('shop.sale')]);
+  if (shop.q.trim()) chips.push(['q', `“${shop.q.trim()}”`]);
+  $('#activeChips').innerHTML = chips.map(([k, label]) => `<button class="active-chip" data-action="chip-remove" data-kind="${k}" aria-label="${esc(t('shop.remove', { name: label }))}">${esc(label)} ${icon('close')}</button>`).join('');
+  // Grid or empty state
+  let html;
+  if (list.length) html = `<div class="grid fade-in">${list.map(productCard).join('')}</div>`;
+  else {
+    let kt = 'filter';
+    if (shop.q.trim()) kt = 'search';
+    else if (cat && !activeProducts().some(p => inCat(p, cat.id))) kt = 'cat';
+    html = `<div class="empty fade-in"><div class="empty-icon">${icon(kt === 'search' ? 'search' : kt === 'cat' ? 'box' : 'filter')}</div>
+      <h3>${t(`empty.${kt}.t`)}</h3><p>${esc(t(`empty.${kt}.d`, { q: shop.q.trim() }))}</p>
+      ${kt === 'cat' ? `<a class="btn btn-dark" href="#/shop">${t('nav.all')}</a>` : `<button class="btn btn-dark" data-action="shop-clear">${t('empty.cta')}</button>`}</div>`;
+  }
+  $('#shopGrid').innerHTML = html;
+  const h = shopHash();
+  if (location.hash !== h) history.replaceState(null, '', h);
+  setActiveNav();
+}
+function toggleFilters(force) {
+  const f = $('#filters'); if (!f) return;
+  const open = force ?? !f.classList.contains('open');
+  f.classList.toggle('open', open);
+  $$('.filters-toggle').forEach(b => b.setAttribute('aria-expanded', open));
+  if (open) { document.body.classList.add('locked'); setTimeout(() => $('#filters .f-mobile-head button')?.focus(), 60); }
+  else { if (!layerStack.length) document.body.classList.remove('locked'); }
+}
+
+/* =========================================================
+   Product details modal
+   ========================================================= */
+function openProduct(pid) {
+  const p = getProduct(pid); if (!p || !p.active) return;
+  const v = defaultVariant(p);
+  pd = { pid, vid: v?.id || null, qty: 1, img: 0 };
+  renderProductModal();
+  openLayer($('#productLayer'), '.modal-close');
+}
+function renderProductModal(focusSel) {
+  if (!pd) return;
+  const p = getProduct(pd.pid); if (!p) return;
+  const v = variantOf(p, pd.vid), pr = pricing(p, v), at = attrs(p, v), ok = inStock(p, v);
+  const imgs = p.images?.length ? p.images : [''];
+  const shades = isShade(p);
+  const cats = p.categories.map(catById).filter(Boolean);
+  const auds = p.audiences.map(audById).filter(Boolean);
+  const optLabel = shades ? `${t('pd.shade')} <span>${esc(L(at.color))}${at.code ? ` · ${esc(at.code)}` : ''}</span>` : `${t('pd.volume')} <span>${esc(at.volume)}</span>`;
+  const specs = [
+    [t('pd.brand'), p.brand],
+    [t('pd.category'), cats.map(c => L(c.name)).join(', ')],
+    [t('pd.audience'), auds.map(a => L(a.name)).join(', ')],
+    at.volume && [t('pd.volume'), at.volume],
+    at.color && [t('pd.colour'), L(at.color)],
+    at.code && [t('pd.code'), at.code]
+  ].filter(Boolean);
+  $('#productModal').innerHTML = `
+    <button class="icon-btn modal-close" data-action="close" aria-label="${t('nav.close')}">${icon('close')}</button>
+    <div class="pd">
+      <div class="pd-gallery">
+        <div class="pd-main">${imgTag(imgs[pd.img] || imgs[0], pName(p), kindOf(p), { eager: true })}</div>
+        ${imgs.length > 1 ? `<div class="pd-thumbs">${imgs.map((src, i) => `<button class="pd-thumb" data-action="pd-img" data-i="${i}" aria-pressed="${i === pd.img}" aria-label="${t('pd.image', { n: i + 1 })}">${imgTag(src, '', kindOf(p))}</button>`).join('')}</div>` : ''}
+      </div>
+      <div class="pd-info">
+        <div>
+          <p class="card-brand">${esc(p.brand)}</p>
+          <h2 class="pd-name" id="pdName">${esc(L(p.name))}</h2>
+        </div>
+        <div class="pd-tags">${cats.map(c => `<span class="tag">${esc(L(c.name))}</span>`).join('')}${auds.map(a => `<span class="tag">${esc(L(a.name))}</span>`).join('')}</div>
+        <div class="pd-price">
+          ${pr.sale != null ? `<span class="price-now is-sale"><span class="sr-only">${t('pd.discounted')}: </span>${money(pr.sale)}</span><span class="price-old"><span class="sr-only">${t('pd.original')}: </span>${money(pr.price)}</span><span class="save-badge">-${pr.pct}%</span><span class="save-text">${t('pd.save', { amount: money(pr.price - pr.sale) })}</span>` : `<span class="price-now">${money(pr.price)}</span>`}
+        </div>
+        ${p.variants?.length ? `<div>
+          <p class="opt-label">${optLabel}</p>
+          <div class="opts" role="group" aria-label="${shades ? t('pd.shade') : t('pd.volume')}">
+            ${p.variants.map(x => shades
+              ? `<button class="shade" style="background:${esc(x.hex)}" data-action="pd-var" data-vid="${x.id}" aria-pressed="${x.id === pd.vid}" ${x.inStock === false ? 'data-oos' : ''} aria-label="${esc(L(x.color))} ${esc(x.code || '')}${x.inStock === false ? ' — ' + t('pd.oos') : ''}" title="${esc(L(x.color))} ${esc(x.code || '')}"></button>`
+              : `<button class="opt" data-action="pd-var" data-vid="${x.id}" aria-pressed="${x.id === pd.vid}" ${x.inStock === false ? 'data-oos' : ''}>${esc(x.volume)}</button>`).join('')}
+          </div></div>` : ''}
+        <p class="avail ${ok ? '' : 'no'}">${t('pd.availability')}: ${ok ? t('pd.inStock') : t('pd.oos')}</p>
+        <div class="pd-buy">
+          <div class="qty" role="group" aria-label="${t('pd.quantity')}">
+            <button data-action="pd-dec" aria-label="${t('pd.decrease')}" ${pd.qty <= 1 || !ok ? 'disabled' : ''}>${icon('minus')}</button>
+            <output aria-live="polite">${pd.qty}</output>
+            <button data-action="pd-inc" aria-label="${t('pd.increase')}" ${pd.qty >= 99 || !ok ? 'disabled' : ''}>${icon('plus')}</button>
+          </div>
+          <button class="btn btn-dark" data-action="pd-add" ${ok ? '' : 'disabled'}>${icon('bag')} ${ok ? t('pd.add') : t('pd.oos')}</button>
+        </div>
+        <div><p class="f-title">${t('pd.description')}</p><p class="pd-desc">${esc(L(p.desc))}</p></div>
+        <div><p class="f-title">${t('pd.details')}</p><dl class="specs">${specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl></div>
+      </div>
+    </div>`;
+  if (focusSel) $(focusSel, $('#productModal'))?.focus({ preventScroll: true });
+}
+
+/* =========================================================
+   Cart drawer & WhatsApp order preview
+   ========================================================= */
+function openCart() { renderCart(); openLayer($('#cartLayer')); }
+function renderCart() {
+  const a = document.activeElement;
+  const keep = a && $('#cartPanel').contains(a) ? { action: a.dataset.action, key: a.dataset.key } : null;
+  const lines = cartLines(), tt = cartTotals(lines);
+  const countTxt = tt.count === 1 ? t('cart.item1') : t('cart.items', { n: tt.count });
+  $('#cartPanel').innerHTML = `
+    <div class="drawer-head"><div><h2 id="cartTitle">${t('cart.title')}</h2>${lines.length ? `<p>${countTxt}</p>` : ''}</div>
+      <button class="icon-btn" data-action="close" aria-label="${t('nav.close')}">${icon('close')}</button></div>
+    ${lines.length ? `
+    <div class="drawer-body">
+      ${lines.map(l => `
+      <div class="cart-line">
+        <button class="cl-img" data-action="open" data-pid="${l.p.id}" tabindex="-1" aria-hidden="true">${imgTag(l.p.images?.[0], '', kindOf(l.p))}</button>
+        <div>
+          <div class="cl-top">
+            <div><p class="card-brand">${esc(l.p.brand)}</p><h3 class="cl-name"><button data-action="open" data-pid="${l.p.id}">${esc(L(l.p.name))}</button></h3></div>
+            <button class="icon-btn sm" data-action="cart-remove" data-key="${esc(l.key)}" aria-label="${esc(t('cart.remove', { name: pName(l.p) }))}">${icon('trash')}</button>
+          </div>
+          <p class="cl-attrs">${esc([l.at.volume && `${t('pd.volume')}: ${l.at.volume}`, l.at.color && `${t('pd.colour')}: ${L(l.at.color)}`, l.at.code && `${t('pd.code')}: ${l.at.code}`].filter(Boolean).join(' · '))}</p>
+          <div class="cl-bottom">
+            <div class="qty sm" role="group" aria-label="${t('pd.quantity')}">
+              <button data-action="cart-dec" data-key="${esc(l.key)}" aria-label="${t('pd.decrease')}">${icon('minus')}</button>
+              <output>${l.qty}</output>
+              <button data-action="cart-inc" data-key="${esc(l.key)}" aria-label="${t('pd.increase')}" ${l.qty >= 99 ? 'disabled' : ''}>${icon('plus')}</button>
+            </div>
+            <div class="cl-price">
+              ${l.pr.sale != null ? `<span class="price-old">${money(l.pr.price * l.qty)}</span>` : ''}
+              <b class="${l.pr.sale != null ? 'price-now is-sale' : ''}">${money(l.sub)}</b>
+              <small>${t('cart.each', { price: money(l.pr.final) })}</small>
+            </div>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="drawer-foot">
+      <div class="sum-row"><span>${t('cart.subtotal')}</span><span>${money(tt.original)}</span></div>
+      ${tt.saved > 0 ? `<div class="sum-row save"><span>${t('cart.savings')}</span><span>−${money(tt.saved)}</span></div>` : ''}
+      <div class="sum-row total"><span>${t('cart.total')}</span><span>${money(tt.total)}</span></div>
+      <button class="btn btn-wa btn-block" data-action="checkout">${icon('chat')} ${t('cart.order')}</button>
+      <p class="foot-note">${t('cart.note')}</p>
+      <div class="foot-links"><button class="text-btn" data-action="close">${t('cart.continue')}</button><button class="text-btn" data-action="cart-clear">${t('cart.clear')}</button></div>
+    </div>` : `
+    <div class="cart-empty">
+      <div class="empty-icon">${icon('bag')}</div>
+      <h3>${t('cart.empty.t')}</h3>
+      <p>${t('cart.empty.d')}</p>
+      <a class="btn btn-dark" href="#/shop" data-action="close-nav">${t('cart.continue')}</a>
+    </div>`}`;
+  if (keep?.action) {
+    const sel = `[data-action="${keep.action}"]${keep.key ? `[data-key="${CSS.escape(keep.key)}"]` : ''}`;
+    ($(sel, $('#cartPanel')) || $('.drawer-head .icon-btn', $('#cartPanel')))?.focus({ preventScroll: true });
+  }
+}
+// "Order via WhatsApp" opens the store's chat directly with the order message pre-filled.
+function openWhatsApp() {
+  if (!cartLines().length) { toast(t('toast.emptyCart')); return; }
+  window.open(waUrl(buildOrderMessage()), '_blank', 'noopener');
+  toast(t('toast.waOpened'));          // the cart is intentionally NOT cleared
+}
+// Shows a number like 994703408434 as +994 70 340 84 34
+function fmtPhone(d) {
+  return d.length === 12 && d.startsWith('994') ? `+994 ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : '+' + d;
+}
+
+/* =========================================================
+   Search sheet
+   ========================================================= */
+function openSearch() { $('#searchInput').value = ''; renderSearchResults(''); openLayer($('#searchLayer'), '#searchInput'); }
+function renderSearchResults(q) {
+  const box = $('#searchResults');
+  if (!q.trim()) {
+    box.innerHTML = `<p class="f-title">${t('search.popular')}</p>
+      <div class="chips" style="margin-bottom:26px">${['Dior', 'Chanel', 'Valentino', 'Tom Ford', 'CeraVe', '03'].map(s => `<button class="chip" data-action="search-chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+      <p class="f-title">${t('search.cats')}</p>
+      <div class="chips">${topCats().map(c => `<a class="chip" style="display:inline-flex;align-items:center" href="#/shop?cat=${c.id}" data-action="close-nav">${esc(L(c.name))}</a>`).join('')}</div>`;
+    return;
+  }
+  const res = sortProducts(filterProducts({ q }), 'recommended');
+  if (!res.length) { box.innerHTML = `<p class="muted">${esc(t('search.none'))}</p>`; return; }
+  box.innerHTML = `<div class="sr-list">${res.slice(0, 6).map(p => {
+    const pr = pricing(p, defaultVariant(p));
+    return `<button class="sr-item" data-action="search-pick" data-pid="${p.id}">${imgTag(p.images?.[0], '', kindOf(p))}<span><small>${esc(p.brand)}</small><b>${esc(L(p.name))}</b><span class="p">${money(pr.final)}${pr.sale != null ? ` · <s>${money(pr.price)}</s>` : ''}</span></span></button>`;
+  }).join('')}</div>
+  <a class="link-arrow" href="#/shop?q=${encodeURIComponent(q.trim())}" data-action="close-nav">${t('search.viewAll', { n: res.length })} ${icon('arrow')}</a>`;
+}
+
+/* =========================================================
+   Chrome: header menu, mobile menu, footer, static i18n
+   ========================================================= */
+function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = lang === 'az' ? 'Best Secret — Lüks ətir və gözəllik' : 'Best Secret — Luxury Perfume & Beauty';
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $$('[data-i18n-ph]').forEach(el => el.setAttribute('placeholder', t(el.dataset.i18nPh)));
+  $$('[data-action="lang"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+function langSwitch(cls = '') {
+  return `<div class="lang ${cls}" role="group" aria-label="${t('nav.lang')}">${CONFIG.languages.map(l => `<button data-action="lang" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>`;
+}
+function renderChrome() {
+  const act = activeProducts();
+  const cnt = id => act.filter(p => inCat(p, id)).length;
+  $('#catPanel').innerHTML = topCats().map(c => `
+    <div class="dd-group"><a href="#/shop?cat=${c.id}" data-action="dd-close">${esc(L(c.name))}<small>${cnt(c.id)}</small></a>
+    ${childCats(c.id).map(s => `<a class="sub" href="#/shop?cat=${s.id}" data-action="dd-close">${esc(L(s.name))}</a>`).join('')}</div>`).join('') +
+    `<div class="dd-all"><a class="link-arrow" href="#/shop" data-action="dd-close">${t('nav.allCats')} ${icon('arrow')}</a></div>`;
+
+  $('#menuPanel').innerHTML = `
+    <div class="drawer-head"><span class="logo-word" style="font-size:22px">BEST SECRET</span><button class="icon-btn" data-action="close" aria-label="${t('nav.close')}">${icon('close')}</button></div>
+    <div style="overflow:auto;flex:1">
+      <nav class="m-nav" aria-label="${t('nav.main')}">
+        <a href="#/" data-action="close-nav">${t('nav.home')} ${icon('arrow')}</a>
+        ${catalog.audiences.map(a => `<a href="#/shop?aud=${a.id}" data-action="close-nav">${esc(L(a.name))} ${icon('arrow')}</a>`).join('')}
+        <a href="#/shop" data-action="close-nav">${t('nav.all')} ${icon('arrow')}</a>
+      </nav>
+      <div class="m-cats"><p class="f-title">${t('nav.categories')}</p>
+        ${topCats().map(c => `<a href="#/shop?cat=${c.id}" data-action="close-nav">${esc(L(c.name))}<small>${cnt(c.id)}</small></a>`).join('')}
+      </div>
+    </div>
+    <div class="m-foot">${langSwitch()}<a class="text-btn" href="${esc(waUrl(t('wa.hello')))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+
+  const num = waNumber();
+  $('#footer').innerHTML = `
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#/" class="logo"><span class="logo-word">BEST SECRET</span><span class="logo-sub">${t('logo.sub')}</span></a>
+          <p class="footer-about">${t('footer.about')}</p>
+          <div class="socials" aria-label="${t('footer.follow')}">
+            ${['instagram', 'facebook', 'tiktok'].map(s => `<button data-action="social" aria-label="${s[0].toUpperCase() + s.slice(1)}">${icon(s)}</button>`).join('')}
+          </div>
+        </div>
+        <div><h4>${t('footer.shop')}</h4><ul>
+          <li><a href="#/">${t('nav.home')}</a></li>
+          ${catalog.audiences.map(a => `<li><a href="#/shop?aud=${a.id}">${esc(L(a.name))}</a></li>`).join('')}
+          <li><a href="#/shop?sale=1&sort=discount">${t('offer.title')}</a></li>
+          <li><a href="#/shop">${t('nav.all')}</a></li>
+        </ul></div>
+        <div><h4>${t('footer.categories')}</h4><ul>
+          ${topCats().map(c => `<li><a href="#/shop?cat=${c.id}">${esc(L(c.name))}</a></li>`).join('')}
+        </ul></div>
+        <div><h4>${t('footer.contact')}</h4>
+          <a class="wa-link" href="${esc(waUrl(t('wa.hello')))}" target="_blank" rel="noopener">${icon('chat')} ${t('footer.whatsapp')}</a>
+          <p style="font-size:13px;color:#9a907f;margin-bottom:22px">${num ? esc(t('footer.number', { n: fmtPhone(num) })) : t('footer.placeholder')}</p>
+          <h4>${t('footer.lang')}</h4>${langSwitch('dark')}
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© ${new Date().getFullYear()} Best Secret. ${t('footer.rights')}</span>
+        <span><a href="#/admin">${t('footer.admin')}</a> · ${t('footer.poc')}</span>
+      </div>
+    </div>`;
+}
+function setActiveNav() {
+  const { path, params } = parseRoute();
+  const aud = path === '/shop' ? (shop.aud || '') : '';
+  $$('.nav-main [data-nav]').forEach(a => {
+    const k = a.dataset.nav;
+    const on = (k === 'home' && path === '/') || (path === '/shop' && k === aud && !shop.cat) || (k === 'cats' && path === '/shop' && !!shop.cat);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  void params;
+}
+
+/* =========================================================
+   VIEW: Admin preview (demo — no backend)
+   ========================================================= */
+function renderAdmin() {
+  return `<section class="admin container">
+    <div class="admin-top">
+      <div><p class="eyebrow">Best Secret</p><h1 class="page-title">${t('admin.title')}</h1></div>
+      <div class="admin-top-r"><span class="demo-note">${t('admin.note')}</span><a class="btn btn-ghost btn-sm" href="#/">${t('admin.back')}</a></div>
+    </div>
+    <div class="tabs" role="tablist">${['dashboard', 'products', 'categories', 'settings'].map(k => `<button class="tab" role="tab" aria-selected="${adminTab === k}" data-action="admin-tab" data-tab="${k}">${t('admin.' + k)}</button>`).join('')}</div>
+    <div id="adminBody" role="tabpanel">${adminBody()}</div>
+  </section>`;
+}
+function refreshAdmin() {
+  if (!$('#adminBody')) return;
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === adminTab));
+  $('#adminBody').innerHTML = adminBody();
+}
+function adminBody() {
+  const all = catalog.products, act = activeProducts();
+  if (adminTab === 'dashboard') {
+    const stats = [
+      ['admin.stat.total', all.length], ['admin.stat.active', act.length], ['admin.stat.cats', catalog.categories.length],
+      ['admin.stat.disc', act.filter(p => maxPct(p) > 0).length], ['admin.stat.feat', act.filter(p => p.featured).length], ['admin.stat.oos', act.filter(p => !anyInStock(p)).length]
+    ];
+    const rows = topCats().map(c => [L(c.name), act.filter(p => inCat(p, c.id)).length]);
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    return `<div class="stats">${stats.map(([k, n]) => `<div class="stat"><b>${n}</b><span>${t(k)}</span></div>`).join('')}</div>
+      <div class="panel"><h3>${t('admin.perCat')}</h3><div class="bars">${rows.map(([n, c]) => `<div class="bar-row"><span>${esc(n)}</span><span class="bar"><i style="width:${(c / max) * 100}%"></i></span><b>${c}</b></div>`).join('')}</div></div>`;
+  }
+  if (adminTab === 'products') {
+    return `<div class="admin-bar">
+        <div class="search-field">${icon('search')}<input type="search" id="adminSearch" value="${esc(adminQ)}" placeholder="${esc(t('admin.search'))}" aria-label="${esc(t('admin.search'))}"></div>
+        <button class="btn btn-dark btn-sm" data-action="admin-new">${icon('plus')} ${t('admin.add')}</button>
+      </div>
+      <div class="table-wrap"><table class="tbl"><thead><tr>
+        <th>${t('admin.th.product')}</th><th>${t('admin.th.cats')}</th><th>${t('admin.th.price')}</th>
+        <th>${t('admin.th.active')}</th><th>${t('admin.th.featured')}</th><th>${t('admin.th.best')}</th><th>${t('admin.th.new')}</th><th>${t('admin.th.actions')}</th>
+      </tr></thead><tbody id="adminRows">${adminRows()}</tbody></table></div>`;
+  }
+  if (adminTab === 'categories') {
+    const opts = topCats().map(c => `<option value="${c.id}">${esc(L(c.name))}</option>`).join('');
+    const row = (c, depth, sibs, i) => `<tr>
+      <td style="padding-left:${16 + depth * 26}px">${depth ? '↳ ' : ''}<input class="inline" data-cat-field="en" data-cid="${c.id}" value="${esc(c.name.en)}" aria-label="${t('admin.cat.nameEn')}"></td>
+      <td><input class="inline" data-cat-field="az" data-cid="${c.id}" value="${esc(c.name.az)}" aria-label="${t('admin.cat.nameAz')}"></td>
+      <td>${act.filter(p => inCat(p, c.id)).length}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn sm" data-action="cat-move" data-cid="${c.id}" data-dir="-1" aria-label="${t('admin.cat.up')}" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+        <button class="icon-btn sm" data-action="cat-move" data-cid="${c.id}" data-dir="1" aria-label="${t('admin.cat.down')}" ${i === sibs - 1 ? 'disabled' : ''}>${icon('chevron')}</button>
+        <button class="icon-btn sm" data-action="cat-del" data-cid="${c.id}" aria-label="${t('admin.delete')}">${icon('trash')}</button>
+      </div></td></tr>`;
+    const tree = (parentId, depth) => {
+      const list = parentId ? childCats(parentId) : topCats();
+      return list.map((c, i) => row(c, depth, list.length, i) + tree(c.id, depth + 1)).join('');
+    };
+    return `<div class="panel"><h3>${t('admin.cat.add')}</h3>
+        <div class="form-grid">
+          <div class="field"><label for="catEn">${t('admin.cat.nameEn')}</label><input id="catEn"></div>
+          <div class="field"><label for="catAz">${t('admin.cat.nameAz')}</label><input id="catAz"></div>
+          <div class="field"><label for="catParent">${t('admin.cat.parent')}</label><select id="catParent"><option value="">${t('admin.cat.none')}</option>${opts}</select></div>
+          <div class="field" style="justify-content:flex-end"><button class="btn btn-dark" data-action="cat-add">${icon('plus')} ${t('admin.cat.add')}</button></div>
+        </div><p class="form-err" id="catErr" role="alert"></p></div>
+      <div class="panel"><h3>${t('admin.cat.list')}</h3><p class="muted" style="margin:-8px 0 16px;font-size:14px">${t('admin.cat.hint')}</p>
+        <div class="table-wrap"><table class="tbl" style="min-width:680px"><thead><tr><th>${t('admin.cat.nameEn')}</th><th>${t('admin.cat.nameAz')}</th><th>${t('admin.th.count')}</th><th>${t('admin.th.actions')}</th></tr></thead><tbody>${tree(null, 0)}</tbody></table></div></div>`;
+  }
+  return `<div class="panel"><h3>${t('admin.set.title')}</h3>
+      <div class="form-grid">
+        <div class="field"><label for="setWa">${t('admin.set.wa')}</label><input id="setWa" inputmode="numeric" value="${esc(catalog.settings?.whatsapp || '')}" placeholder="994XXXXXXXXX"><small>${t('admin.set.waHint')}</small></div>
+        <div class="field" style="justify-content:flex-start;padding-top:22px"><button class="btn btn-dark" data-action="set-save">${t('admin.set.save')}</button></div>
+      </div><p class="form-err" id="setErr" role="alert"></p></div>
+    <div class="panel"><h3>${t('admin.set.reset')}</h3><p class="muted" style="margin-bottom:16px">${t('admin.set.resetHint')}</p><button class="btn btn-ghost" data-action="set-reset">${t('admin.set.reset')}</button></div>`;
+}
+function adminRows() {
+  const q = norm(adminQ);
+  const list = catalog.products.filter(p => !q || haystack(p).includes(q));
+  if (!list.length) return `<tr><td colspan="8" class="muted" style="text-align:center;padding:40px">${t('admin.empty')}</td></tr>`;
+  const flag = (p, f, label) => `<label class="toggle sm"><input type="checkbox" data-flag="${f}" data-pid="${p.id}" ${p[f] ? 'checked' : ''} aria-label="${esc(label + ': ' + pName(p))}"></label>`;
+  return list.map(p => {
+    const pr = pricing(p, defaultVariant(p));
+    return `<tr class="${p.active ? '' : 'inactive'}">
+      <td><div class="pcell">${imgTag(p.images?.[0], '', kindOf(p))}<div><small>${esc(p.brand)}</small><b>${esc(L(p.name))}</b></div></div></td>
+      <td>${esc(p.categories.map(id => L(catById(id)?.name)).filter(Boolean).join(', ') || '—')}</td>
+      <td><div class="price" style="margin:0">${priceHTML(pr, { off: false })}</div></td>
+      <td>${flag(p, 'active', t('admin.th.active'))}</td><td>${flag(p, 'featured', t('admin.th.featured'))}</td>
+      <td>${flag(p, 'bestSeller', t('admin.th.best'))}</td><td>${flag(p, 'isNew', t('admin.th.new'))}</td>
+      <td><div class="row-actions">
+        <button class="icon-btn sm" data-action="admin-edit" data-pid="${p.id}" aria-label="${esc(t('admin.edit') + ': ' + pName(p))}">${icon('edit')}</button>
+        <button class="icon-btn sm" data-action="admin-del" data-pid="${p.id}" aria-label="${esc(t('admin.delete') + ': ' + pName(p))}">${icon('trash')}</button>
+      </div></td></tr>`;
+  }).join('');
+}
+function openAdminForm(pid) {
+  const p = pid ? getProduct(pid) : null;
+  const hasVar = !!p?.variants?.length;
+  const val = x => esc(x ?? '');
+  const catOpts = catalog.categories.slice().sort((a, b) => (a.parentId ? 1 : 0) - (b.parentId ? 1 : 0) || byOrder(a, b))
+    .map(c => `<option value="${c.id}" ${p?.categories[0] === c.id ? 'selected' : ''}>${c.parentId ? '— ' : ''}${esc(L(c.name))}</option>`).join('');
+  $('#adminModal').innerHTML = `
+    <button class="icon-btn modal-close" data-action="close" aria-label="${t('nav.close')}">${icon('close')}</button>
+    <form class="order-wrap" id="productForm" data-pid="${p?.id || ''}" novalidate>
+      <h2 id="adminFormTitle" style="margin-bottom:22px">${p ? t('admin.form.editTitle') : t('admin.form.addTitle')}</h2>
+      <div class="form-grid">
+        <div class="field"><label for="fBrand">${t('admin.f.brand')}</label><input id="fBrand" name="brand" value="${val(p?.brand)}" required data-autofocus></div>
+        <div class="field"><label for="fCat">${t('admin.f.category')}</label><select id="fCat" name="cat">${catOpts}</select></div>
+        <div class="field"><label for="fNameEn">${t('admin.f.nameEn')}</label><input id="fNameEn" name="nameEn" value="${val(p?.name.en)}" required></div>
+        <div class="field"><label for="fNameAz">${t('admin.f.nameAz')}</label><input id="fNameAz" name="nameAz" value="${val(p?.name.az)}" required></div>
+        <div class="field full"><span class="lbl">${t('admin.f.audiences')}</span><div class="checks">${catalog.audiences.map(a => `<label><input type="checkbox" name="aud" value="${a.id}" ${p ? (p.audiences.includes(a.id) ? 'checked' : '') : (a.id === 'women' ? 'checked' : '')}> ${esc(L(a.name))}</label>`).join('')}</div></div>
+        ${hasVar ? `<div class="field full"><p class="note-box">${t('admin.f.variantsNote', { n: p.variants.length })}</p></div>` : `
+        <div class="field"><label for="fPrice">${t('admin.f.price')}</label><input id="fPrice" name="price" type="number" min="0" step="0.01" value="${val(p?.price)}" required></div>
+        <div class="field"><label for="fSale">${t('admin.f.sale')}</label><input id="fSale" name="sale" type="number" min="0" step="0.01" value="${val(p?.salePrice)}"></div>
+        <div class="field"><label for="fVol">${t('admin.f.volume')}</label><input id="fVol" name="volume" value="${val(p?.volume)}" placeholder="100 ml"></div>
+        <div class="field"><label for="fCode">${t('admin.f.code')}</label><input id="fCode" name="code" value="${val(p?.code)}" placeholder="03"></div>
+        <div class="field"><label for="fColEn">${t('admin.f.colourEn')}</label><input id="fColEn" name="colEn" value="${val(p?.color?.en)}" placeholder="Beige"></div>
+        <div class="field"><label for="fColAz">${t('admin.f.colourAz')}</label><input id="fColAz" name="colAz" value="${val(p?.color?.az)}" placeholder="Bej"></div>`}
+        <div class="field full"><label for="fImg">${t('admin.f.image')}</label><input id="fImg" name="img" type="url" value="${val(p?.images?.[0])}" placeholder="https://…"><small>${t('admin.f.imageHint')}</small></div>
+        <div class="field"><label for="fDescEn">${t('admin.f.descEn')}</label><textarea id="fDescEn" name="descEn">${val(p?.desc?.en)}</textarea></div>
+        <div class="field"><label for="fDescAz">${t('admin.f.descAz')}</label><textarea id="fDescAz" name="descAz">${val(p?.desc?.az)}</textarea></div>
+        <div class="field full"><span class="lbl">${t('admin.f.flags')}</span><div class="checks">
+          <label><input type="checkbox" name="inStock" ${!p || p.inStock !== false ? 'checked' : ''}> ${t('admin.f.inStock')}</label>
+          <label><input type="checkbox" name="active" ${!p || p.active ? 'checked' : ''}> ${t('admin.th.active')}</label>
+          <label><input type="checkbox" name="featured" ${p?.featured ? 'checked' : ''}> ${t('admin.th.featured')}</label>
+          <label><input type="checkbox" name="bestSeller" ${p?.bestSeller ? 'checked' : ''}> ${t('admin.th.best')}</label>
+          <label><input type="checkbox" name="isNew" ${!p || p.isNew ? 'checked' : ''}> ${t('admin.th.new')}</label>
+        </div></div>
+      </div>
+      <p class="form-err" id="formErr" role="alert"></p>
+      <div class="form-actions"><button type="button" class="btn btn-ghost" data-action="close">${t('admin.cancel')}</button><button type="submit" class="btn btn-dark">${t('admin.save')}</button></div>
+    </form>`;
+  openLayer($('#adminLayer'));
+}
+function saveAdminForm(form) {
+  const fd = new FormData(form), get = k => String(fd.get(k) ?? '').trim();
+  const pid = form.dataset.pid, existing = pid ? getProduct(pid) : null, hasVar = !!existing?.variants?.length;
+  const err = m => { $('#formErr').textContent = m; return false; };
+  const auds = fd.getAll('aud');
+  if (!get('brand') || !get('nameEn') || !get('nameAz')) return err(t('admin.err.required'));
+  let price = existing?.price, sale = existing?.salePrice ?? null;
+  if (!hasVar) {
+    price = parseFloat(get('price')); sale = get('sale') === '' ? null : parseFloat(get('sale'));
+    if (!Number.isFinite(price) || price <= 0) return err(t('admin.err.required'));
+    if (sale != null && (!Number.isFinite(sale) || sale < 0)) return err(t('admin.err.neg'));
+    if (sale != null && sale >= price) return err(t('admin.err.sale'));
+  }
+  if (!auds.length) return err(t('admin.err.aud'));
+  const cat = get('cat');
+  const data = {
+    brand: get('brand'), name: { en: get('nameEn'), az: get('nameAz') },
+    categories: existing ? [cat, ...existing.categories.filter(c => c !== cat && c !== existing.categories[0])] : [cat],
+    audiences: auds, price, salePrice: sale,
+    desc: { en: get('descEn'), az: get('descAz') || get('descEn') },
+    inStock: fd.has('inStock'), active: fd.has('active'), featured: fd.has('featured'), bestSeller: fd.has('bestSeller'), isNew: fd.has('isNew')
+  };
+  const img = get('img');
+  const rest = (existing?.images || []).slice(1).filter(x => x && x !== img);
+  data.images = img ? [img, ...rest] : rest;
+  if (!hasVar) {
+    data.volume = get('volume') || undefined; data.code = get('code') || undefined;
+    data.color = get('colEn') ? { en: get('colEn'), az: get('colAz') || get('colEn') } : undefined;
+  }
+  if (existing) Object.assign(existing, data);
+  else catalog.products.unshift({ id: 'p' + Date.now().toString(36), ...data });
+  saveCatalog(); closeLayer($('#adminLayer'));
+  refreshAdmin(); renderChrome(); updateCartUI(); toast(t('toast.saved'));
+  return true;
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function parseRoute() {
+  const h = location.hash.replace(/^#/, '') || '/';
+  const [path, qs] = h.split('?');
+  return { path: path || '/', params: new URLSearchParams(qs || '') };
+}
+let observer = null;
+function observeReveals(instant) {
+  const els = $$('.reveal:not(.in)');
+  if (instant || reduceMotion || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  observer?.disconnect();
+  observer = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(e => observer.observe(e));
+}
+function router(scrollTop = true) {
+  const { path, params } = parseRoute();
+  $('#catDD').classList.remove('open'); $('.dd-btn').setAttribute('aria-expanded', 'false');
+  let html;
+  if (path === '/shop') {
+    const aud = params.get('aud') || '', cat = params.get('cat') || '', sort = params.get('sort') || 'recommended';
+    shop = {
+      aud: audById(aud) ? aud : '', cat: catById(cat) ? cat : '', q: params.get('q') || '', sale: params.get('sale') === '1',
+      sort: ['recommended', 'price-asc', 'price-desc', 'name', 'discount'].includes(sort) ? sort : 'recommended'
+    };
+    html = renderShop();
+  } else if (path === '/admin') html = renderAdmin();
+  else html = renderHome();
+  const y = window.scrollY;
+  $('#app').innerHTML = html;
+  if (path === '/shop') refreshShop();
+  setActiveNav();
+  if (scrollTop) window.scrollTo(0, 0); else window.scrollTo(0, y);
+  observeReveals(!scrollTop);
+}
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+function setLang(l) {
+  if (!CONFIG.languages.includes(l) || l === lang) return;
+  lang = l; store.set(KEYS.lang, l);
+  applyStatic(); renderChrome(); updateCartUI();
+  const shopFocus = document.activeElement?.id;
+  router(false);
+  if (isOpen('#productLayer')) renderProductModal();
+  if (isOpen('#cartLayer')) renderCart();
+  if (isOpen('#searchLayer')) renderSearchResults($('#searchInput').value);
+  if (shopFocus === 'shopSearch') $('#shopSearch')?.focus();
+}
+
+/* =========================================================
+   EVENTS (delegated)
+   ========================================================= */
+function flashAdded(btn) {
+  const card = btn.closest('.card'); if (!card) return;
+  $$('.quick-add, .card-add', card).forEach(b => {
+    const span = b.querySelector('span'), old = span.textContent;
+    b.classList.add('added'); span.textContent = t('card.added');
+    setTimeout(() => { b.classList.remove('added'); span.textContent = old; }, 1400);
+  });
+}
+document.addEventListener('click', e => {
+  // Close the categories dropdown when clicking outside it
+  if (!e.target.closest('#catDD')) { $('#catDD').classList.remove('open'); $('.dd-btn').setAttribute('aria-expanded', 'false'); }
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  if (el.disabled) return;
+  const a = el.dataset.action, pid = el.dataset.pid;
+  switch (a) {
+    case 'open': e.preventDefault(); openProduct(pid); break;
+    case 'add': e.preventDefault(); e.stopPropagation(); if (addToCart(pid, null, 1)) flashAdded(el); break;
+    case 'close': closeLayer(el.closest('.layer')); break;
+    case 'close-nav': closeAllLayers(); toggleFilters(false); break;
+    case 'cart-open': openCart(); break;
+    case 'menu-open': openLayer($('#menuLayer')); break;
+    case 'search-open': openSearch(); break;
+    case 'search-chip': $('#searchInput').value = el.dataset.q; renderSearchResults(el.dataset.q); $('#searchInput').focus(); break;
+    case 'search-pick': closeLayer($('#searchLayer'), { restore: false }); openProduct(pid); break;
+    case 'lang': setLang(el.dataset.lang); break;
+    case 'dd-toggle': { const dd = $('#catDD'), open = !dd.classList.contains('open'); dd.classList.toggle('open', open); el.setAttribute('aria-expanded', open); break; }
+    case 'dd-close': $('#catDD').classList.remove('open'); el.blur(); break;
+    case 'scroll': document.getElementById(el.dataset.target)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); break;
+    case 'skip': e.preventDefault(); $('#app').focus(); break;
+    case 'social': toast(t('toast.social')); break;
+    // Product modal
+    case 'pd-var': { const p = getProduct(pd.pid), v = variantOf(p, el.dataset.vid); pd.vid = el.dataset.vid; pd.qty = 1; renderProductModal(`[data-vid="${CSS.escape(el.dataset.vid)}"]`); if (v && v.inStock === false) toast(t('toast.oos')); break; }
+    case 'pd-img': pd.img = +el.dataset.i; renderProductModal(`[data-i="${pd.img}"]`); break;
+    case 'pd-dec': pd.qty = Math.max(1, pd.qty - 1); renderProductModal('[data-action="pd-dec"]:not([disabled]), [data-action="pd-inc"]'); break;
+    case 'pd-inc': pd.qty = Math.min(99, pd.qty + 1); renderProductModal('[data-action="pd-inc"]:not([disabled]), [data-action="pd-dec"]'); break;
+    case 'pd-add': if (addToCart(pd.pid, pd.vid, pd.qty)) { pd.qty = 1; renderProductModal('[data-action="pd-add"]'); } break;
+    // Cart
+    case 'cart-inc': { const it = cart.find(i => i.key === el.dataset.key); if (it) setQty(it.key, it.qty + 1); break; }
+    case 'cart-dec': { const it = cart.find(i => i.key === el.dataset.key); if (it) setQty(it.key, it.qty - 1); break; }
+    case 'cart-remove': setQty(el.dataset.key, 0); break;
+    case 'cart-clear': if (confirm(t('cart.confirmClear'))) { cart = []; saveCart(); updateCartUI(); toast(t('toast.cleared')); } break;
+    case 'checkout': openWhatsApp(); break;
+    // Shop filters
+    case 'f-aud': shop.aud = el.dataset.id; refreshShop(); break;
+    case 'f-cat': shop.cat = el.dataset.id; refreshShop(); break;
+    case 'chip-remove': { const k = el.dataset.kind; if (k === 'sale') shop.sale = false; else shop[k] = ''; if (k === 'q' && $('#shopSearch')) $('#shopSearch').value = ''; refreshShop(); break; }
+    case 'shop-clear': shop = { aud: '', cat: '', q: '', sale: false, sort: shop.sort }; if ($('#shopSearch')) $('#shopSearch').value = ''; refreshShop(); break;
+    case 'filters-toggle': toggleFilters(); break;
+    // Admin
+    case 'admin-tab': adminTab = el.dataset.tab; refreshAdmin(); break;
+    case 'admin-new': openAdminForm(null); break;
+    case 'admin-edit': openAdminForm(pid); break;
+    case 'admin-del': { const p = getProduct(pid); if (p && confirm(t('admin.confirmDelete', { name: pName(p) }))) { catalog.products = catalog.products.filter(x => x.id !== pid); saveCatalog(); refreshAdmin(); renderChrome(); updateCartUI(); toast(t('toast.deleted')); } break; }
+    case 'cat-add': {
+      const en = $('#catEn').value.trim(), az = $('#catAz').value.trim(), parentId = $('#catParent').value || null;
+      if (!en || !az) { $('#catErr').textContent = t('admin.cat.err'); break; }
+      const slug = norm(en).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'category';
+      const sibs = catalog.categories.filter(c => (c.parentId || null) === parentId);
+      catalog.categories.push({ id: `${slug}-${Date.now().toString(36).slice(-4)}`, parentId, order: Math.max(0, ...sibs.map(c => c.order || 0)) + 1, name: { en, az } });
+      saveCatalog(); refreshAdmin(); renderChrome(); toast(t('toast.saved')); break;
+    }
+    case 'cat-move': {
+      const c = catById(el.dataset.cid); if (!c) break;
+      const sibs = catalog.categories.filter(x => (x.parentId || null) === (c.parentId || null)).sort(byOrder);
+      sibs.forEach((x, i) => x.order = i + 1);
+      const i = sibs.indexOf(c), j = i + Number(el.dataset.dir);
+      if (j < 0 || j >= sibs.length) break;
+      [sibs[i].order, sibs[j].order] = [sibs[j].order, sibs[i].order];
+      saveCatalog(); refreshAdmin(); renderChrome();
+      $(`[data-action="cat-move"][data-cid="${CSS.escape(c.id)}"][data-dir="${el.dataset.dir}"]:not([disabled])`)?.focus(); break;
+    }
+    case 'cat-del': {
+      const c = catById(el.dataset.cid); if (!c || !confirm(t('admin.cat.confirmDelete', { name: L(c.name) }))) break;
+      catalog.categories.forEach(x => { if (x.parentId === c.id) x.parentId = c.parentId || null; });
+      catalog.categories = catalog.categories.filter(x => x.id !== c.id);
+      catalog.products.forEach(p => { p.categories = p.categories.filter(id => id !== c.id); });
+      saveCatalog(); refreshAdmin(); renderChrome(); toast(t('toast.deleted')); break;
+    }
+    case 'set-save': {
+      const v = $('#setWa').value.replace(/\D/g, '');
+      if (v && (v.length < 8 || v.length > 15)) { $('#setErr').textContent = t('admin.set.waErr'); break; }
+      catalog.settings = { ...(catalog.settings || {}), whatsapp: v }; saveCatalog(); $('#setErr').textContent = ''; renderChrome(); toast(t('toast.saved')); break;
+    }
+    case 'set-reset': if (confirm(t('admin.set.confirmReset'))) { store.del(KEYS.catalog); catalog = clone(SEED); refreshAdmin(); renderChrome(); updateCartUI(); toast(t('toast.reset')); } break;
+  }
+});
+let searchTimer;
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'shopSearch') { clearTimeout(searchTimer); searchTimer = setTimeout(() => { shop.q = e.target.value; refreshShop(); }, 140); }
+  else if (id === 'searchInput') renderSearchResults(e.target.value);
+  else if (id === 'adminSearch') { adminQ = e.target.value; $('#adminRows').innerHTML = adminRows(); }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'fSale') { shop.sale = el.checked; refreshShop(); }
+  else if (el.id === 'sortSel') { shop.sort = el.value; refreshShop(); }
+  else if (el.dataset.flag) {
+    const p = getProduct(el.dataset.pid); if (!p) return;
+    p[el.dataset.flag] = el.checked; saveCatalog();
+    el.closest('tr')?.classList.toggle('inactive', !p.active);
+    renderChrome(); updateCartUI();
+  } else if (el.dataset.catField) {
+    const c = catById(el.dataset.cid), v = el.value.trim();
+    if (c && v) { c.name[el.dataset.catField] = v; saveCatalog(); renderChrome(); toast(t('toast.saved')); } else if (c) el.value = c.name[el.dataset.catField];
+  }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'productForm') { e.preventDefault(); saveAdminForm(e.target); } });
+document.addEventListener('keydown', e => {
+  const top = layerStack.at(-1)?.el;
+  if (e.key === 'Escape') {
+    if ($('#filters.open')) { toggleFilters(false); $('.toolbar .filters-toggle')?.focus(); return; }
+    if (top) { closeLayer(top); return; }
+    if ($('#catDD').classList.contains('open')) { $('#catDD').classList.remove('open'); $('.dd-btn').setAttribute('aria-expanded', 'false'); $('.dd-btn').focus(); }
+    return;
+  }
+  if (e.key === 'Enter' && e.target.id === 'searchInput' && e.target.value.trim()) {
+    const q = e.target.value.trim(); closeAllLayers(); location.hash = '#/shop?q=' + encodeURIComponent(q); return;
+  }
+  if (e.key === 'Enter' && e.target.classList?.contains('card') ) { openProduct(e.target.dataset.pid); return; }
+  const trap = top || $('#filters.open');
+  if (e.key === 'Tab' && trap) {
+    const f = $$('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])', trap).filter(x => x.offsetParent !== null && !x.closest('[aria-hidden="true"]'));
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !trap.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !trap.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener('hashchange', () => { closeAllLayers(); toggleFilters(false); router(true); });
+window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+window.addEventListener('storage', e => { if (e.key === KEYS.cart) { cart = store.get(KEYS.cart, []) || []; updateCartUI(); } });
+window.addEventListener('resize', () => { if (window.innerWidth > 960 && $('#filters.open')) toggleFilters(false); });
+
+/* =========================================================
+   INIT
+   ========================================================= */
+$$('[data-icon]').forEach(el => { if (el.tagName === 'SPAN') el.outerHTML = icon(el.dataset.icon); else el.innerHTML = icon(el.dataset.icon); });
+applyStatic();
+renderChrome();
+updateCartUI();
+router(true);
+</script>
+</body>
+</html>
