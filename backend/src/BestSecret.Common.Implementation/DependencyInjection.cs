@@ -1,6 +1,6 @@
-using BestSecret.Common.Pricing;
 using BestSecret.Common.Implementation.Pricing;
 using BestSecret.Common.Implementation.Text;
+using BestSecret.Common.Pricing;
 using BestSecret.Common.Text;
 using Microsoft.Extensions.DependencyInjection;
 

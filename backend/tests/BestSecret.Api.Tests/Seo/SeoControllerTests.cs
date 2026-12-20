@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Xml.Linq;
 using BestSecret.Api.Features.Seo;
 using BestSecret.Audiences.Models;
 using BestSecret.Audiences.Queries;
@@ -63,7 +64,8 @@ public sealed class SeoControllerTests
         var result = Assert.IsType<ContentResult>(await _controller.Sitemap());
 
         Assert.Equal("application/xml", result.ContentType);
-        var locs = System.Xml.Linq.XDocument.Parse(result.Content!).Descendants()
+        var document = XDocument.Parse(result.Content!);
+        var locs = document.Descendants()
             .Where(e => e.Name.LocalName == "loc").Select(e => e.Value).ToList();
         Assert.Equal(
             [
@@ -74,7 +76,7 @@ public sealed class SeoControllerTests
                 "https://bestsecret.test/mehsul/mehsul-az", "https://bestsecret.test/en/product/product-en"
             ],
             locs);
-        var lastmods = System.Xml.Linq.XDocument.Parse(result.Content!).Descendants()
+        var lastmods = document.Descendants()
             .Where(e => e.Name.LocalName == "lastmod").Select(e => e.Value);
         Assert.Equal(["2026-01-02", "2026-01-02"], lastmods);
     }

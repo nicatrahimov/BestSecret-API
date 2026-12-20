@@ -1,6 +1,8 @@
+using BestSecret.Categories.Models;
+
 namespace BestSecret.Categories.Implementation.Validators;
 
-internal interface ICategoryNameValidator
+internal interface ICreateCategoryValidator
 {
-    void Validate(Dictionary<string, string[]> errors, string key, string? name);
+    Dictionary<string, string[]> Validate(CreateCategoryModel model);
 }

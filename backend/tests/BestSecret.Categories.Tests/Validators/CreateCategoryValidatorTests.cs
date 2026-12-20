@@ -1,10 +1,14 @@
 using BestSecret.Categories.Implementation.Validators;
+using BestSecret.Categories.Models;
 
 namespace BestSecret.Categories.Tests.Validators;
 
-public sealed class CategoryNameValidatorTests
+public sealed class CreateCategoryValidatorTests
 {
-    private readonly CategoryNameValidator _validator = new();
+    private readonly CreateCategoryValidator _validator = new();
+
+    private CreateCategoryModel Model(string nameAz = "Ətir", string nameEn = "Perfume") =>
+        new(null, nameAz, nameEn, 0, true);
 
     [Theory]
     [InlineData(null)]
@@ -12,19 +16,16 @@ public sealed class CategoryNameValidatorTests
     [InlineData("   ")]
     public void Blank_name_is_required(string? name)
     {
-        var errors = new Dictionary<string, string[]>();
-
-        _validator.Validate(errors, "nameAz", name);
+        var errors = _validator.Validate(Model(nameAz: name!));
 
         Assert.Equal(["Name is required."], errors["nameAz"]);
+        Assert.DoesNotContain("nameEn", errors.Keys);
     }
 
     [Fact]
     public void Name_over_100_characters_after_trimming_is_rejected()
     {
-        var errors = new Dictionary<string, string[]>();
-
-        _validator.Validate(errors, "nameEn", new string('x', 101));
+        var errors = _validator.Validate(Model(nameEn: new string('x', 101)));
 
         Assert.Equal(["Name must be at most 100 characters."], errors["nameEn"]);
     }
@@ -32,20 +33,22 @@ public sealed class CategoryNameValidatorTests
     [Fact]
     public void Name_of_100_characters_with_padding_is_accepted()
     {
-        var errors = new Dictionary<string, string[]>();
-
-        _validator.Validate(errors, "nameEn", " " + new string('x', 100) + " ");
+        var errors = _validator.Validate(Model(nameEn: " " + new string('x', 100) + " "));
 
         Assert.Empty(errors);
     }
 
     [Fact]
-    public void Existing_errors_for_other_keys_are_kept()
+    public void Both_names_are_reported_together()
     {
-        var errors = new Dictionary<string, string[]> { ["parentId"] = ["bad"] };
+        var errors = _validator.Validate(Model(nameAz: "", nameEn: ""));
 
-        _validator.Validate(errors, "nameAz", "");
+        Assert.Equal(["nameAz", "nameEn"], errors.Keys);
+    }
 
-        Assert.Equal(["parentId", "nameAz"], errors.Keys);
+    [Fact]
+    public void Valid_model_has_no_errors()
+    {
+        Assert.Empty(_validator.Validate(Model()));
     }
 }

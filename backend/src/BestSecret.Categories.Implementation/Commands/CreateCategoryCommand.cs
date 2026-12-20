@@ -1,8 +1,8 @@
 using BestSecret.Categories.Commands;
 using BestSecret.Categories.Exceptions;
-using BestSecret.Categories.Models;
 using BestSecret.Categories.Implementation.Commands.Rows;
 using BestSecret.Categories.Implementation.Validators;
+using BestSecret.Categories.Models;
 using BestSecret.Common.Text;
 using BestSecret.Sql.Transactions;
 
@@ -10,7 +10,7 @@ namespace BestSecret.Categories.Implementation.Commands;
 
 internal sealed class CreateCategoryCommand(
     IBestSecretTransactionFactory transactionFactory,
-    ICategoryNameValidator nameValidator,
+    ICreateCategoryValidator validator,
     ISlugGenerator slugGenerator) : ICreateCategoryCommand
 {
     private const string ParentSql = """
@@ -35,9 +35,7 @@ internal sealed class CreateCategoryCommand(
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        var errors = new Dictionary<string, string[]>();
-        nameValidator.Validate(errors, "nameAz", model.NameAz);
-        nameValidator.Validate(errors, "nameEn", model.NameEn);
+        var errors = validator.Validate(model);
 
         await using var transaction = await transactionFactory.BeginAsync();
 

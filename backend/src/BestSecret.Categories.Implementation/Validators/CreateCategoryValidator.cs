@@ -1,10 +1,22 @@
+using BestSecret.Categories.Models;
+
 namespace BestSecret.Categories.Implementation.Validators;
 
-internal sealed class CategoryNameValidator : ICategoryNameValidator
+/// <summary>The checks that need no database. Keys are camelCase property names of the model.</summary>
+internal sealed class CreateCategoryValidator : ICreateCategoryValidator
 {
     private const int MaxNameLength = 100;
 
-    public void Validate(Dictionary<string, string[]> errors, string key, string? name)
+    public Dictionary<string, string[]> Validate(CreateCategoryModel model)
+    {
+        var errors = new Dictionary<string, string[]>();
+        ValidateName(errors, "nameAz", model.NameAz);
+        ValidateName(errors, "nameEn", model.NameEn);
+
+        return errors;
+    }
+
+    private void ValidateName(Dictionary<string, string[]> errors, string key, string? name)
     {
         if (string.IsNullOrWhiteSpace(name))
         {

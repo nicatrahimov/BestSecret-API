@@ -14,7 +14,7 @@ public static class DependencyInjection
     {
         services.AddTransient<ICreateCategoryCommand, CreateCategoryCommand>();
         services.AddTransient<IGetActiveCategoryTreeQuery, GetActiveCategoryTreeQuery>();
-        services.AddSingleton<ICategoryNameValidator, CategoryNameValidator>();
+        services.AddSingleton<ICreateCategoryValidator, CreateCategoryValidator>();
         services.AddSingleton<ICategoryTreeBuilder, CategoryTreeBuilder>();
 
         return services;
