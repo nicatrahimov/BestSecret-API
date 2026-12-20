@@ -18,7 +18,7 @@ backend/
   BestSecret.slnx  Directory.Build.props  Directory.Packages.props  .editorconfig
   src/    BestSecret.Api, BestSecret.<Feature>(+ .Implementation), Configuration, Logging, Sql, Common (+ .Implementation)
   tests/  BestSecret.Api.IntegrationTests (WebApplicationFactory + Testcontainers Postgres)
-          BestSecret.Common.Tests (unit tests for Common)
+          BestSecret.Common.Tests, BestSecret.Products.Tests, BestSecret.Categories.Tests, BestSecret.Api.Tests (unit tests, NSubstitute, no Docker)
 docs/superpowers/   spec, roadmap, plans
 ```
 
@@ -29,7 +29,8 @@ The backend mirrors `derived-data-report-api` (contracts project + `.Implementat
 ```
 docker compose -f deploy/docker-compose.dev.yml up -d    # dev database (host port 5433: a local Windows Postgres may occupy 5432)
 dotnet build backend/BestSecret.slnx
-dotnet test backend/BestSecret.slnx                      # needs Docker (Testcontainers)
+dotnet test backend/BestSecret.slnx                      # all tests; the integration tests need Docker (Testcontainers)
+dotnet test backend/tests/BestSecret.Products.Tests      # unit tests only, no Docker
 dotnet test backend/BestSecret.slnx --filter-class "*ClassName"   # one class; `--filter` does not work (MTP runner)
 ```
 
