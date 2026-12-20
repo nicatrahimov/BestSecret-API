@@ -5,7 +5,7 @@ namespace BestSecret.Categories.Tests.Builders;
 
 public sealed class CategoryTreeBuilderTests
 {
-    private readonly CategoryTreeBuilder _builder = new();
+    private readonly CategoryTreeBuilder _builder = new(new TreeAssembler());
 
     private CategoryRow Row(Guid id, Guid? parentId, string name, int productCount = 0) =>
         new(id, parentId, name, name + " en", name.ToLowerInvariant(), name.ToLowerInvariant() + "-en", null, productCount);

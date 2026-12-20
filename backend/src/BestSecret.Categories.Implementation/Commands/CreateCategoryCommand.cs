@@ -26,6 +26,12 @@ internal sealed class CreateCategoryCommand(
            OR c.slug_az LIKE @slugEn || '%' OR c.slug_en LIKE @slugEn || '%'
         """;
 
+    private const string NextSortOrderSql = """
+        SELECT COALESCE(MAX(c.sort_order) + 1, 0)
+        FROM categories c
+        WHERE c.parent_id IS NOT DISTINCT FROM @parentId::uuid
+        """;
+
     private const string InsertSql = """
         INSERT INTO categories (id, parent_id, sort_order, name_az, name_en, slug_az, slug_en, is_active)
         VALUES (@id, @parentId, @sortOrder, @nameAz, @nameEn, @slugAz, @slugEn, @isActive)
@@ -66,12 +72,15 @@ internal sealed class CreateCategoryCommand(
         var slugAz = slugGenerator.MakeUnique(baseAz, takenSlugs);
         var slugEn = slugGenerator.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz });
 
+        var sortOrder = model.SortOrder
+            ?? await transaction.QuerySingleOrDefaultAsync<int>(NextSortOrderSql, new { parentId = model.ParentId });
+
         var id = Guid.CreateVersion7();
         await transaction.ExecuteAsync(InsertSql, new
         {
             id,
             parentId = model.ParentId,
-            sortOrder = model.SortOrder,
+            sortOrder,
             nameAz = model.NameAz.Trim(),
             nameEn = model.NameEn.Trim(),
             slugAz,
