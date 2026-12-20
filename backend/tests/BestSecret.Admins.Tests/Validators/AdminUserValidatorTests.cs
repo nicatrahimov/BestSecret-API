@@ -11,6 +11,7 @@ public sealed class AdminUserValidatorTests
     [InlineData("abc", true)]
     [InlineData("a.b_c-d", true)]
     [InlineData("bad name", false)]
+    [InlineData("abc\n", false)]
     [InlineData("", false)]
     [InlineData(null, false)]
     public void Username_rules(string? username, bool valid)

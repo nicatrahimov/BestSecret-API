@@ -30,6 +30,6 @@ internal sealed partial class AdminUserValidator : IAdminUserValidator
         return new Dictionary<string, string[]> { [key] = ["Password must be 10–128 characters."] };
     }
 
-    [GeneratedRegex("^[A-Za-z0-9._-]{3,50}$")]
+    [GeneratedRegex(@"^[A-Za-z0-9._-]{3,50}\z")]
     private static partial Regex UsernamePattern();
 }
