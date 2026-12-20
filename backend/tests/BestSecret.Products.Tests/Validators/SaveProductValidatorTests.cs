@@ -6,7 +6,7 @@ namespace BestSecret.Products.Tests.Validators;
 
 public sealed class SaveProductValidatorTests
 {
-    private readonly SaveProductValidator _validator = new();
+    private readonly SaveProductValidator _validator = new(new ActiveProductRules());
 
     private SaveVariantModel Variant(
         Guid? id = null, decimal price = 100m, decimal? salePrice = null, string? colorHex = null, bool isDefault = true) =>

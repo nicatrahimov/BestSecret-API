@@ -2,6 +2,7 @@ using BestSecret.Products.Commands;
 using BestSecret.Products.Implementation.Builders;
 using BestSecret.Products.Implementation.Calculators;
 using BestSecret.Products.Implementation.Commands;
+using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Mappers;
 using BestSecret.Products.Implementation.Queries;
 using BestSecret.Products.Implementation.Validators;
@@ -15,6 +16,9 @@ public static class DependencyInjection
     public static IServiceCollection AddBestSecretProducts(this IServiceCollection services)
     {
         services.AddTransient<ISaveProductCommand, SaveProductCommand>();
+        services.AddTransient<ISetProductFlagsCommand, SetProductFlagsCommand>();
+        services.AddTransient<IDeleteProductCommand, DeleteProductCommand>();
+        services.AddTransient<IRebuildProductSearchTextCommand, RebuildProductSearchTextCommand>();
         services.AddTransient<IGetCatalogPageQuery, GetCatalogPageQuery>();
         services.AddTransient<IGetProductBySlugQuery, GetProductBySlugQuery>();
         services.AddTransient<IValidateCartQuery, ValidateCartQuery>();
@@ -27,6 +31,8 @@ public static class DependencyInjection
         services.AddSingleton<ILikePatternEscaper, LikePatternEscaper>();
         services.AddSingleton<IAdminProductMapper, AdminProductMapper>();
         services.AddSingleton<ISaveProductValidator, SaveProductValidator>();
+        services.AddSingleton<IActiveProductRules, ActiveProductRules>();
+        services.AddSingleton<IProductSearchTextComposer, ProductSearchTextComposer>();
         services.AddSingleton<ICatalogItemMapper, CatalogItemMapper>();
         services.AddSingleton<IProductDetailMapper, ProductDetailMapper>();
         services.AddSingleton<ICartLineMapper, CartLineMapper>();

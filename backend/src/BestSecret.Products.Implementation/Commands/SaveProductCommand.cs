@@ -2,6 +2,7 @@ using BestSecret.Common.Text;
 using BestSecret.Products.Commands;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands.Rows;
+using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Validators;
 using BestSecret.Products.Models;
 using BestSecret.Sql.Transactions;
@@ -12,7 +13,7 @@ internal sealed class SaveProductCommand(
     IBestSecretTransactionFactory transactionFactory,
     ISaveProductValidator validator,
     ISlugGenerator slugGenerator,
-    ISearchTextBuilder searchTextBuilder) : ISaveProductCommand
+    IProductSearchTextComposer searchTextComposer) : ISaveProductCommand
 {
     private const string ExistingProductSql = """
         SELECT p.slug_az AS "SlugAz", p.slug_en AS "SlugEn"
@@ -198,14 +199,12 @@ internal sealed class SaveProductCommand(
             ? explicitSlugEn ?? slugGenerator.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz })
             : explicitSlugEn ?? existing.SlugEn;
 
-        var searchText = searchTextBuilder.Build(
-            [
-                brand,
-                nameAz,
-                nameEn,
-                .. variantList.SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode }),
-                .. categories.SelectMany(c => new[] { c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn })
-            ]);
+        var searchText = searchTextComposer.Compose(new ProductSearchTextParts(
+            brand,
+            nameAz,
+            nameEn,
+            [.. variantList.SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode })],
+            [.. categories.SelectMany(c => new[] { c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn })]));
 
         var productParameters = new
         {

@@ -19,6 +19,8 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
 
     public string ConnectionString { get; private set; } = string.Empty;
 
+    public string ImagesPath => _imagesPath;
+
     public async ValueTask InitializeAsync()
     {
         await using (var admin = new NpgsqlConnection(postgres.AdminConnectionString))

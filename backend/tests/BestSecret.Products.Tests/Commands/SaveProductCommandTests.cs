@@ -4,6 +4,7 @@ using BestSecret.Common.Implementation.Text;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands;
 using BestSecret.Products.Implementation.Commands.Rows;
+using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Validators;
 using BestSecret.Products.Models;
 using BestSecret.Sql.Transactions;
@@ -28,7 +29,8 @@ public sealed class SaveProductCommandTests
         FoundAudiences(_audienceId);
         var searchTextBuilder = new SearchTextBuilder();
         _command = new SaveProductCommand(
-            _transactionFactory, new SaveProductValidator(), new SlugGenerator(searchTextBuilder), searchTextBuilder);
+            _transactionFactory, new SaveProductValidator(new ActiveProductRules()), new SlugGenerator(searchTextBuilder),
+            new ProductSearchTextComposer(searchTextBuilder));
     }
 
     private void FoundCategories(params CategoryRow[] rows) =>
