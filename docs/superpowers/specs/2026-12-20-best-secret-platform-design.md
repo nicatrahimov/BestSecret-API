@@ -198,7 +198,7 @@ All routes are `api/v1/...`. JSON uses camelCase. Errors are `ProblemDetails`; v
 | GET | `api/v1/categories` | Active category tree with product counts |
 | GET | `api/v1/products` | Paged catalog. Query: `audience`, `category` (includes subcategories), `q`, `onSale`, `featured`, `bestSeller`, `isNew`, `sort` (`recommended`, `priceAsc`, `priceDesc`, `name`, `discount`), `page`, `pageSize` (max 60). Only active products. |
 | GET | `api/v1/products/by-slug/{slug}` | Product detail by AZ or EN slug; 404 if missing or inactive |
-| POST | `api/v1/cart/validate` | Body `[{ variantId, quantity }]` → per line: current price, sale price, availability, active, product/variant display data; plus totals. Unknown/inactive items flagged, not errors. |
+| POST | `api/v1/cart/validate` | Body `{ "lines": [ { "variantId", "quantity" } ] }` → per line: current price, sale price, availability, active, product/variant display data; plus totals. Unknown/inactive items flagged, not errors. |
 | GET | `api/v1/settings` | Public store settings |
 | GET | `api/v1/banners` | Active banners |
 | GET | `/sitemap.xml`, `/robots.txt` | Generated from active products and categories, both languages, with `hreflang` alternates |
