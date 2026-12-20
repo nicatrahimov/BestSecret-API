@@ -12,6 +12,7 @@ public static class DependencyInjection
     {
         services.AddTransient<ISaveProductCommand, SaveProductCommand>();
         services.AddTransient<IGetCatalogPageQuery, GetCatalogPageQuery>();
+        services.AddTransient<IGetProductBySlugQuery, GetProductBySlugQuery>();
 
         return services;
     }
