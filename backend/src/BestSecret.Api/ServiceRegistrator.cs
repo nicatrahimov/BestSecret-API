@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using BestSecret.Api.DevSeed;
 using BestSecret.Api.Features.Seo;
 using NLog;
 using NLog.Extensions.Logging;
@@ -21,6 +22,7 @@ internal static class ServiceRegistrator
         services.AddHttpContextAccessor();
 
         services.AddSingleton<ISitemapBuilder, SitemapBuilder>();
+        services.AddSingleton<IDevCatalogMapper, DevCatalogMapper>();
 
         return services;
     }
