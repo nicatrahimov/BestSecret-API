@@ -18,6 +18,9 @@ public static class DependencyInjection
         services.AddTransient<ISaveProductCommand, SaveProductCommand>();
         services.AddTransient<ISetProductFlagsCommand, SetProductFlagsCommand>();
         services.AddTransient<IDeleteProductCommand, DeleteProductCommand>();
+        services.AddTransient<IAddProductImagesCommand, AddProductImagesCommand>();
+        services.AddTransient<IReorderProductImagesCommand, ReorderProductImagesCommand>();
+        services.AddTransient<IDeleteProductImageCommand, DeleteProductImageCommand>();
         services.AddTransient<IRebuildProductSearchTextCommand, RebuildProductSearchTextCommand>();
         services.AddTransient<IGetCatalogPageQuery, GetCatalogPageQuery>();
         services.AddTransient<IGetProductBySlugQuery, GetProductBySlugQuery>();
