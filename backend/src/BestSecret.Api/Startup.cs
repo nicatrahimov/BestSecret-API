@@ -2,6 +2,7 @@ using BestSecret.Audiences.Implementation;
 using BestSecret.Categories.Implementation;
 using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
+using BestSecret.Api.DevSeed;
 using BestSecret.Api.HostedServices;
 using BestSecret.Logging.Implementation;
 using BestSecret.Products.Implementation;
@@ -11,12 +12,17 @@ using Scalar.AspNetCore;
 
 namespace BestSecret.Api;
 
-public sealed class Startup
+public sealed class Startup(IHostEnvironment environment)
 {
     public void ConfigureServices(IServiceCollection services)
     {
         // Registered first so migrations run before any other hosted service starts.
         services.AddHostedService<DatabaseMigrationHostedService>();
+
+        if (environment.IsDevelopment())
+        {
+            services.AddHostedService<DevCatalogSeeder>();
+        }
 
         services
             .AddInternalServices()
