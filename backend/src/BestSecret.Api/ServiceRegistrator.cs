@@ -2,6 +2,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using BestSecret.Api.DevSeed;
 using BestSecret.Api.Features.Seo;
+using BestSecret.Api.Infrastructure.Errors;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using NLog;
 using NLog.Extensions.Logging;
 using ILogger = Microsoft.Extensions.Logging.ILogger;
@@ -13,9 +15,11 @@ internal static class ServiceRegistrator
     public static IServiceCollection AddInternalServices(this IServiceCollection services)
     {
         services.AddProblemDetails();
+        services.AddExceptionHandler<BestSecretExceptionHandler>();
 
         services
-            .AddControllers()
+            .AddControllers(options =>
+                options.ModelMetadataDetailsProviders.Add(new SystemTextJsonValidationMetadataProvider(JsonNamingPolicy.CamelCase)))
             .AddJsonOptions(options =>
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
 

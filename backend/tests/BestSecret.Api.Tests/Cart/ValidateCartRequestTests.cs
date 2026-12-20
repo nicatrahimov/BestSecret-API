@@ -10,14 +10,14 @@ public sealed class ValidateCartRequestTests
         request.Validate(new ValidationContext(request)).ToList();
 
     [Fact]
-    public void Null_line_gives_an_error_keyed_Lines()
+    public void Null_line_gives_an_error_keyed_lines()
     {
         var request = new ValidateCartRequest { Lines = [new ValidateCartLineRequest { VariantId = Guid.NewGuid(), Quantity = 1 }, null!] };
 
         var error = Assert.Single(Validate(request));
 
         Assert.Equal("Cart lines must not be null.", error.ErrorMessage);
-        Assert.Equal(["Lines"], error.MemberNames);
+        Assert.Equal(["lines"], error.MemberNames);
     }
 
     [Fact]
