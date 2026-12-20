@@ -8,8 +8,7 @@ public static partial class Slug
 
     public static string From(string? text, string fallback)
     {
-        var withoutApostrophes = (text ?? string.Empty).Replace("'", string.Empty).Replace("’", string.Empty);
-        var normalized = SearchText.Normalize(withoutApostrophes);
+        var normalized = SearchText.Normalize(text);
         var slug = NonAlphanumericRun().Replace(normalized, "-").Trim('-');
 
         if (slug.Length > MaxLength)

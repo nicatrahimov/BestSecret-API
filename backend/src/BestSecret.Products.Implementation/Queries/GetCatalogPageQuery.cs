@@ -27,7 +27,7 @@ internal sealed class GetCatalogPageQuery(
             FROM product_variants v
             WHERE v.product_id = p.id AND v.is_default
             LIMIT 1) d ON true
-        WHERE p.is_active
+        WHERE p.is_active AND s.variant_count > 0
         """;
 
     private const string AudienceFilter = """
@@ -42,6 +42,7 @@ internal sealed class GetCatalogPageQuery(
                      JOIN categories c ON c.id = pc.category_id
                      WHERE pc.product_id = p.id
                        AND c.is_active
+                       AND (c.parent_id IS NULL OR EXISTS (SELECT 1 FROM categories pp WHERE pp.id = c.parent_id AND pp.is_active))
                        AND EXISTS (SELECT 1 FROM categories r
                                    WHERE r.is_active
                                      AND (r.slug_az = @category OR r.slug_en = @category)
@@ -68,8 +69,7 @@ internal sealed class GetCatalogPageQuery(
                p.is_best_seller AS "IsBestSeller",
                p.is_new AS "IsNew",
                s.in_stock AS "InStock",
-               s.variant_count::int AS "VariantCount",
-               s.max_discount::int AS "MaxDiscountPercent"
+               s.variant_count::int AS "VariantCount"
         """;
 
     private const string VariantsSql = """
@@ -101,8 +101,7 @@ internal sealed class GetCatalogPageQuery(
         bool IsBestSeller,
         bool IsNew,
         bool InStock,
-        int VariantCount,
-        int MaxDiscountPercent);
+        int VariantCount);
 
     internal sealed record VariantRow(
         Guid ProductId,
@@ -163,7 +162,7 @@ internal sealed class GetCatalogPageQuery(
             parameters["category"] = filter.Category.Trim().ToLowerInvariant();
         }
 
-        var tokens = SearchText.Tokens(filter.Query);
+        var tokens = SearchText.Tokens(filter.Query).Take(10).ToList();
         for (var i = 0; i < tokens.Count; i++)
         {
             // The parameter name is generated from the index; the token itself only ever travels as a value.

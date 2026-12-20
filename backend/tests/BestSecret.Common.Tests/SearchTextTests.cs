@@ -10,6 +10,9 @@ public sealed class SearchTextTests
     [InlineData("Althaïr", "althair")]
     [InlineData("Kérastase", "kerastase")]
     [InlineData("  Dəriyə   qulluq ", "deriye qulluq")]
+    [InlineData("L’Occitane", "loccitane")]
+    [InlineData("L'Occitane", "loccitane")]
+    [InlineData("Pro Filt’r", "pro filtr")]
     [InlineData(null, "")]
     public void Normalize_FoldsAzerbaijaniLettersAndAccents(string? input, string expected)
     {

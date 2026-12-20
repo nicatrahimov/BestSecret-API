@@ -66,6 +66,7 @@ internal sealed class GetProductBySlugQuery(
         FROM product_categories pc
         JOIN categories c ON c.id = pc.category_id
         WHERE pc.product_id = @id AND c.is_active
+          AND (c.parent_id IS NULL OR EXISTS (SELECT 1 FROM categories pp WHERE pp.id = c.parent_id AND pp.is_active))
         ORDER BY c.sort_order, c.name_az, c.id
         """;
 

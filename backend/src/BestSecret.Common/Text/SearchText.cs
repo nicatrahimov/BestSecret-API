@@ -7,6 +7,9 @@ namespace BestSecret.Common.Text;
 
 public static partial class SearchText
 {
+    // Dropped (not turned into a separator) so "L’Occitane" and "L'Occitane" both become "loccitane".
+    private const string Apostrophes = "'’‘ʼ`´";
+
     public static string Normalize(string? text)
     {
         if (string.IsNullOrWhiteSpace(text))
@@ -17,7 +20,7 @@ public static partial class SearchText
         // ToLowerInvariant leaves 'İ' (U+0130) as is; FormD would turn it into 'I' + dot, so fold it first.
         var lowered = text.Replace('İ', 'i').ToLowerInvariant();
         var mapped = new StringBuilder(lowered.Length);
-        foreach (var c in lowered)
+        foreach (var c in lowered.Where(ch => !Apostrophes.Contains(ch)))
         {
             mapped.Append(c switch
             {
