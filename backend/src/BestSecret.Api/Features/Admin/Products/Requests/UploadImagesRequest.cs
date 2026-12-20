@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Collections.Immutable;
+using BestSecret.Api.Features.Admin.Shared;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +9,6 @@ namespace BestSecret.Api.Features.Admin.Products.Requests;
 public sealed record UploadImagesRequest : IValidatableObject
 {
     public const int MaxFiles = 10;
-    public const long MaxFileBytes = 10_485_760;
 
     // Nullable so that a request without files reaches Validate instead of an implicit [Required] error.
     [FromForm(Name = "files")]
@@ -23,7 +23,7 @@ public sealed record UploadImagesRequest : IValidatableObject
             yield break;
         }
 
-        if (Files.Any(f => f.Length is < 1 or > MaxFileBytes))
+        if (Files.Any(f => f.Length is < 1 or > UploadLimits.MaxFileBytes))
         {
             yield return new ValidationResult("Each file must be at most 10 MB.", ["files"]);
         }

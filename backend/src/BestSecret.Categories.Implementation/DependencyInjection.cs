@@ -14,6 +14,9 @@ public static class DependencyInjection
     {
         services.AddTransient<ICreateCategoryCommand, CreateCategoryCommand>();
         services.AddTransient<IUpdateCategoryCommand, UpdateCategoryCommand>();
+        services.AddTransient<IDeleteCategoryCommand, DeleteCategoryCommand>();
+        services.AddTransient<IReorderCategoriesCommand, ReorderCategoriesCommand>();
+        services.AddTransient<ISetCategoryImageCommand, SetCategoryImageCommand>();
         services.AddTransient<IGetActiveCategoryTreeQuery, GetActiveCategoryTreeQuery>();
         services.AddTransient<IGetAdminCategoryTreeQuery, GetAdminCategoryTreeQuery>();
         services.AddTransient<IGetAdminCategoryQuery, GetAdminCategoryQuery>();
