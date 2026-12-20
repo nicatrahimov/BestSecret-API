@@ -1,3 +1,5 @@
+using System.Net;
+using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -52,6 +54,19 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
         {
             _seedLock.Release();
         }
+    }
+
+    /// <summary>A client on https (so the Secure cookie is kept) that is already signed in as the seeded admin.</summary>
+    public async Task<HttpClient> CreateAdminClientAsync()
+    {
+        var client = CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        var response = await client.PostAsJsonAsync(
+            "api/v1/admin/auth/login",
+            new { username = "admin", password = "admin-test-password" },
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        return client;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)

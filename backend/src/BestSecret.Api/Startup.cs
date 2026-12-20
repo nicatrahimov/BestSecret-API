@@ -6,6 +6,7 @@ using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
 using BestSecret.Api.DevSeed;
 using BestSecret.Api.HostedServices;
+using BestSecret.Api.Infrastructure.Auth;
 using BestSecret.Logging.Implementation;
 using BestSecret.Products.Implementation;
 using BestSecret.Settings.Implementation;
@@ -35,6 +36,7 @@ public sealed class Startup(IHostEnvironment environment)
             .AddBestSecretSql()
             .AddBestSecretCommon()
             .AddBestSecretAdmins()
+            .AddBestSecretAuth()
             .AddBestSecretAudiences()
             .AddBestSecretCategories()
             .AddBestSecretProducts()
@@ -49,6 +51,9 @@ public sealed class Startup(IHostEnvironment environment)
         app.UseExceptionHandler();
         app.UseStatusCodePages();
         app.UseRouting();
+        app.UseRateLimiter();
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         app.UseEndpoints(endpoints =>
         {
