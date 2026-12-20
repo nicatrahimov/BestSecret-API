@@ -1,5 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using BestSecret.Api.DevSeed;
+using BestSecret.Api.Features.Seo;
 using NLog;
 using NLog.Extensions.Logging;
 using ILogger = Microsoft.Extensions.Logging.ILogger;
@@ -18,6 +20,9 @@ internal static class ServiceRegistrator
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
 
         services.AddHttpContextAccessor();
+
+        services.AddSingleton<ISitemapBuilder, SitemapBuilder>();
+        services.AddSingleton<IDevCatalogMapper, DevCatalogMapper>();
 
         return services;
     }

@@ -1,13 +1,15 @@
-namespace BestSecret.Common.Pricing;
+using BestSecret.Common.Pricing;
 
-public static class Price
+namespace BestSecret.Common.Implementation.Pricing;
+
+internal sealed class PriceCalculator : IPriceCalculator
 {
-    public static decimal Effective(decimal price, decimal? salePrice)
+    public decimal Effective(decimal price, decimal? salePrice)
     {
         return salePrice ?? price;
     }
 
-    public static int DiscountPercent(decimal price, decimal? salePrice)
+    public int DiscountPercent(decimal price, decimal? salePrice)
     {
         if (salePrice is null || salePrice >= price || salePrice < 0)
         {

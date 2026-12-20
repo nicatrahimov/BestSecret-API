@@ -1,17 +1,17 @@
 using System.Text.RegularExpressions;
 using BestSecret.Products.Models;
 
-namespace BestSecret.Products.Implementation.Commands;
+namespace BestSecret.Products.Implementation.Validators;
 
 /// <summary>The checks that need no database. Keys are camelCase paths of the model.</summary>
-internal static partial class SaveProductValidator
+internal sealed partial class SaveProductValidator : ISaveProductValidator
 {
     public const int MaxBrandLength = 100;
     public const int MaxNameLength = 200;
     public const int MaxVariants = 50;
     public const decimal MaxPrice = 99_999_999.99m;
 
-    public static Dictionary<string, string[]> Validate(SaveProductModel model)
+    public Dictionary<string, string[]> Validate(SaveProductModel model)
     {
         var errors = new Dictionary<string, List<string>>();
 
@@ -71,7 +71,7 @@ internal static partial class SaveProductValidator
         return errors.ToDictionary(e => e.Key, e => e.Value.ToArray());
     }
 
-    private static void ValidateVariants(Dictionary<string, List<string>> errors, SaveProductModel model)
+    private void ValidateVariants(Dictionary<string, List<string>> errors, SaveProductModel model)
     {
         var variants = model.Variants;
         if (variants is not { Count: > 0 } || variants.Count > MaxVariants)
@@ -136,9 +136,9 @@ internal static partial class SaveProductValidator
         }
     }
 
-    private static bool HasAtMostTwoDecimals(decimal value) => decimal.Round(value, 2) == value;
+    private bool HasAtMostTwoDecimals(decimal value) => decimal.Round(value, 2) == value;
 
-    private static void Add(Dictionary<string, List<string>> errors, string key, string message)
+    private void Add(Dictionary<string, List<string>> errors, string key, string message)
     {
         if (!errors.TryGetValue(key, out var list))
         {
@@ -149,5 +149,5 @@ internal static partial class SaveProductValidator
     }
 
     [GeneratedRegex("^#[0-9a-fA-F]{6}$")]
-    private static partial Regex ColorHexPattern();
+    private partial Regex ColorHexPattern();
 }

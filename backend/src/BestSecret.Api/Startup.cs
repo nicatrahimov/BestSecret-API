@@ -1,5 +1,6 @@
 using BestSecret.Audiences.Implementation;
 using BestSecret.Categories.Implementation;
+using BestSecret.Common.Implementation;
 using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
 using BestSecret.Api.DevSeed;
@@ -29,6 +30,7 @@ public sealed class Startup(IHostEnvironment environment)
             .AddBestSecretLogger()
             .AddBestSecretConfiguration()
             .AddBestSecretSql()
+            .AddBestSecretCommon()
             .AddBestSecretAudiences()
             .AddBestSecretCategories()
             .AddBestSecretProducts()

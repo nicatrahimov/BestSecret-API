@@ -1,10 +1,8 @@
-using System.Collections.Immutable;
 using System.Text.Json;
+using BestSecret.Api.DevSeed.Entries;
 using BestSecret.Audiences.Queries;
 using BestSecret.Categories.Commands;
-using BestSecret.Categories.Models;
 using BestSecret.Products.Commands;
-using BestSecret.Products.Models;
 using BestSecret.Sql.Queries;
 
 namespace BestSecret.Api.DevSeed;
@@ -15,7 +13,7 @@ namespace BestSecret.Api.DevSeed;
 /// </summary>
 internal sealed class DevCatalogSeeder(IServiceScopeFactory scopeFactory) : IHostedService
 {
-    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+    private readonly JsonSerializerOptions _jsonOptions = new() { PropertyNameCaseInsensitive = true };
 
     public Task StartAsync(CancellationToken cancellationToken) => SeedAsync(cancellationToken);
 
@@ -36,53 +34,26 @@ internal sealed class DevCatalogSeeder(IServiceScopeFactory scopeFactory) : IHos
 
         var path = Path.Combine(AppContext.BaseDirectory, "DevSeed", "dev-catalog.json");
         await using var stream = File.OpenRead(path);
-        var catalog = await JsonSerializer.DeserializeAsync<CatalogFile>(stream, JsonOptions, cancellationToken)
+        var catalog = await JsonSerializer.DeserializeAsync<CatalogFile>(stream, _jsonOptions, cancellationToken)
                       ?? throw new InvalidOperationException("dev-catalog.json is empty");
 
+        var mapper = services.GetRequiredService<IDevCatalogMapper>();
         var createCategory = services.GetRequiredService<ICreateCategoryCommand>();
         var categoryIds = new Dictionary<string, Guid>();
-        var sortOrder = 0;
         // Parents are listed before their children in the file.
-        foreach (var category in catalog.Categories)
+        for (var i = 0; i < catalog.Categories.Count; i++)
         {
-            var parentId = category.ParentKey is null ? (Guid?)null : categoryIds[category.ParentKey];
-            categoryIds[category.Key] = await createCategory.ExecuteAsync(
-                new CreateCategoryModel(parentId, category.NameAz, category.NameEn, ++sortOrder, true));
+            var category = catalog.Categories[i];
+            categoryIds[category.Key] = await createCategory.ExecuteAsync(mapper.ToCategory(category, i, categoryIds));
         }
 
         var audiences = (await services.GetRequiredService<IGetAudiencesQuery>().QueryAsync())
             .ToDictionary(a => a.Code, a => a.Id);
 
         var saveProduct = services.GetRequiredService<ISaveProductCommand>();
-        sortOrder = 0;
-        foreach (var product in catalog.Products)
+        for (var i = 0; i < catalog.Products.Count; i++)
         {
-            var model = new SaveProductModel(
-                product.Brand, product.NameAz, product.NameEn, null, null,
-                product.DescriptionAz, product.DescriptionEn,
-                product.IsActive, product.IsFeatured, product.IsBestSeller, product.IsNew,
-                ++sortOrder, product.ExternalRef,
-                [.. product.CategoryKeys.Select(key => categoryIds[key])],
-                [.. product.AudienceCodes.Select(code => audiences[code])],
-                [.. product.Variants.Select(v => new SaveVariantModel(
-                    null, v.Volume, v.ColorAz, v.ColorEn, v.ColorCode, v.ColorHex,
-                    v.Price, v.SalePrice, v.InStock, v.IsDefault))]);
-
-            await saveProduct.ExecuteAsync(null, model);
+            await saveProduct.ExecuteAsync(null, mapper.ToProduct(catalog.Products[i], i, categoryIds, audiences));
         }
     }
-
-    private sealed record CatalogFile(ImmutableList<CategoryEntry> Categories, ImmutableList<ProductEntry> Products);
-
-    private sealed record CategoryEntry(string Key, string? ParentKey, string NameAz, string NameEn);
-
-    private sealed record ProductEntry(
-        string ExternalRef, string Brand, string NameAz, string NameEn, string? DescriptionAz, string? DescriptionEn,
-        bool IsActive, bool IsFeatured, bool IsBestSeller, bool IsNew,
-        ImmutableList<string> CategoryKeys, ImmutableList<string> AudienceCodes, ImmutableList<string> ImageUrls,
-        ImmutableList<VariantEntry> Variants);
-
-    private sealed record VariantEntry(
-        string? Volume, string? ColorAz, string? ColorEn, string? ColorCode, string? ColorHex,
-        decimal Price, decimal? SalePrice, bool InStock, bool IsDefault);
 }

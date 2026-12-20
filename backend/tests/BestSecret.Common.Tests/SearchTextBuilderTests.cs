@@ -1,9 +1,11 @@
-using BestSecret.Common.Text;
+using BestSecret.Common.Implementation.Text;
 
 namespace BestSecret.Common.Tests;
 
-public sealed class SearchTextTests
+public sealed class SearchTextBuilderTests
 {
+    private readonly SearchTextBuilder _builder = new();
+
     [Theory]
     [InlineData("ƏTİR", "etir")]
     [InlineData("Ətirlər", "etirler")]
@@ -16,18 +18,18 @@ public sealed class SearchTextTests
     [InlineData(null, "")]
     public void Normalize_FoldsAzerbaijaniLettersAndAccents(string? input, string expected)
     {
-        Assert.Equal(expected, SearchText.Normalize(input));
+        Assert.Equal(expected, _builder.Normalize(input));
     }
 
     [Fact]
     public void Tokens_SplitsNormalizedQuery()
     {
-        Assert.Equal(["dior", "sauvage"], SearchText.Tokens("  Dior  SAUVAGE "));
+        Assert.Equal(["dior", "sauvage"], _builder.Tokens("  Dior  SAUVAGE "));
     }
 
     [Fact]
     public void Build_JoinsNormalizedNonEmptyParts()
     {
-        Assert.Equal("etir dior", SearchText.Build("Ətir", null, "", "  DIOR "));
+        Assert.Equal("etir dior", _builder.Build("Ətir", null, "", "  DIOR "));
     }
 }

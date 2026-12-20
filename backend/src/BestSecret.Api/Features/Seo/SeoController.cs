@@ -12,7 +12,8 @@ public sealed class SeoController(
     IBestSecretConfiguration configuration,
     IGetAudiencesQuery getAudiencesQuery,
     IGetActiveCategoryTreeQuery getCategoryTreeQuery,
-    IGetActiveProductSlugsQuery getProductSlugsQuery) : ControllerBase
+    IGetActiveProductSlugsQuery getProductSlugsQuery,
+    ISitemapBuilder sitemapBuilder) : ControllerBase
 {
     [HttpGet("/sitemap.xml")]
     public async Task<IActionResult> Sitemap()
@@ -31,7 +32,7 @@ public sealed class SeoController(
             pages.Add(($"/mehsul/{product.SlugAz}", $"/en/product/{product.SlugEn}", product.UpdatedAt));
         }
 
-        var xml = SitemapBuilder.Build(configuration.Global.Site.BaseUrl, pages);
+        var xml = sitemapBuilder.Build(configuration.Global.Site.BaseUrl, pages);
 
         return Content(xml, "application/xml");
     }
@@ -45,7 +46,7 @@ public sealed class SeoController(
         return Content(text, "text/plain");
     }
 
-    private static void AddCategories(List<(string Az, string En, DateTime? LastMod)> pages, IEnumerable<CategoryNodeModel> nodes)
+    private void AddCategories(List<(string Az, string En, DateTime? LastMod)> pages, IEnumerable<CategoryNodeModel> nodes)
     {
         foreach (var node in nodes)
         {

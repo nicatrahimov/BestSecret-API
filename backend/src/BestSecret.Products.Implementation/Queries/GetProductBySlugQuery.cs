@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
-using BestSecret.Common.Pricing;
+using BestSecret.Products.Implementation.Mappers;
+using BestSecret.Products.Implementation.Queries.Rows;
 using BestSecret.Products.Models;
 using BestSecret.Products.Queries;
 using BestSecret.Sql.Queries;
@@ -7,11 +8,12 @@ using BestSecret.Sql.Queries;
 namespace BestSecret.Products.Implementation.Queries;
 
 internal sealed class GetProductBySlugQuery(
-    IBestSecretQuery<GetProductBySlugQuery.ProductRow> productQuery,
-    IBestSecretQuery<GetProductBySlugQuery.VariantRow> variantsQuery,
+    IBestSecretQuery<ProductDetailRow> productQuery,
+    IBestSecretQuery<ProductVariantRow> variantsQuery,
     IBestSecretQuery<ProductImageModel> imagesQuery,
     IBestSecretQuery<ProductCategoryRefModel> categoriesQuery,
-    IBestSecretQuery<string> audiencesQuery) : IGetProductBySlugQuery
+    IBestSecretQuery<string> audiencesQuery,
+    IProductDetailMapper mapper) : IGetProductBySlugQuery
 {
     private const string ProductSql = """
         SELECT p.id AS "Id",
@@ -78,31 +80,6 @@ internal sealed class GetProductBySlugQuery(
         ORDER BY a.sort_order
         """;
 
-    internal sealed record ProductRow(
-        Guid Id,
-        string SlugAz,
-        string SlugEn,
-        string Brand,
-        string NameAz,
-        string NameEn,
-        string? DescriptionAz,
-        string? DescriptionEn,
-        bool IsFeatured,
-        bool IsBestSeller,
-        bool IsNew);
-
-    internal sealed record VariantRow(
-        Guid Id,
-        string? Volume,
-        string? ColorAz,
-        string? ColorEn,
-        string? ColorCode,
-        string? ColorHex,
-        decimal Price,
-        decimal? SalePrice,
-        bool InStock,
-        bool IsDefault);
-
     public async Task<ProductDetailModel?> QueryAsync(string slug)
     {
         var rows = await productQuery.QueryAsync(ProductSql, new { slug = slug.Trim().ToLowerInvariant() });
@@ -118,14 +95,6 @@ internal sealed class GetProductBySlugQuery(
         var categories = await categoriesQuery.QueryAsync(CategoriesSql, parameters);
         var audiences = await audiencesQuery.QueryAsync(AudiencesSql, parameters);
 
-        return new ProductDetailModel(
-            product.Id, product.SlugAz, product.SlugEn, product.Brand, product.NameAz, product.NameEn,
-            product.DescriptionAz, product.DescriptionEn, product.IsFeatured, product.IsBestSeller, product.IsNew,
-            variants.Select(v => new ProductVariantModel(
-                v.Id, v.Volume, v.ColorAz, v.ColorEn, v.ColorCode, v.ColorHex, v.Price, v.SalePrice,
-                Price.DiscountPercent(v.Price, v.SalePrice), v.InStock, v.IsDefault)).ToImmutableList(),
-            images,
-            categories,
-            audiences);
+        return mapper.ToDetail(product, variants, images, categories, audiences);
     }
 }

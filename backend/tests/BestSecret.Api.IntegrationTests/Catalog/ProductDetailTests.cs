@@ -23,7 +23,7 @@ public sealed class ProductDetailTests(BestSecretApiFactory factory) : IClassFix
         return await catalog.SaveProductAsync(null, model);
     }
 
-    private static SaveVariantModel Variant(string volume, decimal price, decimal? sale, bool isDefault) =>
+    private SaveVariantModel Variant(string volume, decimal price, decimal? sale, bool isDefault) =>
         new(null, volume, null, null, null, null, price, sale, true, isDefault);
 
     private async Task<HttpResponseMessage> GetAsync(string slug)

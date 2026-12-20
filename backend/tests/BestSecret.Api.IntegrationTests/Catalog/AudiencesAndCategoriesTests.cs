@@ -73,7 +73,7 @@ public sealed class AudiencesAndCategoriesTests(BestSecretApiFactory factory) : 
         Assert.Empty(root.GetProperty("children").EnumerateArray());
     }
 
-    private static Dictionary<string, int> CountsByCode(JsonElement json) =>
+    private Dictionary<string, int> CountsByCode(JsonElement json) =>
         json.EnumerateArray().ToDictionary(a => a.GetProperty("code").GetString()!, a => a.GetProperty("productCount").GetInt32());
 
     private async Task LinkAsync(Guid productId, params Guid[] categoryIds)

@@ -36,10 +36,10 @@ public sealed class ValidateCartTests(BestSecretApiFactory factory) : IClassFixt
         return await client.PostAsJsonAsync("api/v1/cart/validate", body, TestContext.Current.CancellationToken);
     }
 
-    private static object Lines(params (Guid VariantId, int Quantity)[] lines) =>
+    private object Lines(params (Guid VariantId, int Quantity)[] lines) =>
         new { lines = lines.Select(l => new { variantId = l.VariantId, quantity = l.Quantity }).ToArray() };
 
-    private static async Task<JsonElement> ReadAsync(HttpResponseMessage response) =>
+    private async Task<JsonElement> ReadAsync(HttpResponseMessage response) =>
         await response.Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
 
     [Fact]

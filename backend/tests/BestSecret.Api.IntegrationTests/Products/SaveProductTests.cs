@@ -10,7 +10,7 @@ public sealed class SaveProductTests(BestSecretApiFactory factory) : IClassFixtu
 {
     private readonly TestCatalog _catalog = new(factory);
 
-    private static SaveVariantModel Variant(
+    private SaveVariantModel Variant(
         Guid? id = null, string? volume = "50 ml", decimal price = 80, decimal? sale = null, bool isDefault = false) =>
         new(id, volume, null, null, null, null, price, sale, true, isDefault);
 

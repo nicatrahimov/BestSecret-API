@@ -11,6 +11,9 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
 {
     private readonly string _databaseName = $"t_{Guid.NewGuid():N}";
 
+    private readonly SemaphoreSlim _seedLock = new(1, 1);
+    private bool _seeded;
+
     public string ConnectionString { get; private set; } = string.Empty;
 
     public async ValueTask InitializeAsync()
@@ -30,6 +33,26 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
         }.ConnectionString;
     }
 
+    /// <summary>Runs <paramref name="seed"/> once per factory (one database), however many tests ask.</summary>
+    public async Task EnsureSeededAsync(Func<Task> seed)
+    {
+        await _seedLock.WaitAsync(TestContext.Current.CancellationToken);
+        try
+        {
+            if (_seeded)
+            {
+                return;
+            }
+
+            await seed();
+            _seeded = true;
+        }
+        finally
+        {
+            _seedLock.Release();
+        }
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -43,6 +66,7 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
 
     async ValueTask IAsyncDisposable.DisposeAsync()
     {
+        _seedLock.Dispose();
         await base.DisposeAsync();
     }
 }
