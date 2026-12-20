@@ -1,4 +1,5 @@
 using BestSecret.Admins.Commands;
+using BestSecret.Admins.Models;
 using BestSecret.Api.Features.Admin.Auth.Requests;
 using BestSecret.Api.Features.Admin.Auth.Responses;
 using BestSecret.Api.Infrastructure.Auth;
@@ -12,6 +13,7 @@ namespace BestSecret.Api.Features.Admin.Auth;
 [Authorize]
 public sealed class AdminAuthController(
     IAuthenticateAdminCommand authenticateAdminCommand,
+    IChangeOwnPasswordCommand changeOwnPasswordCommand,
     IAdminTokenIssuer tokenIssuer,
     IAdminCookieWriter cookieWriter,
     ICurrentAdmin currentAdmin) : ControllerBase
@@ -45,4 +47,16 @@ public sealed class AdminAuthController(
 
     [HttpGet("api/v1/admin/auth/me")]
     public IActionResult Me() => Ok(new AdminIdentityResponse(currentAdmin.Id, currentAdmin.Username));
+
+    [HttpPut("api/v1/admin/auth/password")]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangeOwnPasswordRequest request)
+    {
+        await changeOwnPasswordCommand.ExecuteAsync(currentAdmin.Id, request.CurrentPassword, request.NewPassword);
+
+        // Sessions older than the password change are rejected, so the caller needs a freshly issued cookie.
+        // Only the id and username go into the token.
+        cookieWriter.Write(Response, tokenIssuer.Issue(new AdminUserModel(currentAdmin.Id, currentAdmin.Username, default, null)));
+
+        return NoContent();
+    }
 }

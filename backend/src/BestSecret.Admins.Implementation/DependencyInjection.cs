@@ -15,6 +15,11 @@ public static class DependencyInjection
         services.AddTransient<IEnsureFirstAdminCommand, EnsureFirstAdminCommand>();
         services.AddTransient<IAuthenticateAdminCommand, AuthenticateAdminCommand>();
         services.AddTransient<IGetAdminSessionQuery, GetAdminSessionQuery>();
+        services.AddTransient<IGetAdminUsersQuery, GetAdminUsersQuery>();
+        services.AddTransient<ICreateAdminUserCommand, CreateAdminUserCommand>();
+        services.AddTransient<IDeleteAdminUserCommand, DeleteAdminUserCommand>();
+        services.AddTransient<ISetAdminPasswordCommand, SetAdminPasswordCommand>();
+        services.AddTransient<IChangeOwnPasswordCommand, ChangeOwnPasswordCommand>();
         services.AddSingleton<IAdminUserValidator, AdminUserValidator>();
         services.AddSingleton<IAdminPasswordHasher, AdminPasswordHasher>();
 
