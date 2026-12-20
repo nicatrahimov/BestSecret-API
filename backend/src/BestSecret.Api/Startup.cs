@@ -1,3 +1,4 @@
+using BestSecret.Audiences.Implementation;
 using BestSecret.Categories.Implementation;
 using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
@@ -21,6 +22,7 @@ public sealed class Startup
             .AddBestSecretLogger()
             .AddBestSecretConfiguration()
             .AddBestSecretSql()
+            .AddBestSecretAudiences()
             .AddBestSecretCategories()
             .AddBestSecretProducts()
             .AddScalarService();
