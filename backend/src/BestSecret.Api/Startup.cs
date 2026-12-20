@@ -3,6 +3,7 @@ using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
 using BestSecret.Api.HostedServices;
 using BestSecret.Logging.Implementation;
+using BestSecret.Products.Implementation;
 using BestSecret.Sql.Implementation;
 using Scalar.AspNetCore;
 
@@ -21,6 +22,7 @@ public sealed class Startup
             .AddBestSecretConfiguration()
             .AddBestSecretSql()
             .AddBestSecretCategories()
+            .AddBestSecretProducts()
             .AddScalarService();
     }
 
