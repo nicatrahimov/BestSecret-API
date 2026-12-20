@@ -19,6 +19,7 @@ try
 catch (Exception ex) when (ex is not HostAbortedException)
 {
     logger.LogCritical(ex, "Application start-up failed. ");
+    Environment.ExitCode = 1;
 }
 finally
 {

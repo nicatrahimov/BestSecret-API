@@ -1,6 +1,8 @@
 using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
+using BestSecret.Api.HostedServices;
 using BestSecret.Logging.Implementation;
+using BestSecret.Sql.Implementation;
 using Scalar.AspNetCore;
 
 namespace BestSecret.Api;
@@ -9,10 +11,14 @@ public sealed class Startup
 {
     public void ConfigureServices(IServiceCollection services)
     {
+        // Registered first so migrations run before any other hosted service starts.
+        services.AddHostedService<DatabaseMigrationHostedService>();
+
         services
             .AddInternalServices()
             .AddBestSecretLogger()
             .AddBestSecretConfiguration()
+            .AddBestSecretSql()
             .AddScalarService();
     }
 
