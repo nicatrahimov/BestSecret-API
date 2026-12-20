@@ -228,12 +228,47 @@ public sealed class SaveProductTests(BestSecretApiFactory factory) : IClassFixtu
     }
 
     [Fact]
+    public async Task Slug_is_unique_across_languages()
+    {
+        var a = (await ModelAsync("Libre")) with { NameAz = "Azadlıq" };
+        var b = (await ModelAsync("Libre Intense")) with { NameAz = "Libre" };
+
+        var idA = await _catalog.SaveProductAsync(null, a);
+        var idB = await _catalog.SaveProductAsync(null, b);
+
+        var rowA = await ProductRowAsync(idA);
+        var rowB = await ProductRowAsync(idB);
+        Assert.Equal("libre", rowA.SlugEn);
+        Assert.Equal("libre-2", rowB.SlugAz);
+        Assert.Equal("libre-intense", rowB.SlugEn);
+    }
+
+    [Fact]
+    public async Task Field_and_database_errors_are_reported_together()
+    {
+        var model = (await ModelAsync("Both Errors", variants: [Variant(price: 50, sale: 50)])) with { CategoryIds = [Guid.CreateVersion7()] };
+
+        var exception = await Assert.ThrowsAsync<ProductValidationException>(() => _catalog.SaveProductAsync(null, model));
+
+        Assert.Contains("variants[0].salePrice", exception.Errors.Keys);
+        Assert.Contains("categoryIds", exception.Errors.Keys);
+    }
+
+    [Fact]
+    public async Task Unknown_product_id_with_invalid_model_throws_not_found()
+    {
+        var model = (await ModelAsync("Ghost Invalid", variants: [Variant(price: 50, sale: 50)])) with { Brand = "" };
+
+        await Assert.ThrowsAsync<ProductNotFoundException>(() => _catalog.SaveProductAsync(Guid.CreateVersion7(), model));
+    }
+
+    [Fact]
     public async Task Name_with_only_symbols_gets_fallback_slug()
     {
         var model = await ModelAsync("!!!");
 
         var id = await _catalog.SaveProductAsync(null, model);
 
-        Assert.StartsWith("product", (await ProductRowAsync(id)).SlugEn);
+        Assert.Equal("product", (await ProductRowAsync(id)).SlugEn);
     }
 }

@@ -19,7 +19,8 @@ internal sealed class CreateCategoryCommand(IBestSecretTransactionFactory transa
     private const string TakenSlugsSql = """
         SELECT c.slug_az AS "SlugAz", c.slug_en AS "SlugEn"
         FROM categories c
-        WHERE c.slug_az LIKE @slugAz || '%' OR c.slug_en LIKE @slugEn || '%'
+        WHERE c.slug_az LIKE @slugAz || '%' OR c.slug_en LIKE @slugAz || '%'
+           OR c.slug_az LIKE @slugEn || '%' OR c.slug_en LIKE @slugEn || '%'
         """;
 
     private const string InsertSql = """
@@ -59,8 +60,10 @@ internal sealed class CreateCategoryCommand(IBestSecretTransactionFactory transa
         var baseEn = Slug.From(model.NameEn, "category");
         var taken = await transaction.QueryAsync<SlugRow>(TakenSlugsSql, new { slugAz = baseAz, slugEn = baseEn });
 
-        var slugAz = Slug.MakeUnique(baseAz, taken.Select(t => t.SlugAz).ToHashSet());
-        var slugEn = Slug.MakeUnique(baseEn, taken.Select(t => t.SlugEn).ToHashSet());
+        // Slugs are unique across both languages: category lookups match slug_az OR slug_en.
+        var takenSlugs = taken.SelectMany(t => new[] { t.SlugAz, t.SlugEn }).ToHashSet();
+        var slugAz = Slug.MakeUnique(baseAz, takenSlugs);
+        var slugEn = Slug.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz });
 
         var id = Guid.CreateVersion7();
         await transaction.ExecuteAsync(InsertSql, new

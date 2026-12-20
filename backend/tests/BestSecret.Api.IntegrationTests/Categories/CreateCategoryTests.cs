@@ -52,6 +52,16 @@ public sealed class CreateCategoryTests(BestSecretApiFactory factory) : IClassFi
     }
 
     [Fact]
+    public async Task Slug_is_unique_across_languages()
+    {
+        var first = await CreateAsync("Azadlıq", "Libre");
+        var second = await CreateAsync("Libre", "Libre Intense");
+
+        Assert.Equal("libre", (await SlugsAsync(first)).SlugEn);
+        Assert.Equal("libre-2", (await SlugsAsync(second)).SlugAz);
+    }
+
+    [Fact]
     public async Task Third_level_is_rejected()
     {
         var catalog = new TestCatalog(factory);

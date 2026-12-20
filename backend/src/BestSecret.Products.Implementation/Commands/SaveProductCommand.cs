@@ -37,7 +37,8 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
     private const string TakenSlugsSql = """
         SELECT p.slug_az AS "SlugAz", p.slug_en AS "SlugEn"
         FROM products p
-        WHERE p.id <> @id AND (p.slug_az LIKE @slugAz || '%' OR p.slug_en LIKE @slugEn || '%')
+        WHERE p.id <> @id AND (p.slug_az LIKE @slugAz || '%' OR p.slug_en LIKE @slugAz || '%'
+               OR p.slug_az LIKE @slugEn || '%' OR p.slug_en LIKE @slugEn || '%')
         """;
 
     private const string ExternalRefTakenSql = """
@@ -103,16 +104,10 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        var errors = SaveProductValidator.Validate(model);
-        if (errors.Count > 0)
-        {
-            throw new ProductValidationException(errors);
-        }
-
         var id = productId ?? Guid.CreateVersion7();
         var categoryIds = (model.CategoryIds ?? []).Distinct().ToArray();
         var audienceIds = (model.AudienceIds ?? []).Distinct().ToArray();
-        var brand = model.Brand.Trim();
+        var brand = model.Brand?.Trim() ?? string.Empty;
         var nameAz = model.NameAz?.Trim() ?? string.Empty;
         var nameEn = model.NameEn?.Trim() ?? string.Empty;
         var externalRef = NullIfBlank(model.ExternalRef);
@@ -132,7 +127,7 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
             existingVariantIds = (await transaction.QueryAsync<Guid>(ExistingVariantIdsSql, new { productId = id })).ToHashSet();
         }
 
-        var dbErrors = new Dictionary<string, string[]>();
+        var dbErrors = SaveProductValidator.Validate(model);
 
         var categories = categoryIds.Length == 0
             ? []
@@ -151,9 +146,10 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
             }
         }
 
-        for (var i = 0; i < model.Variants.Count; i++)
+        var variantList = model.Variants ?? [];
+        for (var i = 0; i < variantList.Count; i++)
         {
-            if (model.Variants[i].Id is { } variantId && !existingVariantIds.Contains(variantId))
+            if (variantList[i].Id is { } variantId && !existingVariantIds.Contains(variantId))
             {
                 dbErrors[$"variants[{i}].id"] = ["Variant does not belong to this product."];
             }
@@ -164,15 +160,15 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
         var baseAz = explicitSlugAz ?? Slug.From(FirstNonBlank(nameAz, nameEn, brand), "product");
         var baseEn = explicitSlugEn ?? Slug.From(FirstNonBlank(nameEn, nameAz, brand), "product");
         var taken = await transaction.QueryAsync<SlugRow>(TakenSlugsSql, new { id, slugAz = baseAz, slugEn = baseEn });
-        var takenAz = taken.Select(t => t.SlugAz).ToHashSet();
-        var takenEn = taken.Select(t => t.SlugEn).ToHashSet();
+        // Slugs are unique across both languages: product lookups match slug_az OR slug_en.
+        var takenSlugs = taken.SelectMany(t => new[] { t.SlugAz, t.SlugEn }).ToHashSet();
 
-        if (explicitSlugAz is not null && takenAz.Contains(explicitSlugAz))
+        if (explicitSlugAz is not null && takenSlugs.Contains(explicitSlugAz))
         {
             dbErrors["slugAz"] = ["Slug is already used by another product."];
         }
 
-        if (explicitSlugEn is not null && takenEn.Contains(explicitSlugEn))
+        if (explicitSlugEn is not null && takenSlugs.Contains(explicitSlugEn))
         {
             dbErrors["slugEn"] = ["Slug is already used by another product."];
         }
@@ -190,10 +186,10 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
 
         // Create: explicit slug or generated + made unique. Update: explicit slug or the stored one.
         var slugAz = existing is null
-            ? explicitSlugAz ?? Slug.MakeUnique(baseAz, takenAz)
+            ? explicitSlugAz ?? Slug.MakeUnique(baseAz, takenSlugs)
             : explicitSlugAz ?? existing.SlugAz;
         var slugEn = existing is null
-            ? explicitSlugEn ?? Slug.MakeUnique(baseEn, takenEn)
+            ? explicitSlugEn ?? Slug.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz })
             : explicitSlugEn ?? existing.SlugEn;
 
         var searchText = SearchText.Build(
@@ -201,7 +197,7 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
                 brand,
                 nameAz,
                 nameEn,
-                .. model.Variants.SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode }),
+                .. variantList.SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode }),
                 .. categories.SelectMany(c => new[] { c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn })
             ]);
 
