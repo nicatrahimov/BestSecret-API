@@ -14,6 +14,7 @@ public static class DependencyInjection
         services.AddTransient<IGetCatalogPageQuery, GetCatalogPageQuery>();
         services.AddTransient<IGetProductBySlugQuery, GetProductBySlugQuery>();
         services.AddTransient<IValidateCartQuery, ValidateCartQuery>();
+        services.AddTransient<IGetActiveProductSlugsQuery, GetActiveProductSlugsQuery>();
 
         return services;
     }
