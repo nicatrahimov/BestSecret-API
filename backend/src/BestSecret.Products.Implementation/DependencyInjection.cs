@@ -19,7 +19,13 @@ public static class DependencyInjection
         services.AddTransient<IGetProductBySlugQuery, GetProductBySlugQuery>();
         services.AddTransient<IValidateCartQuery, ValidateCartQuery>();
         services.AddTransient<IGetActiveProductSlugsQuery, GetActiveProductSlugsQuery>();
+        services.AddTransient<IGetAdminProductPageQuery, GetAdminProductPageQuery>();
+        services.AddTransient<IGetAdminProductQuery, GetAdminProductQuery>();
+        services.AddTransient<IGetDashboardQuery, GetDashboardQuery>();
         services.AddSingleton<ICatalogSqlBuilder, CatalogSqlBuilder>();
+        services.AddSingleton<IAdminProductSqlBuilder, AdminProductSqlBuilder>();
+        services.AddSingleton<ILikePatternEscaper, LikePatternEscaper>();
+        services.AddSingleton<IAdminProductMapper, AdminProductMapper>();
         services.AddSingleton<ISaveProductValidator, SaveProductValidator>();
         services.AddSingleton<ICatalogItemMapper, CatalogItemMapper>();
         services.AddSingleton<IProductDetailMapper, ProductDetailMapper>();
