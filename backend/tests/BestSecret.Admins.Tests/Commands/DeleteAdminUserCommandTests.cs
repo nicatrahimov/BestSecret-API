@@ -23,8 +23,13 @@ public sealed class DeleteAdminUserCommandTests
         _transaction.QuerySingleOrDefaultAsync<int>(Arg.Any<string>(), Arg.Any<object?>()).Returns(count);
     }
 
+    private IEnumerable<string> ExecutedSql() =>
+        _transaction.ReceivedCalls()
+            .Where(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.ExecuteAsync))
+            .Select(c => (string)c.GetArguments()[0]!);
+
     private bool Deleted() =>
-        _transaction.ReceivedCalls().Any(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.ExecuteAsync));
+        ExecutedSql().Any(s => s.StartsWith("DELETE"));
 
     [Fact]
     public async Task Unknown_id_throws_not_found()
@@ -79,5 +84,42 @@ public sealed class DeleteAdminUserCommandTests
 
         Assert.True(Deleted());
         await _transaction.Received(1).CommitAsync();
+    }
+
+    [Fact]
+    public async Task Takes_the_table_lock_before_any_check_and_before_the_delete()
+    {
+        Setup(exists: true, count: 2);
+        var order = new List<string>();
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(call =>
+        {
+            order.Add(((string)call[0]).StartsWith("LOCK") ? "lock" : "delete");
+            return 1;
+        });
+        _transaction.QuerySingleOrDefaultAsync<bool>(Arg.Any<string>(), Arg.Any<object?>()).Returns(_ =>
+        {
+            order.Add("exists");
+            return true;
+        });
+        _transaction.QuerySingleOrDefaultAsync<int>(Arg.Any<string>(), Arg.Any<object?>()).Returns(_ =>
+        {
+            order.Add("count");
+            return 2;
+        });
+
+        await _command.ExecuteAsync(Guid.CreateVersion7(), Guid.CreateVersion7());
+
+        Assert.Equal(["lock", "exists", "count", "delete"], order);
+        Assert.Contains("SHARE ROW EXCLUSIVE", ExecutedSql().First());
+    }
+
+    [Fact]
+    public async Task Checks_that_fail_still_ran_under_the_lock()
+    {
+        Setup(exists: true, count: 1);
+
+        await Assert.ThrowsAsync<AdminConflictException>(() => _command.ExecuteAsync(Guid.CreateVersion7(), Guid.CreateVersion7()));
+
+        Assert.StartsWith("LOCK TABLE admin_users", Assert.Single(ExecutedSql()));
     }
 }

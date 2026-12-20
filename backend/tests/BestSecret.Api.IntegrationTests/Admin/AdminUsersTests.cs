@@ -189,4 +189,44 @@ public sealed class AdminUsersTests(BestSecretApiFactory factory) : IClassFixtur
         Assert.Equal("Current password is incorrect.", body.GetProperty("errors").GetProperty("currentPassword")[0].GetString());
         Assert.Equal(HttpStatusCode.OK, (await self.GetAsync(MeUrl, Ct)).StatusCode);
     }
+
+    [Fact]
+    public async Task Two_admins_deleting_each_other_concurrently_never_leave_zero_admins()
+    {
+        using var seeded = await factory.CreateAdminClientAsync();
+        var seededId = (await seeded.GetFromJsonAsync<JsonElement>(MeUrl, Ct)).GetProperty("id").GetGuid();
+        var users = await seeded.GetFromJsonAsync<JsonElement>(UsersUrl, Ct);
+        foreach (var other in users.EnumerateArray().Select(u => u.GetProperty("id").GetGuid()).Where(id => id != seededId))
+        {
+            Assert.Equal(HttpStatusCode.NoContent, (await seeded.DeleteAsync($"{UsersUrl}/{other}", Ct)).StatusCode);
+        }
+
+        // Exactly two admins now: the seeded one (A) and B.
+        var usernameB = $"cross-{Guid.NewGuid():N}";
+        var idB = await CreateAdminAsync(seeded, usernameB, "a-long-password");
+        using var clientB = await LoginAsync(usernameB, "a-long-password");
+
+        var aDeletesB = seeded.DeleteAsync($"{UsersUrl}/{idB}", Ct);
+        var bDeletesA = clientB.DeleteAsync($"{UsersUrl}/{seededId}", Ct);
+        var results = await Task.WhenAll(aDeletesB, bDeletesA);
+
+        // Exactly one delete wins (204). The loser runs after the winner's commit, because the command locks the table:
+        //  - A won: B's request gets 409 (last admin), or 401 when B's session was checked after A's commit.
+        //  - B won: A's request gets 404 (its target B is gone), or 401 when A's session was checked after B's commit.
+        // Both 204 (zero admins left) is the bug the lock prevents.
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.NoContent);
+        var loser = results.Single(r => r.StatusCode != HttpStatusCode.NoContent);
+        var acceptable = new[] { HttpStatusCode.Conflict, HttpStatusCode.NotFound, HttpStatusCode.Unauthorized };
+        Assert.Contains(loser.StatusCode, acceptable);
+
+        var survivor = results[0].StatusCode == HttpStatusCode.NoContent ? seeded : clientB;
+        var remaining = await survivor.GetFromJsonAsync<JsonElement>(UsersUrl, Ct);
+        Assert.True(remaining.GetArrayLength() >= 1);
+
+        // Restore the seeded admin when it lost, so the other tests in this class can still sign in.
+        if (survivor == clientB)
+        {
+            await CreateAdminAsync(clientB, "admin", "admin-test-password");
+        }
+    }
 }

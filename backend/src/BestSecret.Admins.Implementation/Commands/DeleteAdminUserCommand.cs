@@ -6,6 +6,12 @@ namespace BestSecret.Admins.Implementation.Commands;
 
 internal sealed class DeleteAdminUserCommand(IBestSecretTransactionFactory transactionFactory) : IDeleteAdminUserCommand
 {
+    // Self-conflicting, so concurrent deletes run one after the other; plain reads are not blocked.
+    // Without it two crossed deletes both count 2 admins at READ COMMITTED and remove every admin.
+    private const string LockSql = """
+        LOCK TABLE admin_users IN SHARE ROW EXCLUSIVE MODE
+        """;
+
     private const string ExistsSql = """
         SELECT EXISTS (SELECT 1 FROM admin_users WHERE id = @adminId)
         """;
@@ -21,6 +27,8 @@ internal sealed class DeleteAdminUserCommand(IBestSecretTransactionFactory trans
     public async Task ExecuteAsync(Guid adminId, Guid currentAdminId)
     {
         await using var transaction = await transactionFactory.BeginAsync();
+
+        await transaction.ExecuteAsync(LockSql);
 
         if (!await transaction.QuerySingleOrDefaultAsync<bool>(ExistsSql, new { adminId }))
         {
