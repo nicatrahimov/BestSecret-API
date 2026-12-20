@@ -1,0 +1,48 @@
+# Best Secret
+
+Perfume and cosmetics shop for Azerbaijan: .NET 10 API (this repo, `backend/`), Angular storefront and admin panel (later plans).
+
+## Commits
+
+- Every commit message is a single title line: `git commit -m "<title>"`.
+- Never add a description or body.
+- Never add a `Co-Authored-By` trailer or any other attribution.
+
+## Layout
+
+```
+.github/workflows/backend.yml   CI: build + test
+deploy/docker-compose.dev.yml   local Postgres 18
+backend/
+  BestSecret.slnx  Directory.Build.props  Directory.Packages.props  .editorconfig
+  src/    BestSecret.Api, BestSecret.<Feature>(+ .Implementation), Configuration, Logging, Sql, Common
+  tests/  BestSecret.Api.IntegrationTests (WebApplicationFactory + Testcontainers Postgres)
+docs/superpowers/   spec, roadmap, plans
+```
+
+The backend mirrors `derived-data-report-api` (contracts project + `.Implementation` project per feature, `Startup` + `ServiceRegistrator`); see spec section 7.1.
+
+## Commands
+
+```
+docker compose -f deploy/docker-compose.dev.yml up -d    # dev database
+dotnet build backend/BestSecret.slnx
+dotnet test backend/BestSecret.slnx                      # needs Docker (Testcontainers)
+```
+
+## Rules
+
+- `net10.0`, nullable, `TreatWarningsAsErrors`: the build has zero warnings.
+- Package versions live in `backend/Directory.Packages.props`.
+- Contracts projects hold only interfaces, `sealed record` models, enums and exceptions, and reference no packages. Implementations are `internal sealed`, registered in `DependencyInjection.AddBestSecret<Feature>()`.
+- Query interfaces expose `QueryAsync`, command interfaces `ExecuteAsync`. Collections are `ImmutableList<T>`.
+- Dapper with raw SQL (`"""` literals), `snake_case` identifiers, every column aliased to the record parameter name in PascalCase.
+- Ids are `uuid` from `Guid.CreateVersion7()`.
+- Routes are explicit per action (`api/v1/...`), JSON camelCase, errors are `ProblemDetails`.
+- No connection string with a password in `appsettings.json`; the dev password is allowed only in `appsettings.Development.json` and `deploy/docker-compose.dev.yml`.
+- Not copied from the reference: Windows-service hosting, IdentityServer/static-token auth, file logging.
+
+## Docs
+
+- Spec: [docs/superpowers/specs/2026-12-20-best-secret-platform-design.md](docs/superpowers/specs/2026-12-20-best-secret-platform-design.md)
+- Roadmap: [docs/superpowers/plans/2026-12-20-best-secret-roadmap.md](docs/superpowers/plans/2026-12-20-best-secret-roadmap.md)
