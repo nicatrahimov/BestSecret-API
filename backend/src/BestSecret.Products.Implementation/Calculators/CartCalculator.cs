@@ -8,12 +8,12 @@ internal sealed class CartCalculator(IPriceCalculator priceCalculator) : ICartCa
 {
     private const int MaxQuantity = 99;
 
-    public List<CartLineModel> Merge(ImmutableList<CartLineModel> lines)
+    public ImmutableList<CartLineModel> Merge(ImmutableList<CartLineModel> lines)
     {
         return lines
             .GroupBy(l => l.VariantId)
             .Select(g => new CartLineModel(g.Key, Math.Min(MaxQuantity, g.Sum(l => l.Quantity))))
-            .ToList();
+            .ToImmutableList();
     }
 
     public CartValidationModel Summarize(ImmutableList<CartLineResultModel> results)

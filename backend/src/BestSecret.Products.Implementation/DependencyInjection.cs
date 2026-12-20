@@ -1,4 +1,5 @@
 using BestSecret.Products.Commands;
+using BestSecret.Products.Implementation.Builders;
 using BestSecret.Products.Implementation.Calculators;
 using BestSecret.Products.Implementation.Commands;
 using BestSecret.Products.Implementation.Mappers;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         services.AddTransient<IGetProductBySlugQuery, GetProductBySlugQuery>();
         services.AddTransient<IValidateCartQuery, ValidateCartQuery>();
         services.AddTransient<IGetActiveProductSlugsQuery, GetActiveProductSlugsQuery>();
+        services.AddSingleton<ICatalogSqlBuilder, CatalogSqlBuilder>();
         services.AddSingleton<ISaveProductValidator, SaveProductValidator>();
         services.AddSingleton<ICatalogItemMapper, CatalogItemMapper>();
         services.AddSingleton<IProductDetailMapper, ProductDetailMapper>();

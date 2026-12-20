@@ -8,13 +8,13 @@ public sealed class CatalogItemMapperTests
 {
     private readonly CatalogItemMapper _mapper = new(new PriceCalculator());
 
-    private readonly Guid ProductId = Guid.NewGuid();
+    private readonly Guid _productId = Guid.NewGuid();
 
     private CatalogItemRow Row() =>
-        new(ProductId, "ətir", "perfume", "Chanel", "Ətir", "Perfume", "img/1", true, false, true, true, 3);
+        new(_productId, "ətir", "perfume", "Chanel", "Ətir", "Perfume", "img/1", true, false, true, true, 3);
 
     private CatalogVariantRow Variant(decimal price, decimal? salePrice, bool isDefault, string volume = "50 ml") =>
-        new(ProductId, Guid.NewGuid(), volume, null, null, null, null, price, salePrice, true, isDefault);
+        new(_productId, Guid.NewGuid(), volume, null, null, null, null, price, salePrice, true, isDefault);
 
     [Fact]
     public void No_variants_gives_null()
@@ -76,7 +76,7 @@ public sealed class CatalogItemMapperTests
 
         Assert.NotNull(item);
         Assert.Equal(
-            (ProductId, "ətir", "perfume", "Chanel", "Ətir", "Perfume", "img/1", true, false, true, true, 3),
+            (_productId, "ətir", "perfume", "Chanel", "Ətir", "Perfume", "img/1", true, false, true, true, 3),
             (item.Id, item.SlugAz, item.SlugEn, item.Brand, item.NameAz, item.NameEn, item.ImageKey,
                 item.IsFeatured, item.IsBestSeller, item.IsNew, item.InStock, item.VariantCount));
         Assert.Equal(0, item.MaxDiscountPercent);

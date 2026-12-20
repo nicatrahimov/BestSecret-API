@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using BestSecret.Common.Pricing;
 using BestSecret.Products.Implementation.Queries.Rows;
 using BestSecret.Products.Models;
@@ -6,7 +7,7 @@ namespace BestSecret.Products.Implementation.Mappers;
 
 internal sealed class CatalogItemMapper(IPriceCalculator priceCalculator) : ICatalogItemMapper
 {
-    public CatalogItemModel? ToItem(CatalogItemRow row, List<CatalogVariantRow> variants)
+    public CatalogItemModel? ToItem(CatalogItemRow row, ImmutableList<CatalogVariantRow> variants)
     {
         var chosen = variants.FirstOrDefault(v => v.IsDefault) ?? variants.FirstOrDefault();
         if (chosen is null)
