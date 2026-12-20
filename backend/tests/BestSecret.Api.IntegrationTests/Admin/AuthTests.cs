@@ -16,7 +16,7 @@ public sealed class AuthTests(BestSecretApiFactory factory) : IClassFixture<Best
         BaseAddress = new Uri("https://localhost")
     });
 
-    private static Task<HttpResponseMessage> LoginAsync(HttpClient client, string username, string password) =>
+    private Task<HttpResponseMessage> LoginAsync(HttpClient client, string username, string password) =>
         client.PostAsJsonAsync(LoginUrl, new { username, password }, TestContext.Current.CancellationToken);
 
     [Fact]

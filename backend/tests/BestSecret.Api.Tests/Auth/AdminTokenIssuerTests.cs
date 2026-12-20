@@ -12,7 +12,7 @@ public sealed class AdminTokenIssuerTests
     private readonly AdminUserModel _admin = new(Guid.CreateVersion7(), "alice", Now.UtcDateTime, null);
     private readonly AdminTokenIssuer _issuer = new(new FakeConfiguration(), new FakeTimeProvider(Now));
 
-    private static TokenValidationParameters Parameters(string key) => new()
+    private TokenValidationParameters Parameters(string key) => new()
     {
         ValidIssuer = "bestsecret",
         ValidAudience = "bestsecret",

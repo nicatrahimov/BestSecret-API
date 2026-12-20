@@ -19,7 +19,7 @@ internal sealed class AdminCookieWriter(TimeProvider timeProvider) : IAdminCooki
         response.Cookies.Append(AdminAuthConstants.CookieName, string.Empty, options);
     }
 
-    private static CookieOptions CreateOptions() => new()
+    private CookieOptions CreateOptions() => new()
     {
         HttpOnly = true,
         Secure = true,
