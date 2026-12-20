@@ -63,8 +63,8 @@ internal sealed class RebuildProductSearchTextCommand(
                 product.Brand,
                 product.NameAz,
                 product.NameEn,
-                [.. variants[product.Id].SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode })],
-                [.. categories[product.Id].SelectMany(c => new[] { c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn })]));
+                [.. variants[product.Id].Select(v => new SearchVariantPart(v.Volume, v.ColorAz, v.ColorEn, v.ColorCode))],
+                [.. categories[product.Id].Select(c => new SearchCategoryPart(c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn))]));
             await transaction.ExecuteAsync(UpdateSql, new { id = product.Id, searchText });
         }
 

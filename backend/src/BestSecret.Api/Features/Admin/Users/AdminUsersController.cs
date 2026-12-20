@@ -26,7 +26,7 @@ public sealed class AdminUsersController(
     {
         var id = await createAdminUserCommand.ExecuteAsync(new CreateAdminUserModel(request.Username, request.Password));
 
-        return Created($"api/v1/admin/users/{id}", new CreatedAdminUserResponse(id));
+        return StatusCode(StatusCodes.Status201Created, new CreatedAdminUserResponse(id));
     }
 
     [HttpDelete("api/v1/admin/users/{id:guid}")]

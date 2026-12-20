@@ -33,7 +33,7 @@ public sealed class AdminProductsController(
     {
         var id = await saveProductCommand.ExecuteAsync(null, request.ToModel());
 
-        return Created($"api/v1/admin/products/{id}", new CreatedProductResponse(id));
+        return Created($"/api/v1/admin/products/{id}", new CreatedProductResponse(id));
     }
 
     [HttpPut("api/v1/admin/products/{id:guid}")]

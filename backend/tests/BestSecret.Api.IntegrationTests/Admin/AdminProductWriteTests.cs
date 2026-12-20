@@ -63,7 +63,7 @@ public sealed class AdminProductWriteTests(BestSecretApiFactory factory) : IClas
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var id = (await response.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetGuid();
-        Assert.EndsWith($"{ProductsUrl}/{id}", response.Headers.Location!.ToString());
+        Assert.Equal($"/{ProductsUrl}/{id}", response.Headers.Location!.OriginalString);
         var json = await client.GetFromJsonAsync<JsonElement>($"{ProductsUrl}/{id}", Ct);
         Assert.Equal(("WriteBrand", "Ad", "Name"), (json.GetProperty("brand").GetString(), json.GetProperty("nameAz").GetString(), json.GetProperty("nameEn").GetString()));
         Assert.Equal(("write-round-trip-az", "write-round-trip-en"), (json.GetProperty("slugAz").GetString(), json.GetProperty("slugEn").GetString()));

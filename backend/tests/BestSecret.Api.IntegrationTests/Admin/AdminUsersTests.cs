@@ -24,6 +24,7 @@ public sealed class AdminUsersTests(BestSecretApiFactory factory) : IClassFixtur
     {
         var response = await client.PostAsJsonAsync(UsersUrl, new { username, password }, Ct);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        Assert.Null(response.Headers.Location);
         var body = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
 
         return body.GetProperty("id").GetGuid();
@@ -69,6 +70,7 @@ public sealed class AdminUsersTests(BestSecretApiFactory factory) : IClassFixtur
         var response = await client.PostAsJsonAsync(UsersUrl, new { username = username.ToUpperInvariant(), password = "a-long-password" }, Ct);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Null(response.Headers.Location);
         var body = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
         Assert.Equal("This username is already taken.", body.GetProperty("errors").GetProperty("username")[0].GetString());
     }
@@ -82,6 +84,7 @@ public sealed class AdminUsersTests(BestSecretApiFactory factory) : IClassFixtur
         var response = await client.DeleteAsync($"{UsersUrl}/{me.GetProperty("id").GetGuid()}", Ct);
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Null(response.Headers.Location);
         var body = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
         Assert.Equal("You cannot delete your own account.", body.GetProperty("detail").GetString());
     }
@@ -185,6 +188,7 @@ public sealed class AdminUsersTests(BestSecretApiFactory factory) : IClassFixtur
             "api/v1/admin/auth/password", new { currentPassword = "not-the-password", newPassword = NewPassword }, Ct);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Null(response.Headers.Location);
         var body = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
         Assert.Equal("Current password is incorrect.", body.GetProperty("errors").GetProperty("currentPassword")[0].GetString());
         Assert.Equal(HttpStatusCode.OK, (await self.GetAsync(MeUrl, Ct)).StatusCode);

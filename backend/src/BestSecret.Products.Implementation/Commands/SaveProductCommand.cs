@@ -203,8 +203,8 @@ internal sealed class SaveProductCommand(
             brand,
             nameAz,
             nameEn,
-            [.. variantList.SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode })],
-            [.. categories.SelectMany(c => new[] { c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn })]));
+            [.. variantList.Select(v => new SearchVariantPart(v.Volume, v.ColorAz, v.ColorEn, v.ColorCode))],
+            [.. categories.Select(c => new SearchCategoryPart(c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn))]));
 
         var productParameters = new
         {
