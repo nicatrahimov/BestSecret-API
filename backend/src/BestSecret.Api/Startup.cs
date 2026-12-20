@@ -1,3 +1,4 @@
+using BestSecret.Admins.Implementation;
 using BestSecret.Audiences.Implementation;
 using BestSecret.Categories.Implementation;
 using BestSecret.Common.Implementation;
@@ -20,6 +21,8 @@ public sealed class Startup(IHostEnvironment environment)
         // Registered first so migrations run before any other hosted service starts.
         services.AddHostedService<DatabaseMigrationHostedService>();
 
+        services.AddHostedService<FirstAdminHostedService>();
+
         if (environment.IsDevelopment())
         {
             services.AddHostedService<DevCatalogSeeder>();
@@ -31,6 +34,7 @@ public sealed class Startup(IHostEnvironment environment)
             .AddBestSecretConfiguration()
             .AddBestSecretSql()
             .AddBestSecretCommon()
+            .AddBestSecretAdmins()
             .AddBestSecretAudiences()
             .AddBestSecretCategories()
             .AddBestSecretProducts()

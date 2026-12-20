@@ -63,3 +63,6 @@ nunit-*.xml
 
 # Local deployment secrets
 deploy/.env
+
+# Local uploaded images (dev)
+backend/src/BestSecret.Api/data/
