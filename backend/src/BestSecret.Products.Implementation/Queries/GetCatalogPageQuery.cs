@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
-using BestSecret.Common.Pricing;
+using BestSecret.Products.Implementation.Mappers;
+using BestSecret.Products.Implementation.Queries.Rows;
 using BestSecret.Common.Text;
 using BestSecret.Products.Models;
 using BestSecret.Products.Queries;
@@ -9,8 +10,10 @@ namespace BestSecret.Products.Implementation.Queries;
 
 internal sealed class GetCatalogPageQuery(
     IBestSecretSingleOrDefaultQuery<int> countQuery,
-    IBestSecretQuery<GetCatalogPageQuery.ItemRow> itemsQuery,
-    IBestSecretQuery<GetCatalogPageQuery.VariantRow> variantsQuery) : IGetCatalogPageQuery
+    IBestSecretQuery<CatalogItemRow> itemsQuery,
+    IBestSecretQuery<CatalogVariantRow> variantsQuery,
+    ICatalogItemMapper itemMapper,
+    ISearchTextBuilder searchTextBuilder) : IGetCatalogPageQuery
 {
     // Per-product aggregates and the default variant's effective price, shared by count and page queries.
     private const string FromSql = """
@@ -89,32 +92,7 @@ internal sealed class GetCatalogPageQuery(
         ORDER BY v.sort_order, v.id
         """;
 
-    internal sealed record ItemRow(
-        Guid Id,
-        string SlugAz,
-        string SlugEn,
-        string Brand,
-        string NameAz,
-        string NameEn,
-        string? ImageKey,
-        bool IsFeatured,
-        bool IsBestSeller,
-        bool IsNew,
-        bool InStock,
-        int VariantCount);
 
-    internal sealed record VariantRow(
-        Guid ProductId,
-        Guid Id,
-        string? Volume,
-        string? ColorAz,
-        string? ColorEn,
-        string? ColorCode,
-        string? ColorHex,
-        decimal Price,
-        decimal? SalePrice,
-        bool InStock,
-        bool IsDefault);
 
     public async Task<CatalogPageModel> QueryAsync(CatalogFilterModel filter)
     {
@@ -138,14 +116,14 @@ internal sealed class GetCatalogPageQuery(
         var variantsByProduct = variantRows.ToLookup(v => v.ProductId);
 
         var items = rows
-            .Select(r => ToItem(r, variantsByProduct[r.Id].ToList()))
+            .Select(r => itemMapper.ToItem(r, variantsByProduct[r.Id].ToList()))
             .OfType<CatalogItemModel>()
             .ToImmutableList();
 
         return new CatalogPageModel(items, page, pageSize, total);
     }
 
-    private static (string Where, Dictionary<string, object?> Parameters) BuildWhere(CatalogFilterModel filter)
+    private (string Where, Dictionary<string, object?> Parameters) BuildWhere(CatalogFilterModel filter)
     {
         var where = new System.Text.StringBuilder();
         var parameters = new Dictionary<string, object?>();
@@ -162,7 +140,7 @@ internal sealed class GetCatalogPageQuery(
             parameters["category"] = filter.Category.Trim().ToLowerInvariant();
         }
 
-        var tokens = SearchText.Tokens(filter.Query).Take(10).ToList();
+        var tokens = searchTextBuilder.Tokens(filter.Query).Take(10).ToList();
         for (var i = 0; i < tokens.Count; i++)
         {
             // The parameter name is generated from the index; the token itself only ever travels as a value.
@@ -178,10 +156,10 @@ internal sealed class GetCatalogPageQuery(
         return (where.ToString(), parameters);
     }
 
-    private static string EscapeLike(string token) =>
+    private string EscapeLike(string token) =>
         token.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
 
-    private static string OrderBy(CatalogFilterModel filter)
+    private string OrderBy(CatalogFilterModel filter)
     {
         var name = filter.Lang == "en" ? "p.name_en" : "p.name_az";
 
@@ -193,24 +171,5 @@ internal sealed class GetCatalogPageQuery(
             CatalogSort.Discount => $"s.max_discount DESC, {RecommendedOrder}",
             _ => RecommendedOrder
         };
-    }
-
-    private static CatalogItemModel? ToItem(ItemRow row, List<VariantRow> variants)
-    {
-        var chosen = variants.FirstOrDefault(v => v.IsDefault) ?? variants.FirstOrDefault();
-        if (chosen is null)
-        {
-            return null;
-        }
-
-        var defaultVariant = new ProductVariantModel(
-            chosen.Id, chosen.Volume, chosen.ColorAz, chosen.ColorEn, chosen.ColorCode, chosen.ColorHex,
-            chosen.Price, chosen.SalePrice, Price.DiscountPercent(chosen.Price, chosen.SalePrice),
-            chosen.InStock, chosen.IsDefault);
-        var maxDiscount = variants.Max(v => Price.DiscountPercent(v.Price, v.SalePrice));
-
-        return new CatalogItemModel(
-            row.Id, row.SlugAz, row.SlugEn, row.Brand, row.NameAz, row.NameEn, row.ImageKey,
-            row.IsFeatured, row.IsBestSeller, row.IsNew, row.InStock, row.VariantCount, maxDiscount, defaultVariant);
     }
 }

@@ -1,14 +1,15 @@
 using System.Text.RegularExpressions;
+using BestSecret.Common.Text;
 
-namespace BestSecret.Common.Text;
+namespace BestSecret.Common.Implementation.Text;
 
-public static partial class Slug
+internal sealed partial class SlugGenerator(ISearchTextBuilder searchText) : ISlugGenerator
 {
     private const int MaxLength = 80;
 
-    public static string From(string? text, string fallback)
+    public string From(string? text, string fallback)
     {
-        var normalized = SearchText.Normalize(text);
+        var normalized = searchText.Normalize(text);
         var slug = NonAlphanumericRun().Replace(normalized, "-").Trim('-');
 
         if (slug.Length > MaxLength)
@@ -19,7 +20,7 @@ public static partial class Slug
         return slug.Length == 0 ? fallback : slug;
     }
 
-    public static string MakeUnique(string slug, IReadOnlySet<string> taken)
+    public string MakeUnique(string slug, IReadOnlySet<string> taken)
     {
         if (!taken.Contains(slug))
         {
@@ -37,5 +38,5 @@ public static partial class Slug
     }
 
     [GeneratedRegex("[^a-z0-9]+")]
-    private static partial Regex NonAlphanumericRun();
+    private partial Regex NonAlphanumericRun();
 }

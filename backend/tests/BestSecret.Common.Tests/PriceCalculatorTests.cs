@@ -1,9 +1,11 @@
-using BestSecret.Common.Pricing;
+using BestSecret.Common.Implementation.Pricing;
 
 namespace BestSecret.Common.Tests;
 
-public sealed class PriceTests
+public sealed class PriceCalculatorTests
 {
+    private readonly PriceCalculator _calculator = new();
+
     [Theory]
     [InlineData(250, 199, 20)]
     [InlineData(310, 265, 15)]
@@ -14,13 +16,13 @@ public sealed class PriceTests
     [InlineData(3, 2, 33)]
     public void DiscountPercent_RoundsAwayFromZero(int price, int? sale, int expected)
     {
-        Assert.Equal(expected, Price.DiscountPercent(price, sale));
+        Assert.Equal(expected, _calculator.DiscountPercent(price, sale));
     }
 
     [Fact]
     public void DiscountPercent_NegativeSaleIsZero()
     {
-        Assert.Equal(0, Price.DiscountPercent(100m, -5m));
+        Assert.Equal(0, _calculator.DiscountPercent(100m, -5m));
     }
 
     [Theory]
@@ -28,6 +30,6 @@ public sealed class PriceTests
     [InlineData(100, null, 100)]
     public void Effective_PrefersSalePrice(int price, int? sale, int expected)
     {
-        Assert.Equal(expected, Price.Effective(price, sale));
+        Assert.Equal(expected, _calculator.Effective(price, sale));
     }
 }

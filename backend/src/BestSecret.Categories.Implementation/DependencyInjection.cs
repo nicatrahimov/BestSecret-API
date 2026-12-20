@@ -1,6 +1,8 @@
 using BestSecret.Categories.Commands;
+using BestSecret.Categories.Implementation.Builders;
 using BestSecret.Categories.Implementation.Commands;
 using BestSecret.Categories.Implementation.Queries;
+using BestSecret.Categories.Implementation.Validators;
 using BestSecret.Categories.Queries;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,6 +14,8 @@ public static class DependencyInjection
     {
         services.AddTransient<ICreateCategoryCommand, CreateCategoryCommand>();
         services.AddTransient<IGetActiveCategoryTreeQuery, GetActiveCategoryTreeQuery>();
+        services.AddSingleton<ICategoryNameValidator, CategoryNameValidator>();
+        services.AddSingleton<ICategoryTreeBuilder, CategoryTreeBuilder>();
 
         return services;
     }

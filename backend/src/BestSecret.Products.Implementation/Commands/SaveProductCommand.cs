@@ -1,12 +1,18 @@
 using BestSecret.Common.Text;
 using BestSecret.Products.Commands;
 using BestSecret.Products.Exceptions;
+using BestSecret.Products.Implementation.Commands.Rows;
+using BestSecret.Products.Implementation.Validators;
 using BestSecret.Products.Models;
 using BestSecret.Sql.Transactions;
 
 namespace BestSecret.Products.Implementation.Commands;
 
-internal sealed class SaveProductCommand(IBestSecretTransactionFactory transactionFactory) : ISaveProductCommand
+internal sealed class SaveProductCommand(
+    IBestSecretTransactionFactory transactionFactory,
+    ISaveProductValidator validator,
+    ISlugGenerator slugGenerator,
+    ISearchTextBuilder searchTextBuilder) : ISaveProductCommand
 {
     private const string ExistingProductSql = """
         SELECT p.slug_az AS "SlugAz", p.slug_en AS "SlugEn"
@@ -127,7 +133,7 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
             existingVariantIds = (await transaction.QueryAsync<Guid>(ExistingVariantIdsSql, new { productId = id })).ToHashSet();
         }
 
-        var dbErrors = SaveProductValidator.Validate(model);
+        var dbErrors = validator.Validate(model);
 
         var categories = categoryIds.Length == 0
             ? []
@@ -155,10 +161,10 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
             }
         }
 
-        var explicitSlugAz = string.IsNullOrWhiteSpace(model.SlugAz) ? null : Slug.From(model.SlugAz, "product");
-        var explicitSlugEn = string.IsNullOrWhiteSpace(model.SlugEn) ? null : Slug.From(model.SlugEn, "product");
-        var baseAz = explicitSlugAz ?? Slug.From(FirstNonBlank(nameAz, nameEn, brand), "product");
-        var baseEn = explicitSlugEn ?? Slug.From(FirstNonBlank(nameEn, nameAz, brand), "product");
+        var explicitSlugAz = string.IsNullOrWhiteSpace(model.SlugAz) ? null : slugGenerator.From(model.SlugAz, "product");
+        var explicitSlugEn = string.IsNullOrWhiteSpace(model.SlugEn) ? null : slugGenerator.From(model.SlugEn, "product");
+        var baseAz = explicitSlugAz ?? slugGenerator.From(FirstNonBlank(nameAz, nameEn, brand), "product");
+        var baseEn = explicitSlugEn ?? slugGenerator.From(FirstNonBlank(nameEn, nameAz, brand), "product");
         var taken = await transaction.QueryAsync<SlugRow>(TakenSlugsSql, new { id, slugAz = baseAz, slugEn = baseEn });
         // Slugs are unique across both languages: product lookups match slug_az OR slug_en.
         var takenSlugs = taken.SelectMany(t => new[] { t.SlugAz, t.SlugEn }).ToHashSet();
@@ -186,13 +192,13 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
 
         // Create: explicit slug or generated + made unique. Update: explicit slug or the stored one.
         var slugAz = existing is null
-            ? explicitSlugAz ?? Slug.MakeUnique(baseAz, takenSlugs)
+            ? explicitSlugAz ?? slugGenerator.MakeUnique(baseAz, takenSlugs)
             : explicitSlugAz ?? existing.SlugAz;
         var slugEn = existing is null
-            ? explicitSlugEn ?? Slug.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz })
+            ? explicitSlugEn ?? slugGenerator.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz })
             : explicitSlugEn ?? existing.SlugEn;
 
-        var searchText = SearchText.Build(
+        var searchText = searchTextBuilder.Build(
             [
                 brand,
                 nameAz,
@@ -240,7 +246,7 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
         return id;
     }
 
-    private static async Task SaveVariantsAsync(
+    private async Task SaveVariantsAsync(
         IBestSecretTransaction transaction, Guid productId, SaveProductModel model, HashSet<Guid> existingVariantIds)
     {
         var keepIds = model.Variants.Where(v => v.Id is not null).Select(v => v.Id!.Value).ToArray();
@@ -276,13 +282,7 @@ internal sealed class SaveProductCommand(IBestSecretTransactionFactory transacti
         }
     }
 
-    private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    private string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
-    private static string FirstNonBlank(params string[] values) => values.FirstOrDefault(v => v.Length > 0) ?? string.Empty;
-
-    private sealed record ExistingProductRow(string SlugAz, string SlugEn);
-
-    private sealed record SlugRow(string SlugAz, string SlugEn);
-
-    private sealed record CategoryRow(Guid Id, string NameAz, string NameEn, string? ParentNameAz, string? ParentNameEn);
+    private string FirstNonBlank(params string[] values) => values.FirstOrDefault(v => v.Length > 0) ?? string.Empty;
 }

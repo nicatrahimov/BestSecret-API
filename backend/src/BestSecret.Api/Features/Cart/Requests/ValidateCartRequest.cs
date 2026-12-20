@@ -22,11 +22,3 @@ public sealed record ValidateCartRequest : IValidatableObject
     public ImmutableList<CartLineModel> ToLines() =>
         (Lines ?? []).Select(l => new CartLineModel(l.VariantId, l.Quantity)).ToImmutableList();
 }
-
-public sealed record ValidateCartLineRequest
-{
-    public Guid VariantId { get; init; }
-
-    [Range(1, 99)]
-    public int Quantity { get; init; }
-}

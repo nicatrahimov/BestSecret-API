@@ -1,15 +1,18 @@
 using BestSecret.Categories.Commands;
 using BestSecret.Categories.Exceptions;
 using BestSecret.Categories.Models;
+using BestSecret.Categories.Implementation.Commands.Rows;
+using BestSecret.Categories.Implementation.Validators;
 using BestSecret.Common.Text;
 using BestSecret.Sql.Transactions;
 
 namespace BestSecret.Categories.Implementation.Commands;
 
-internal sealed class CreateCategoryCommand(IBestSecretTransactionFactory transactionFactory) : ICreateCategoryCommand
+internal sealed class CreateCategoryCommand(
+    IBestSecretTransactionFactory transactionFactory,
+    ICategoryNameValidator nameValidator,
+    ISlugGenerator slugGenerator) : ICreateCategoryCommand
 {
-    private const int MaxNameLength = 100;
-
     private const string ParentSql = """
         SELECT c.parent_id AS "ParentId"
         FROM categories c
@@ -33,8 +36,8 @@ internal sealed class CreateCategoryCommand(IBestSecretTransactionFactory transa
         ArgumentNullException.ThrowIfNull(model);
 
         var errors = new Dictionary<string, string[]>();
-        ValidateName(errors, "nameAz", model.NameAz);
-        ValidateName(errors, "nameEn", model.NameEn);
+        nameValidator.Validate(errors, "nameAz", model.NameAz);
+        nameValidator.Validate(errors, "nameEn", model.NameEn);
 
         await using var transaction = await transactionFactory.BeginAsync();
 
@@ -56,14 +59,14 @@ internal sealed class CreateCategoryCommand(IBestSecretTransactionFactory transa
             throw new CategoryValidationException(errors);
         }
 
-        var baseAz = Slug.From(model.NameAz, "category");
-        var baseEn = Slug.From(model.NameEn, "category");
+        var baseAz = slugGenerator.From(model.NameAz, "category");
+        var baseEn = slugGenerator.From(model.NameEn, "category");
         var taken = await transaction.QueryAsync<SlugRow>(TakenSlugsSql, new { slugAz = baseAz, slugEn = baseEn });
 
         // Slugs are unique across both languages: category lookups match slug_az OR slug_en.
         var takenSlugs = taken.SelectMany(t => new[] { t.SlugAz, t.SlugEn }).ToHashSet();
-        var slugAz = Slug.MakeUnique(baseAz, takenSlugs);
-        var slugEn = Slug.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz });
+        var slugAz = slugGenerator.MakeUnique(baseAz, takenSlugs);
+        var slugEn = slugGenerator.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz });
 
         var id = Guid.CreateVersion7();
         await transaction.ExecuteAsync(InsertSql, new
@@ -81,20 +84,4 @@ internal sealed class CreateCategoryCommand(IBestSecretTransactionFactory transa
 
         return id;
     }
-
-    private static void ValidateName(Dictionary<string, string[]> errors, string key, string? name)
-    {
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            errors[key] = ["Name is required."];
-        }
-        else if (name.Trim().Length > MaxNameLength)
-        {
-            errors[key] = [$"Name must be at most {MaxNameLength} characters."];
-        }
-    }
-
-    private sealed record ParentRow(Guid? ParentId);
-
-    private sealed record SlugRow(string SlugAz, string SlugEn);
 }

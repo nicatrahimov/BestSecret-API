@@ -16,7 +16,7 @@ deploy/docker-compose.dev.yml   local Postgres 18
 global.json                    pins the .NET SDK
 backend/
   BestSecret.slnx  Directory.Build.props  Directory.Packages.props  .editorconfig
-  src/    BestSecret.Api, BestSecret.<Feature>(+ .Implementation), Configuration, Logging, Sql, Common
+  src/    BestSecret.Api, BestSecret.<Feature>(+ .Implementation), Configuration, Logging, Sql, Common (+ .Implementation)
   tests/  BestSecret.Api.IntegrationTests (WebApplicationFactory + Testcontainers Postgres)
           BestSecret.Common.Tests (unit tests for Common)
 docs/superpowers/   spec, roadmap, plans
@@ -45,7 +45,7 @@ dotnet test backend/BestSecret.slnx --filter-class "*ClassName"   # one class; `
 - No connection string with a password in `appsettings.json`; the dev password is allowed only in `appsettings.Development.json` and `deploy/docker-compose.dev.yml`.
 - Not copied from the reference: Windows-service hosting, IdentityServer/static-token auth, file logging.
 - One type per file: one class, record, interface or enum per `.cs` file, named after the type. No nested or private helper types in the same file.
-- No static methods or static classes. Logic lives in instance classes behind an interface, registered in DI and injected. Only exceptions, because C# requires them: the `Program` entry point and the DI extension methods (`DependencyInjection`, `ServiceRegistrator`).
+- No static methods or static classes. Logic lives in instance classes behind an interface, registered in DI and injected. Exceptions: the `Program` entry point, the DI extension methods (`DependencyInjection`, `ServiceRegistrator`), `const`, immutable `static readonly` values, and xUnit `MemberData`/`TheoryData` sources.
 - Write unit tests for every class with logic (validators, builders, helpers, queries' mapping), in `tests/BestSecret.<Project>.Tests`, with dependencies replaced through their interfaces. Integration tests in `BestSecret.Api.IntegrationTests` stay on top, for HTTP and SQL.
 
 ## Docs

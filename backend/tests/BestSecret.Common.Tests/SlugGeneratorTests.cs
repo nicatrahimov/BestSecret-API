@@ -1,9 +1,11 @@
-using BestSecret.Common.Text;
+using BestSecret.Common.Implementation.Text;
 
 namespace BestSecret.Common.Tests;
 
-public sealed class SlugTests
+public sealed class SlugGeneratorTests
 {
+    private readonly SlugGenerator _generator = new(new SearchTextBuilder());
+
     [Theory]
     [InlineData("Kişi ətirləri", "x", "kisi-etirleri")]
     [InlineData("L’Occitane Shea Butter", "x", "loccitane-shea-butter")]
@@ -12,25 +14,25 @@ public sealed class SlugTests
     [InlineData("🌸🌸", "category", "category")]
     public void From_BuildsSlug(string text, string fallback, string expected)
     {
-        Assert.Equal(expected, Slug.From(text, fallback));
+        Assert.Equal(expected, _generator.From(text, fallback));
     }
 
     [Fact]
     public void From_TruncatesTo80Characters()
     {
-        Assert.Equal(80, Slug.From(new string('a', 100), "x").Length);
+        Assert.Equal(80, _generator.From(new string('a', 100), "x").Length);
     }
 
     [Fact]
     public void MakeUnique_ReturnsSlugWhenFree()
     {
-        Assert.Equal("dior", Slug.MakeUnique("dior", new HashSet<string>()));
+        Assert.Equal("dior", _generator.MakeUnique("dior", new HashSet<string>()));
     }
 
     [Fact]
     public void MakeUnique_AppendsFirstFreeSuffix()
     {
-        Assert.Equal("dior-2", Slug.MakeUnique("dior", new HashSet<string> { "dior" }));
-        Assert.Equal("dior-3", Slug.MakeUnique("dior", new HashSet<string> { "dior", "dior-2" }));
+        Assert.Equal("dior-2", _generator.MakeUnique("dior", new HashSet<string> { "dior" }));
+        Assert.Equal("dior-3", _generator.MakeUnique("dior", new HashSet<string> { "dior", "dior-2" }));
     }
 }

@@ -1,11 +1,15 @@
 using System.Collections.Immutable;
+using BestSecret.Categories.Implementation.Builders;
+using BestSecret.Categories.Implementation.Queries.Rows;
 using BestSecret.Categories.Models;
 using BestSecret.Categories.Queries;
 using BestSecret.Sql.Queries;
 
 namespace BestSecret.Categories.Implementation.Queries;
 
-internal sealed class GetActiveCategoryTreeQuery(IBestSecretQuery<GetActiveCategoryTreeQuery.Row> query) : IGetActiveCategoryTreeQuery
+internal sealed class GetActiveCategoryTreeQuery(
+    IBestSecretQuery<CategoryRow> query,
+    ICategoryTreeBuilder treeBuilder) : IGetActiveCategoryTreeQuery
 {
     // Ordering matters: siblings keep sort_order, name_en order when the tree is built.
     // Distinct active products linked to the category or to one of its direct children.
@@ -28,29 +32,11 @@ internal sealed class GetActiveCategoryTreeQuery(IBestSecretQuery<GetActiveCateg
         ORDER BY c.sort_order, c.name_en
         """;
 
-    internal sealed record Row(
-        Guid Id,
-        Guid? ParentId,
-        string NameAz,
-        string NameEn,
-        string SlugAz,
-        string SlugEn,
-        string? ImageKey,
-        int ProductCount);
 
     public async Task<ImmutableList<CategoryNodeModel>> QueryAsync()
     {
         var rows = await query.QueryAsync(Sql);
-        var byParent = rows.ToLookup(r => r.ParentId);
 
-        // Roots are rows without a parent; children of inactive parents are never reached
-        // because inactive rows are not selected and the walk starts from the roots.
-        return Build(null);
-
-        ImmutableList<CategoryNodeModel> Build(Guid? parentId) =>
-            byParent[parentId]
-                .Select(r => new CategoryNodeModel(
-                    r.Id, r.NameAz, r.NameEn, r.SlugAz, r.SlugEn, r.ImageKey, r.ProductCount, Build(r.Id)))
-                .ToImmutableList();
+        return treeBuilder.Build(rows);
     }
 }

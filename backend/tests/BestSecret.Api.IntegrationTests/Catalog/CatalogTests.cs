@@ -11,10 +11,6 @@ namespace BestSecret.Api.IntegrationTests.Catalog;
 
 public sealed class CatalogTests(BestSecretApiFactory factory) : IClassFixture<BestSecretApiFactory>
 {
-    // One database per test class: seed once, then every test reads the same data.
-    private static readonly SemaphoreSlim SeedLock = new(1, 1);
-    private static bool _seeded;
-
     private async Task<JsonElement> GetAsync(string query = "")
     {
         await SeedAsync();
@@ -23,37 +19,24 @@ public sealed class CatalogTests(BestSecretApiFactory factory) : IClassFixture<B
         return await client.GetFromJsonAsync<JsonElement>($"api/v1/products{query}", TestContext.Current.CancellationToken);
     }
 
-    private static List<string> Brands(JsonElement page) =>
+    private List<string> Brands(JsonElement page) =>
         page.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("brand").GetString()!).ToList();
 
-    private async Task SeedAsync()
+    // One database per test class: seed once, then every test reads the same data.
+    private Task SeedAsync() => factory.EnsureSeededAsync(async () =>
     {
-        await SeedLock.WaitAsync(TestContext.Current.CancellationToken);
-        try
-        {
-            if (_seeded)
-            {
-                return;
-            }
+        var catalog = new TestCatalog(factory);
+        var perfumes = await CreateCategoryAsync(null, "Ətirlər", "Perfumes");
+        var edp = await CreateCategoryAsync(perfumes, "Parfum suyu", "Eau de Parfum");
+        var makeup = await catalog.CategoryAsync("Makeup");
 
-            var catalog = new TestCatalog(factory);
-            var perfumes = await CreateCategoryAsync(null, "Ətirlər", "Perfumes");
-            var edp = await CreateCategoryAsync(perfumes, "Parfum suyu", "Eau de Parfum");
-            var makeup = await catalog.CategoryAsync("Makeup");
-
-            await catalog.ProductAsync("Dior", "Sauvage", perfumes, "men", price: 100);
-            await catalog.ProductAsync("Chanel", "Coco", edp, "women", price: 200, sale: 150);
-            await catalog.ProductAsync("Gucci", "Bloom", edp, "women", price: 80, inStock: false);
-            await catalog.ProductAsync("MAC", "Ruby", makeup, "women", price: 50, sale: 25);
-            await catalog.ProductAsync("Kidsbrand", "Fun", makeup, "kids", price: 30);
-            await catalog.ProductAsync("Hidden", "Draft", perfumes, "women", price: 10, active: false);
-            _seeded = true;
-        }
-        finally
-        {
-            SeedLock.Release();
-        }
-    }
+        await catalog.ProductAsync("Dior", "Sauvage", perfumes, "men", price: 100);
+        await catalog.ProductAsync("Chanel", "Coco", edp, "women", price: 200, sale: 150);
+        await catalog.ProductAsync("Gucci", "Bloom", edp, "women", price: 80, inStock: false);
+        await catalog.ProductAsync("MAC", "Ruby", makeup, "women", price: 50, sale: 25);
+        await catalog.ProductAsync("Kidsbrand", "Fun", makeup, "kids", price: 30);
+        await catalog.ProductAsync("Hidden", "Draft", perfumes, "women", price: 10, active: false);
+    });
 
     private async Task<Guid> CreateCategoryAsync(Guid? parentId, string nameAz, string nameEn)
     {

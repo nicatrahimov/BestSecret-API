@@ -1,3 +1,4 @@
+using BestSecret.Api.Features.Seo;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using NLog;
@@ -18,6 +19,8 @@ internal static class ServiceRegistrator
                 options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
 
         services.AddHttpContextAccessor();
+
+        services.AddSingleton<ISitemapBuilder, SitemapBuilder>();
 
         return services;
     }
