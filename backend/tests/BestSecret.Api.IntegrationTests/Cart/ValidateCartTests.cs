@@ -123,5 +123,17 @@ public sealed class ValidateCartTests(BestSecretApiFactory factory) : IClassFixt
         Assert.Equal(HttpStatusCode.BadRequest, (await PostAsync(Lines((id, 100)))).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest,
             (await PostAsync(Lines(Enumerable.Range(0, 101).Select(_ => (Guid.NewGuid(), 1)).ToArray()))).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await PostRawAsync("""{"lines":[null]}""")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await PostRawAsync("{}")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await PostRawAsync("""{"other":1}""")).StatusCode);
+    }
+
+    private async Task<HttpResponseMessage> PostRawAsync(string json)
+    {
+        _ = factory.Services;
+        using var client = factory.CreateClient();
+        using var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+        return await client.PostAsync("api/v1/cart/validate", content, TestContext.Current.CancellationToken);
     }
 }
