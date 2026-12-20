@@ -1,3 +1,4 @@
+using BestSecret.Categories.Implementation;
 using BestSecret.Configuration;
 using BestSecret.Configuration.Implementation;
 using BestSecret.Api.HostedServices;
@@ -19,6 +20,7 @@ public sealed class Startup
             .AddBestSecretLogger()
             .AddBestSecretConfiguration()
             .AddBestSecretSql()
+            .AddBestSecretCategories()
             .AddScalarService();
     }
 
