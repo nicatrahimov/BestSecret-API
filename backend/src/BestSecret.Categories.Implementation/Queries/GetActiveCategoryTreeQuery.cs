@@ -32,7 +32,6 @@ internal sealed class GetActiveCategoryTreeQuery(
         ORDER BY c.sort_order, c.name_en
         """;
 
-
     public async Task<ImmutableList<CategoryNodeModel>> QueryAsync()
     {
         var rows = await query.QueryAsync(Sql);

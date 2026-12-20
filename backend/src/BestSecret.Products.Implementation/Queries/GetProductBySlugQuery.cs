@@ -80,8 +80,6 @@ internal sealed class GetProductBySlugQuery(
         ORDER BY a.sort_order
         """;
 
-
-
     public async Task<ProductDetailModel?> QueryAsync(string slug)
     {
         var rows = await productQuery.QueryAsync(ProductSql, new { slug = slug.Trim().ToLowerInvariant() });

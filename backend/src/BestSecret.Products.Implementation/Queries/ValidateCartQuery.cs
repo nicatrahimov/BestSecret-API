@@ -38,7 +38,6 @@ internal sealed class ValidateCartQuery(
         WHERE v.id = ANY(@ids) AND p.is_active
         """;
 
-
     public async Task<CartValidationModel> QueryAsync(ImmutableList<CartLineModel> lines)
     {
         var merged = calculator.Merge(lines);

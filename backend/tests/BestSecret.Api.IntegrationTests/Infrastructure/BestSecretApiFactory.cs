@@ -66,6 +66,7 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
 
     async ValueTask IAsyncDisposable.DisposeAsync()
     {
+        _seedLock.Dispose();
         await base.DisposeAsync();
     }
 }

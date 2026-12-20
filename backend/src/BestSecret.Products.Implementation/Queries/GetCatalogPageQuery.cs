@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
+using BestSecret.Common.Text;
 using BestSecret.Products.Implementation.Mappers;
 using BestSecret.Products.Implementation.Queries.Rows;
-using BestSecret.Common.Text;
 using BestSecret.Products.Models;
 using BestSecret.Products.Queries;
 using BestSecret.Sql.Queries;
@@ -91,8 +91,6 @@ internal sealed class GetCatalogPageQuery(
         WHERE v.product_id = ANY(@ids)
         ORDER BY v.sort_order, v.id
         """;
-
-
 
     public async Task<CatalogPageModel> QueryAsync(CatalogFilterModel filter)
     {
