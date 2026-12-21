@@ -16,17 +16,32 @@ internal sealed class DeleteBannerCommand(IBestSecretTransactionFactory factory,
     public async Task ExecuteAsync(Guid bannerId)
     {
         var folder = $"banners/{bannerId}";
-        await using var transaction = await factory.BeginAsync();
-        var deleted = await transaction.QuerySingleOrDefaultAsync<ImageKeyRow>(DeleteSql, new { id = bannerId })
-            ?? throw new BannerNotFoundException(bannerId);
+        var transaction = await factory.BeginAsync();
+        ImageKeyRow deleted;
         try
         {
-            await transaction.CommitAsync();
+            deleted = await transaction.QuerySingleOrDefaultAsync<ImageKeyRow>(DeleteSql, new { id = bannerId })
+                ?? throw new BannerNotFoundException(bannerId);
+            try
+            {
+                await transaction.CommitAsync();
+            }
+            catch (Exception exception)
+            {
+                logger.LogError(exception, "Banner deletion commit outcome is unknown for {Folder} with image {ImageKey}.", folder, deleted.ImageKey);
+                throw;
+            }
         }
-        catch (Exception exception)
+        finally
         {
-            logger.LogError(exception, "Banner deletion commit outcome is unknown for {Folder} with image {ImageKey}.", folder, deleted.ImageKey);
-            throw;
+            try
+            {
+                await transaction.DisposeAsync();
+            }
+            catch (Exception exception)
+            {
+                logger.LogWarning(exception, "Could not dispose the deletion transaction for banner {BannerId}.", bannerId);
+            }
         }
 
         try

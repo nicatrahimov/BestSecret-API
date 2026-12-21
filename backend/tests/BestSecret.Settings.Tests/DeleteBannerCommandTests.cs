@@ -24,6 +24,19 @@ public sealed class DeleteBannerCommandTests
     }
 
     [Fact]
+    public async Task Confirmed_deletion_still_cleans_folder_when_transaction_disposal_fails()
+    {
+        var error = new IOException("Disposal failed.");
+        _transaction.QuerySingleOrDefaultAsync<ImageKeyRow>(Arg.Any<string>(), Arg.Any<object>()).Returns(new ImageKeyRow("current"));
+        _transaction.When(transaction => transaction.DisposeAsync().AsTask()).Do(_ => throw error);
+
+        await _command.ExecuteAsync(_id);
+
+        await _transaction.Received().CommitAsync();
+        await _store.Received().DeleteFolderAsync($"banners/{_id}");
+        _logger.Received().LogWarning(error, Arg.Any<string>(), _id);
+    }
+    [Fact]
     public async Task Missing_banner_does_not_delete_files()
     {
         await Assert.ThrowsAsync<BannerNotFoundException>(() => _command.ExecuteAsync(_id));
