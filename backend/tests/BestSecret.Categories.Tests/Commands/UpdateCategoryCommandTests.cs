@@ -1,3 +1,4 @@
+using BestSecret.Logging;
 using System.Collections.Immutable;
 using System.Text.Json;
 using BestSecret.Categories.Exceptions;
@@ -26,7 +27,7 @@ public sealed class UpdateCategoryCommandTests
             .Returns(new CurrentCategoryRow(null, "Ətir", "Perfume"));
         _transaction.QueryAsync<SlugRow>(Arg.Any<string>(), Arg.Any<object?>()).Returns(ImmutableList<SlugRow>.Empty);
         _command = new UpdateCategoryCommand(
-            _transactionFactory, new UpdateCategoryValidator(new CreateCategoryValidator()), _rebuild);
+            _transactionFactory, new UpdateCategoryValidator(new CreateCategoryValidator()), _rebuild, Substitute.For<IBestSecretLogger>());
     }
 
     private UpdateCategoryModel Model(
@@ -245,6 +246,7 @@ public sealed class UpdateCategoryCommandTests
         Received.InOrder(() =>
         {
             _transaction.CommitAsync();
+            _ = _transaction.DisposeAsync().AsTask();
             _rebuild.ExecuteAsync(_id);
         });
     }

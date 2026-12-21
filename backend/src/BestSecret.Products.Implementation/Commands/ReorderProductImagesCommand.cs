@@ -11,7 +11,7 @@ internal sealed class ReorderProductImagesCommand(IBestSecretTransactionFactory 
 {
     private const int MaxAltLength = 200;
 
-    private const string ProductExistsSql = "SELECT id FROM products WHERE id = @id";
+    private const string ProductExistsSql = "SELECT id FROM products WHERE id = @id FOR UPDATE";
 
     private const string ImageIdsSql = "SELECT id FROM product_images WHERE product_id = @productId";
 
@@ -26,6 +26,7 @@ internal sealed class ReorderProductImagesCommand(IBestSecretTransactionFactory 
         ArgumentNullException.ThrowIfNull(images);
 
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         if (await transaction.QuerySingleOrDefaultAsync<Guid?>(ProductExistsSql, new { id = productId }) is null)
         {

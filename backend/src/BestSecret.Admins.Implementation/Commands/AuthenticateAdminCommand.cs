@@ -18,13 +18,13 @@ internal sealed class AuthenticateAdminCommand(
                a.username AS "Username",
                a.password_hash AS "PasswordHash",
                a.created_at AS "CreatedAt",
-               a.last_login_at AS "LastLoginAt"
+               a.last_login_at AS "LastLoginAt", a.password_changed_at AS "PasswordChangedAt"
         FROM admin_users a
         WHERE lower(username) = lower(@username)
         """;
 
     private const string LastLoginSql = """
-        UPDATE admin_users SET last_login_at = now() WHERE id = @id
+        UPDATE admin_users SET last_login_at = now() WHERE id = @id AND password_hash = @verifiedHash AND password_changed_at = @version
         """;
 
     public async Task<AdminUserModel?> ExecuteAsync(string username, string password)
@@ -46,9 +46,14 @@ internal sealed class AuthenticateAdminCommand(
             return null;
         }
 
-        await transaction.ExecuteAsync(LastLoginSql, new { id = row.Id });
+        var updated = await transaction.ExecuteAsync(LastLoginSql, new { id = row.Id, verifiedHash = row.PasswordHash, version = row.PasswordChangedAt });
+        if (updated != 1)
+        {
+            return null;
+        }
+
         await transaction.CommitAsync();
 
-        return new AdminUserModel(row.Id, row.Username, row.CreatedAt, row.LastLoginAt);
+        return new AdminUserModel(row.Id, row.Username, row.CreatedAt, row.LastLoginAt) { PasswordChangedAt = row.PasswordChangedAt };
     }
 }

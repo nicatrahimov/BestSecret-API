@@ -17,6 +17,8 @@ public sealed class AdminBannersTests(BestSecretApiFactory factory) : IClassFixt
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var body = await response.Content.ReadFromJsonAsync<JsonElement>(Ct);
         var id = body.GetProperty("id").GetGuid();
+        var location = response.Headers.Location!;
+        Assert.StartsWith("/api/v1/admin/banners/", location.IsAbsoluteUri ? location.AbsolutePath : location.OriginalString);
         using var detail = await admin.GetAsync(response.Headers.Location, Ct);
         detail.EnsureSuccessStatusCode();
         Assert.Equal(id, (await detail.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetGuid());

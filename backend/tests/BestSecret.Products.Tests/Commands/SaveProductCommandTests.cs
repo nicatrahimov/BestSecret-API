@@ -23,6 +23,7 @@ public sealed class SaveProductCommandTests
     public SaveProductCommandTests()
     {
         _transactionFactory.BeginAsync().Returns(_transaction);
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(1);
         _transaction.QueryAsync<Guid>(Arg.Any<string>(), Arg.Any<object?>()).Returns(ImmutableList<Guid>.Empty);
         _transaction.QueryAsync<SlugRow>(Arg.Any<string>(), Arg.Any<object?>()).Returns(ImmutableList<SlugRow>.Empty);
         FoundCategories(new CategoryRow(_categoryId, "Qadın", "Women", null, null));
@@ -556,5 +557,16 @@ public sealed class SaveProductCommandTests
         Assert.Equal(
             "chanel etir perfume 50 ml qirmizi red r1 qadin women etirler perfumes",
             Product().GetProperty("searchText").GetString());
+    }
+
+    [Fact]
+    public async Task Lost_variant_update_aborts_save()
+    {
+        var known = Guid.CreateVersion7();
+        StoredProduct("old-az", "old-en", known);
+        _transaction.ExecuteAsync(Arg.Is<string>(s => s.Contains("SET sort_order = @sortOrder, volume")), Arg.Any<object?>()).Returns(0);
+        var model = Model(variants: [Variant(id: known, volume: "30 ml")]);
+        await Assert.ThrowsAsync<ProductValidationException>(() => _command.ExecuteAsync(Guid.CreateVersion7(), model));
+        await _transaction.DidNotReceive().CommitAsync();
     }
 }

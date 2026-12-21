@@ -44,6 +44,7 @@ internal sealed class CreateCategoryCommand(
         var errors = validator.Validate(model);
 
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         if (model.ParentId is { } parentId)
         {

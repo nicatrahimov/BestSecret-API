@@ -80,4 +80,3 @@ internal sealed class CatalogSqlBuilder(ISearchTextBuilder searchTextBuilder, IL
         };
     }
 }
-

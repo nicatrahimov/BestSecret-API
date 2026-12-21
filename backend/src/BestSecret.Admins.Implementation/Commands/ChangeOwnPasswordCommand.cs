@@ -18,11 +18,12 @@ internal sealed class ChangeOwnPasswordCommand(
 
     private const string UpdateSql = """
         UPDATE admin_users
-        SET password_hash = @passwordHash, password_changed_at = @changedAt
-        WHERE id = @adminId
+        SET password_hash = @passwordHash, password_changed_at = GREATEST(@changedAt, password_changed_at + interval '1 microsecond')
+        WHERE id = @adminId AND password_hash = @currentHash
+        RETURNING password_changed_at
         """;
 
-    public async Task ExecuteAsync(Guid adminId, string currentPassword, string newPassword)
+    public async Task<DateTime> ExecuteAsync(Guid adminId, string currentPassword, string newPassword)
     {
         var errors = validator.ValidatePassword(newPassword, "newPassword");
         if (errors.Count > 0)
@@ -43,12 +44,19 @@ internal sealed class ChangeOwnPasswordCommand(
             });
         }
 
-        await transaction.ExecuteAsync(UpdateSql, new
+        var changedAt = await transaction.QuerySingleOrDefaultAsync<DateTime?>(UpdateSql, new
         {
             adminId,
+            currentHash,
             passwordHash = hasher.Hash(newPassword),
             changedAt = timeProvider.GetUtcNow()
         });
+        if (changedAt is null)
+        {
+            throw new AdminValidationException(new Dictionary<string, string[]> { ["currentPassword"] = ["Current password is incorrect."] });
+        }
+
         await transaction.CommitAsync();
+        return changedAt.Value;
     }
 }

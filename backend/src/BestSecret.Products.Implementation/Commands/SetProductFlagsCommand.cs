@@ -32,6 +32,7 @@ internal sealed class SetProductFlagsCommand(
         ArgumentNullException.ThrowIfNull(flags);
 
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         var product = await transaction.QuerySingleOrDefaultAsync<ProductFlagsRow>(ProductSql, new { id = productId })
             ?? throw new ProductNotFoundException(productId);

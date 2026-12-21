@@ -13,7 +13,9 @@ public sealed record UploadImageRequest : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (File is null)
+        var accessor = validationContext.GetService(typeof(IHttpContextAccessor)) as IHttpContextAccessor;
+        var request = accessor?.HttpContext?.Request;
+        if (File is null || (request is { HasFormContentType: true } && request.Form.Files.Count != 1))
         {
             yield return new ValidationResult("Upload exactly 1 file.", ["file"]);
 

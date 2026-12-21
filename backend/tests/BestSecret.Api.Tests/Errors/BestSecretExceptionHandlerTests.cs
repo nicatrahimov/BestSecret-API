@@ -1,5 +1,4 @@
 using BestSecret.Api.Infrastructure.Errors;
-using BestSecret.Common.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
@@ -9,14 +8,6 @@ namespace BestSecret.Api.Tests.Errors;
 
 public sealed class BestSecretExceptionHandlerTests
 {
-    private sealed class TestValidationException(IReadOnlyDictionary<string, string[]> errors)
-        : ValidationFailedException(errors, "invalid");
-
-    private sealed class TestNotFoundException() : NotFoundException("Thing 1 was not found.");
-
-    private sealed class TestConflictException(IReadOnlyDictionary<string, object?> extensions)
-        : ConflictException("Category has products.", extensions);
-
     private readonly IProblemDetailsService _problemDetails = Substitute.For<IProblemDetailsService>();
     private readonly DefaultHttpContext _context = new();
     private ProblemDetailsContext? _written;

@@ -1,3 +1,4 @@
+using BestSecret.Logging;
 using System.Collections.Immutable;
 using System.Text.Json;
 using BestSecret.Categories.Exceptions;
@@ -28,7 +29,7 @@ public sealed class DeleteCategoryCommandTests
         _transaction.QueryAsync<Guid>(Arg.Any<string>(), Arg.Any<object?>())
             .Returns(ImmutableList.Create(_firstProduct, _secondProduct));
         _transaction.QuerySingleOrDefaultAsync<int>(Arg.Any<string>(), Arg.Any<object?>()).Returns(0);
-        _command = new DeleteCategoryCommand(_transactionFactory, _imageStore, _rebuild);
+        _command = new DeleteCategoryCommand(_transactionFactory, _imageStore, _rebuild, Substitute.For<IBestSecretLogger>());
     }
 
     private void IsSubcategory() =>
@@ -182,5 +183,19 @@ public sealed class DeleteCategoryCommandTests
         await _transaction.DidNotReceive().CommitAsync();
         await _rebuild.DidNotReceive().ExecuteAsync(Arg.Any<ImmutableList<Guid>>());
         await _imageStore.DidNotReceive().DeleteFolderAsync(Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task Confirmed_delete_survives_disposal_and_cleanup_failures()
+    {
+        IsTopLevel();
+        _rebuild.ExecuteAsync(Arg.Any<ImmutableList<Guid>>()).Returns(Task.FromException<int>(new IOException()));
+        _transaction.When(t => t.DisposeAsync().AsTask()).Do(_ => throw new IOException());
+        _imageStore.DeleteFolderAsync(Arg.Any<string>()).Returns(Task.FromException(new IOException()));
+
+        await _command.ExecuteAsync(_id);
+
+        await _transaction.Received().CommitAsync();
+        await _imageStore.Received().DeleteFolderAsync(Arg.Any<string>());
     }
 }

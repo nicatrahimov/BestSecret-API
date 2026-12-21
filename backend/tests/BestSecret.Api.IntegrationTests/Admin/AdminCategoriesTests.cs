@@ -298,4 +298,27 @@ public sealed class AdminCategoriesTests(BestSecretApiFactory factory) : IClassF
         var node = tree.EnumerateArray().Single(c => c.GetProperty("nameEn").GetString() == "Count Cat");
         Assert.Equal(2, node.GetProperty("productCount").GetInt32());
     }
+
+    [Theory]
+    [InlineData("cycle")]
+    [InlineData("create")]
+    [InlineData("slug")]
+    public async Task Competing_changes_allow_only_one_winner(string scenario)
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var a = await Catalog.CategoryAsync($"Race {scenario} A");
+        var b = await Catalog.CategoryAsync($"Race {scenario} B");
+        var first = Update("First", "First", $"shared-{scenario}", $"first-{scenario}", scenario == "slug" ? null : b);
+        var second = Update("Second", "Second", $"second-{scenario}", $"shared-{scenario}-en", a);
+        var results = await Task.WhenAll(
+            client.PutAsJsonAsync($"{CategoriesUrl}/{a}", first, Ct),
+            scenario switch
+            {
+                "create" => client.PostAsJsonAsync(CategoriesUrl, second, Ct),
+                "slug" => client.PutAsJsonAsync($"{CategoriesUrl}/{b}", Update("Other", "Other", "other-az", "shared-slug"), Ct),
+                _ => client.PutAsJsonAsync($"{CategoriesUrl}/{b}", second, Ct)
+            });
+        Assert.Single(results, r => r.IsSuccessStatusCode);
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.BadRequest);
+    }
 }

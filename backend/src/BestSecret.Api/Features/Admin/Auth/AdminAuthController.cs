@@ -51,11 +51,11 @@ public sealed class AdminAuthController(
     [HttpPut("api/v1/admin/auth/password")]
     public async Task<IActionResult> ChangePassword([FromBody] ChangeOwnPasswordRequest request)
     {
-        await changeOwnPasswordCommand.ExecuteAsync(currentAdmin.Id, request.CurrentPassword, request.NewPassword);
+        var changedAt = await changeOwnPasswordCommand.ExecuteAsync(currentAdmin.Id, request.CurrentPassword, request.NewPassword);
 
         // Sessions older than the password change are rejected, so the caller needs a freshly issued cookie.
-        // Only the id and username go into the token.
-        cookieWriter.Write(Response, tokenIssuer.Issue(new AdminUserModel(currentAdmin.Id, currentAdmin.Username, default, null)));
+        var admin = new AdminUserModel(currentAdmin.Id, currentAdmin.Username, default, null) { PasswordChangedAt = changedAt };
+        cookieWriter.Write(Response, tokenIssuer.Issue(admin));
 
         return NoContent();
     }

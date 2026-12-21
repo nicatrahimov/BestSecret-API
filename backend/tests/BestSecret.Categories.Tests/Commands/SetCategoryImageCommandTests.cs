@@ -1,3 +1,4 @@
+using BestSecret.Logging;
 using System.Text.Json;
 using BestSecret.Categories.Exceptions;
 using BestSecret.Categories.Implementation.Commands;
@@ -23,7 +24,7 @@ public sealed class SetCategoryImageCommandTests
         _transaction.QuerySingleOrDefaultAsync<ImageKeyRow>(Arg.Any<string>(), Arg.Any<object?>()).Returns(new ImageKeyRow("categories/old/img"));
         _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(1);
         _imageStore.SaveAsync(_file, $"categories/{_id}").Returns(new StoredImageModel("categories/new/img", 100, 100));
-        _command = new SetCategoryImageCommand(_transactionFactory, _imageStore);
+        _command = new SetCategoryImageCommand(_transactionFactory, _imageStore, Substitute.For<IBestSecretLogger>());
     }
 
     [Fact]
@@ -104,6 +105,14 @@ public sealed class SetCategoryImageCommandTests
         await Assert.ThrowsAsync<InvalidImageException>(() => _command.ExecuteAsync(_id, _file));
 
         await _transaction.DidNotReceive().ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>());
+        await _imageStore.DidNotReceive().DeleteAsync(Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task Ambiguous_commit_keeps_files()
+    {
+        _transaction.CommitAsync().Returns(Task.FromException(new IOException()));
+        await Assert.ThrowsAsync<IOException>(() => _command.ExecuteAsync(_id, _file));
         await _imageStore.DidNotReceive().DeleteAsync(Arg.Any<string>());
     }
 }

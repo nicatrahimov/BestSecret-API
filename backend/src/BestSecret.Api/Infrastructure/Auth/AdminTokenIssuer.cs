@@ -23,7 +23,8 @@ internal sealed class AdminTokenIssuer(IBestSecretConfiguration configuration, T
             Subject = new ClaimsIdentity(
             [
                 new Claim(JwtRegisteredClaimNames.Sub, admin.Id.ToString()),
-                new Claim("name", admin.Username)
+                new Claim("name", admin.Username),
+                new Claim("pwd_version", admin.PasswordChangedAt.Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture))
             ]),
             IssuedAt = now,
             NotBefore = now,

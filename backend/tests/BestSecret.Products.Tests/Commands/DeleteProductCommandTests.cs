@@ -1,3 +1,4 @@
+using BestSecret.Logging;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands;
 using BestSecret.Sql.Transactions;
@@ -17,7 +18,7 @@ public sealed class DeleteProductCommandTests
     public DeleteProductCommandTests()
     {
         _transactionFactory.BeginAsync().Returns(_transaction);
-        _command = new DeleteProductCommand(_transactionFactory, _imageStore);
+        _command = new DeleteProductCommand(_transactionFactory, _imageStore, Substitute.For<IBestSecretLogger>());
     }
 
     [Fact]
@@ -45,5 +46,18 @@ public sealed class DeleteProductCommandTests
         Assert.Equal(_id, exception.ProductId);
         await _transaction.DidNotReceive().CommitAsync();
         await _imageStore.DidNotReceive().DeleteFolderAsync(Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task Confirmed_delete_survives_disposal_and_cleanup_failures()
+    {
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(1);
+        _transaction.When(t => t.DisposeAsync().AsTask()).Do(_ => throw new IOException());
+        _imageStore.DeleteFolderAsync(Arg.Any<string>()).Returns(Task.FromException(new IOException()));
+
+        await _command.ExecuteAsync(_id);
+
+        await _transaction.Received().CommitAsync();
+        await _imageStore.Received().DeleteFolderAsync(Arg.Any<string>());
     }
 }

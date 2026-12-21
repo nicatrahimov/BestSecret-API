@@ -3,7 +3,6 @@ using System.Threading.RateLimiting;
 using BestSecret.Configuration;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
 namespace BestSecret.Api.Infrastructure.Auth;
@@ -46,19 +45,24 @@ internal static class AuthServiceCollectionExtensions
                     OnMessageReceived = context =>
                     {
                         context.Token = context.Request.Cookies[AdminAuthConstants.CookieName];
+                        if (string.IsNullOrWhiteSpace(context.Token))
+                        {
+                            context.NoResult();
+                        }
+
                         return Task.CompletedTask;
                     },
                     OnTokenValidated = async context =>
                     {
                         var subject = context.Principal?.FindFirst("sub")?.Value;
-                        if (!Guid.TryParse(subject, out var adminId) || context.SecurityToken is not JsonWebToken token)
+                        if (!Guid.TryParse(subject, out var adminId) || !long.TryParse(context.Principal?.FindFirst("pwd_version")?.Value, out var version))
                         {
                             context.Fail("Invalid token.");
                             return;
                         }
 
                         var validator = context.HttpContext.RequestServices.GetRequiredService<AdminSessionValidator>();
-                        if (!await validator.IsValidAsync(adminId, new DateTimeOffset(token.IssuedAt, TimeSpan.Zero)))
+                        if (!await validator.IsValidAsync(adminId, version))
                         {
                             context.Fail("The admin session is no longer valid.");
                         }

@@ -46,6 +46,7 @@ internal sealed class RebuildProductsSearchTextCommand(
 
         var ids = productIds.ToArray();
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         var products = await transaction.QueryAsync<SearchProductRow>(ProductsSql, new { ids });
         var categories = (await transaction.QueryAsync<SearchCategoryRow>(CategoriesSql, new { ids }))

@@ -361,4 +361,43 @@ public sealed class AdminCategoryDeleteTests(BestSecretApiFactory factory) : ICl
         Assert.Empty(FilesOnDisk(category));
         Assert.Equal(JsonValueKind.Null, (await AdminCategoryAsync(client, category)).GetProperty("imageKey").ValueKind);
     }
+
+    [Theory]
+    [InlineData("categories")]
+    [InlineData("audiences")]
+    [InlineData("banners")]
+    public async Task Duplicate_file_parts_are_invalid(string resource)
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        using var form = new MultipartFormDataContent();
+        form.Add(new ByteArrayContent(Png(32, 32)), "file", "first.png");
+        form.Add(new ByteArrayContent(Png(32, 32)), "file", "second.png");
+        var errors = await RejectedErrorsAsync(await client.PostAsync($"api/v1/admin/{resource}/{Guid.CreateVersion7()}/image", form, Ct));
+        Assert.True(errors.TryGetProperty("file", out _));
+    }
+
+    [Fact]
+    public async Task Concurrent_replacements_leave_only_current_files()
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var id = await Catalog.CategoryAsync("Parallel replacements");
+        var uploads = await Task.WhenAll(UploadAsync(client, id, Png(32, 32)), UploadAsync(client, id, Png(64, 64)));
+        Assert.All(uploads, response => Assert.True(response.IsSuccessStatusCode));
+        var key = (await AdminCategoryAsync(client, id)).GetProperty("imageKey").GetString()!;
+        Assert.Equal(3, FilesOnDisk(id).Length);
+        Assert.All(FilesOnDisk(id), path => Assert.Contains(Path.GetFileName(key), path));
+    }
+
+    [Fact]
+    public async Task Concurrent_deletes_preserve_last_active_category()
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var a = await Catalog.CategoryAsync("Parallel delete A");
+        var b = await Catalog.CategoryAsync("Parallel delete B");
+        var id = await ProductInAsync("Parallel", "Protected", true, a, b);
+        var results = await Task.WhenAll(client.DeleteAsync($"{CategoriesUrl}/{a}", Ct), client.DeleteAsync($"{CategoriesUrl}/{b}", Ct));
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.Conflict);
+        Assert.Single(results, r => r.IsSuccessStatusCode);
+        Assert.Single(await CategoryIdsOfAsync(client, id));
+    }
 }

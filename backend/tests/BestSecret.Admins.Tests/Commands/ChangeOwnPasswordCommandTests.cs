@@ -25,11 +25,12 @@ public sealed class ChangeOwnPasswordCommandTests
         _hasher.Verify("old-hash", "old-password-123").Returns(true);
         _timeProvider.GetUtcNow().Returns(Now);
         _transaction.QuerySingleOrDefaultAsync<string>(Arg.Any<string>(), Arg.Any<object?>()).Returns("old-hash");
+        _transaction.QuerySingleOrDefaultAsync<DateTime?>(Arg.Any<string>(), Arg.Any<object?>()).Returns(Now.UtcDateTime);
         _command = new ChangeOwnPasswordCommand(_transactionFactory, new AdminUserValidator(), _hasher, _timeProvider);
     }
 
     private bool Updated() =>
-        _transaction.ReceivedCalls().Any(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.ExecuteAsync));
+        _transaction.ReceivedCalls().Any(c => c.GetMethodInfo().IsGenericMethod && c.GetMethodInfo().GetGenericArguments()[0] == typeof(DateTime?));
 
     [Fact]
     public async Task Writes_the_new_hash_and_the_app_clock_time_never_the_plain_password()
@@ -38,7 +39,7 @@ public sealed class ChangeOwnPasswordCommandTests
 
         await _command.ExecuteAsync(id, "old-password-123", "a-brand-new-password");
 
-        var call = _transaction.ReceivedCalls().Single(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.ExecuteAsync));
+        var call = _transaction.ReceivedCalls().Single(c => c.GetMethodInfo().IsGenericMethod && c.GetMethodInfo().GetGenericArguments()[0] == typeof(DateTime?));
         Assert.Contains("password_changed_at", (string)call.GetArguments()[0]!);
         var parameters = JsonSerializer.SerializeToElement(call.GetArguments()[1]);
         Assert.Equal(id, parameters.GetProperty("adminId").GetGuid());
@@ -79,5 +80,13 @@ public sealed class ChangeOwnPasswordCommandTests
             () => _command.ExecuteAsync(Guid.CreateVersion7(), "old-password-123", "a-brand-new-password"));
 
         Assert.False(Updated());
+    }
+
+    [Fact]
+    public async Task Concurrent_reset_blocks_password_change()
+    {
+        _transaction.QuerySingleOrDefaultAsync<DateTime?>(Arg.Any<string>(), Arg.Any<object?>()).Returns((DateTime?)null);
+        await Assert.ThrowsAsync<AdminValidationException>(() => _command.ExecuteAsync(Guid.CreateVersion7(), "old-password-123", "a-brand-new-password"));
+        await _transaction.DidNotReceive().CommitAsync();
     }
 }

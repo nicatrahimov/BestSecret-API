@@ -1,3 +1,6 @@
+using System.Text;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.IdentityModel.Tokens;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -122,5 +125,53 @@ public sealed class AuthTests(BestSecretApiFactory factory) : IClassFixture<Best
         var response = await LoginAsync(client, username, password);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Valid_bearer_header_without_cookie_is_unauthorized()
+    {
+        using var loginClient = NewClient();
+        var login = await LoginAsync(loginClient, "admin", "admin-test-password");
+        var token = Assert.Single(login.Headers.GetValues("Set-Cookie")).Split(';')[0].Split('=')[1];
+        using var client = NewClient();
+        client.DefaultRequestHeaders.Authorization = new("Bearer", token);
+        var me = await client.GetAsync("api/v1/admin/auth/me", TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+    }
+
+    [Theory]
+    [InlineData("valid", HttpStatusCode.OK)]
+    [InlineData("expired", HttpStatusCode.Unauthorized)]
+    [InlineData("issuer", HttpStatusCode.Unauthorized)]
+    [InlineData("audience", HttpStatusCode.Unauthorized)]
+    [InlineData("key", HttpStatusCode.Unauthorized)]
+    [InlineData("unknown", HttpStatusCode.Unauthorized)]
+    [InlineData("superseded", HttpStatusCode.Unauthorized)]
+    public async Task Session_cookie_requires_current_credentials_and_valid_token(string scenario, HttpStatusCode expected)
+    {
+        using var loginClient = NewClient();
+        var login = await LoginAsync(loginClient, "admin", "admin-test-password");
+        var original = new JsonWebToken(Assert.Single(login.Headers.GetValues("Set-Cookie")).Split(';')[0].Split('=')[1]);
+        var now = DateTime.UtcNow;
+        var key = "test-signing-key-0123456789-abcdefghijklmnopqrstuvwxyz-ABCDEFGHI" + (scenario == "key" ? "-other" : "");
+        var token = new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
+        {
+            Issuer = scenario == "issuer" ? "other" : "bestsecret",
+            Audience = scenario == "audience" ? "other" : "bestsecret",
+            IssuedAt = now.AddHours(-2),
+            NotBefore = now.AddHours(-2),
+            Expires = now.AddHours(scenario == "expired" ? -1 : 1),
+            Claims = new Dictionary<string, object>
+            {
+                ["sub"] = scenario == "unknown" ? Guid.CreateVersion7().ToString() : original.Subject,
+                ["name"] = "admin",
+                ["pwd_version"] = scenario == "superseded" ? "1" : original.GetClaim("pwd_version").Value
+            },
+            SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)), SecurityAlgorithms.HmacSha256)
+        });
+        using var client = NewClient();
+        client.DefaultRequestHeaders.Add("Cookie", $"bs_admin={token}");
+        var response = await client.GetAsync("api/v1/admin/auth/me", TestContext.Current.CancellationToken);
+        Assert.Equal(expected, response.StatusCode);
     }
 }

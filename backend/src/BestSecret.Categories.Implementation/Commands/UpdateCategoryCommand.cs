@@ -1,3 +1,4 @@
+using BestSecret.Logging;
 using BestSecret.Categories.Commands;
 using BestSecret.Categories.Exceptions;
 using BestSecret.Categories.Implementation.Commands.Rows;
@@ -11,7 +12,8 @@ namespace BestSecret.Categories.Implementation.Commands;
 internal sealed class UpdateCategoryCommand(
     IBestSecretTransactionFactory transactionFactory,
     IUpdateCategoryValidator validator,
-    IRebuildProductSearchTextCommand rebuildSearchText) : IUpdateCategoryCommand
+    IRebuildProductSearchTextCommand rebuildSearchText,
+    IBestSecretLogger logger) : IUpdateCategoryCommand
 {
     private const string DepthMessage = "Categories can be at most two levels deep.";
 
@@ -64,46 +66,73 @@ internal sealed class UpdateCategoryCommand(
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        await using var transaction = await transactionFactory.BeginAsync();
-
-        var current = await transaction.QuerySingleOrDefaultAsync<CurrentCategoryRow>(CurrentSql, new { id = categoryId })
-            ?? throw new CategoryNotFoundException(categoryId);
-
-        var errors = validator.Validate(model);
-        await ValidateSlugsAsync(transaction, errors, categoryId, model);
-        await ValidateParentAsync(transaction, errors, categoryId, model.ParentId);
-
-        if (errors.Count > 0)
-        {
-            throw new CategoryValidationException(errors);
-        }
-
-        var nameAz = model.NameAz.Trim();
-        var nameEn = model.NameEn.Trim();
-        var parentChanged = model.ParentId != current.ParentId;
-        var searchTextChanged = parentChanged || nameAz != current.NameAz || nameEn != current.NameEn;
-
-        // A moved category goes after its new siblings; an unmoved one keeps its position.
-        int? sortOrder = parentChanged
-            ? await transaction.QuerySingleOrDefaultAsync<int>(NextSortOrderSql, new { parentId = model.ParentId })
-            : null;
-
-        await transaction.ExecuteAsync(UpdateSql, new
-        {
-            id = categoryId,
-            parentId = model.ParentId,
-            sortOrder,
-            nameAz,
-            nameEn,
-            slugAz = model.SlugAz,
-            slugEn = model.SlugEn,
-            isActive = model.IsActive
-        });
-        await transaction.CommitAsync();
-
+        var searchTextChanged = await UpdateRowAsync(categoryId, model);
         if (searchTextChanged)
         {
-            await rebuildSearchText.ExecuteAsync(categoryId);
+            try
+            {
+                await rebuildSearchText.ExecuteAsync(categoryId);
+            }
+            catch (Exception exception)
+            {
+                logger.LogError(exception, "Retry search rebuild for category {CategoryId}.", categoryId);
+            }
+        }
+    }
+
+    private async Task<bool> UpdateRowAsync(Guid categoryId, UpdateCategoryModel model)
+    {
+        var transaction = await transactionFactory.BeginAsync();
+        try
+        {
+            await transaction.LockCatalogAsync();
+
+            var current = await transaction.QuerySingleOrDefaultAsync<CurrentCategoryRow>(CurrentSql, new { id = categoryId })
+                ?? throw new CategoryNotFoundException(categoryId);
+
+            var errors = validator.Validate(model);
+            await ValidateSlugsAsync(transaction, errors, categoryId, model);
+            await ValidateParentAsync(transaction, errors, categoryId, model.ParentId);
+
+            if (errors.Count > 0)
+            {
+                throw new CategoryValidationException(errors);
+            }
+
+            var nameAz = model.NameAz.Trim();
+            var nameEn = model.NameEn.Trim();
+            var parentChanged = model.ParentId != current.ParentId;
+            var searchTextChanged = parentChanged || nameAz != current.NameAz || nameEn != current.NameEn;
+
+            // A moved category goes after its new siblings; an unmoved one keeps its position.
+            int? sortOrder = parentChanged
+                ? await transaction.QuerySingleOrDefaultAsync<int>(NextSortOrderSql, new { parentId = model.ParentId })
+                : null;
+
+            await transaction.ExecuteAsync(UpdateSql, new
+            {
+                id = categoryId,
+                parentId = model.ParentId,
+                sortOrder,
+                nameAz,
+                nameEn,
+                slugAz = model.SlugAz,
+                slugEn = model.SlugEn,
+                isActive = model.IsActive
+            });
+            await transaction.CommitAsync();
+            return searchTextChanged;
+        }
+        finally
+        {
+            try
+            {
+                await transaction.DisposeAsync();
+            }
+            catch (Exception exception)
+            {
+                logger.LogWarning(exception, "Could not dispose update transaction for category {CategoryId}.", categoryId);
+            }
         }
     }
 

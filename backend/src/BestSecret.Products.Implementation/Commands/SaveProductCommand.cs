@@ -120,6 +120,7 @@ internal sealed class SaveProductCommand(
         var externalRef = NullIfBlank(model.ExternalRef);
 
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         ExistingProductRow? existing = null;
         HashSet<Guid> existingVariantIds = [];
@@ -263,7 +264,7 @@ internal sealed class SaveProductCommand(
         {
             var variant = model.Variants[i];
             var isUpdate = variant.Id is { } variantId && existingVariantIds.Contains(variantId);
-            await transaction.ExecuteAsync(isUpdate ? UpdateVariantSql : InsertVariantSql, new
+            var affected = await transaction.ExecuteAsync(isUpdate ? UpdateVariantSql : InsertVariantSql, new
             {
                 id = variant.Id ?? Guid.CreateVersion7(),
                 productId,
@@ -278,6 +279,10 @@ internal sealed class SaveProductCommand(
                 inStock = variant.InStock,
                 isDefault = i == defaultIndex
             });
+            if (isUpdate && affected != 1)
+            {
+                throw new ProductValidationException(new Dictionary<string, string[]> { ["variants"] = ["Variant no longer exists."] });
+            }
         }
     }
 

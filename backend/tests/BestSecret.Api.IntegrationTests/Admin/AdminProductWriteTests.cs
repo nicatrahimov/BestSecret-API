@@ -212,4 +212,46 @@ public sealed class AdminProductWriteTests(BestSecretApiFactory factory) : IClas
         Assert.True(errors.TryGetProperty("slugAz", out _));
         Assert.False(errors.TryGetProperty("slugEn", out _));
     }
+
+    [Fact]
+    public async Task Cross_language_slug_has_one_winner()
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var a = Body("Alpha", isActive: false, slugAz: "shared-race", slugEn: "alpha-en");
+        var b = Body("Beta", isActive: false, slugAz: "beta-az", slugEn: "shared-race");
+        var results = await Task.WhenAll(client.PostAsJsonAsync(ProductsUrl, a, Ct), client.PostAsJsonAsync(ProductsUrl, b, Ct));
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.Created);
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.BadRequest);
+    }
+
+    [Fact]
+    public async Task Activation_cannot_publish_an_incomplete_draft()
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var (category, audience) = await LinksAsync("Race activation");
+        var id = await CreateAsync(client, Body("Ready", isActive: false, categoryIds: [category], audienceIds: [audience]));
+        var url = $"{ProductsUrl}/{id}";
+        var results = await Task.WhenAll(
+            client.PutAsJsonAsync(url, Body("Incomplete", isActive: false), Ct),
+            client.PatchAsJsonAsync($"{url}/flags", new { isActive = true }, Ct));
+        Assert.True(results[0].IsSuccessStatusCode);
+        Assert.True(results[1].StatusCode is HttpStatusCode.NoContent or HttpStatusCode.BadRequest);
+        var product = await client.GetFromJsonAsync<JsonElement>(url, Ct);
+        Assert.False(product.GetProperty("isActive").GetBoolean());
+    }
+
+    [Fact]
+    public async Task Concurrent_saves_cannot_resurrect_removed_variants()
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var id = await CreateAsync(client, Body("Ready", isActive: false, variants: [Variant(), Variant("100 ml")]));
+        var url = $"{ProductsUrl}/{id}";
+        var variants = (await client.GetFromJsonAsync<JsonElement>(url, Ct)).GetProperty("variants");
+        var results = await Task.WhenAll(variants.EnumerateArray().Select(v =>
+            client.PutAsJsonAsync(url, Body("Edit", isActive: false, variants: [Variant(id: v.GetProperty("id").GetGuid())]), Ct)));
+        Assert.Single(results, r => r.IsSuccessStatusCode);
+        Assert.Single(results, r => r.StatusCode == HttpStatusCode.BadRequest);
+        var product = await client.GetFromJsonAsync<JsonElement>(url, Ct);
+        Assert.Single(product.GetProperty("variants").EnumerateArray());
+    }
 }

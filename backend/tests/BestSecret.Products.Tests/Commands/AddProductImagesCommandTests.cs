@@ -1,3 +1,4 @@
+using BestSecret.Logging;
 using System.Collections.Immutable;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands;
@@ -21,7 +22,7 @@ public sealed class AddProductImagesCommandTests
         _transactionFactory.BeginAsync().Returns(_transaction);
         _transaction.QuerySingleOrDefaultAsync<Guid?>(Arg.Any<string>(), Arg.Any<object?>()).Returns(_productId);
         _transaction.QuerySingleOrDefaultAsync<int>(Arg.Any<string>(), Arg.Any<object?>()).Returns(2);
-        _command = new AddProductImagesCommand(_transactionFactory, _imageStore);
+        _command = new AddProductImagesCommand(_transactionFactory, _imageStore, Substitute.For<IBestSecretLogger>());
     }
 
     private ImmutableList<Stream> Files(int count) =>
@@ -74,6 +75,7 @@ public sealed class AddProductImagesCommandTests
         _imageStore.SaveAsync(files[1], Arg.Any<string>()).Returns(new StoredImageModel("products/p/b", 10, 10));
         _transaction.ExecuteAsync(Arg.Is<string>(s => s.StartsWith("INSERT INTO product_images")), Arg.Any<object?>())
             .ThrowsAsync(new InvalidOperationException("db down"));
+        _imageStore.DeleteAsync("products/p/a").ThrowsAsync(new IOException());
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => _command.ExecuteAsync(_productId, files));
 
@@ -90,5 +92,14 @@ public sealed class AddProductImagesCommandTests
 
         Assert.Equal(_productId, exception.ProductId);
         await _imageStore.DidNotReceive().SaveAsync(Arg.Any<Stream>(), Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task Ambiguous_commit_keeps_files()
+    {
+        _imageStore.SaveAsync(Arg.Any<Stream>(), Arg.Any<string>()).Returns(new StoredImageModel("products/key", 5, 6));
+        _transaction.CommitAsync().Returns(Task.FromException(new IOException()));
+        await Assert.ThrowsAsync<IOException>(() => _command.ExecuteAsync(_productId, Files(1)));
+        await _imageStore.DidNotReceive().DeleteAsync(Arg.Any<string>());
     }
 }

@@ -14,7 +14,7 @@ internal sealed class SetAdminPasswordCommand(
 {
     private const string UpdateSql = """
         UPDATE admin_users
-        SET password_hash = @passwordHash, password_changed_at = @changedAt
+        SET password_hash = @passwordHash, password_changed_at = GREATEST(@changedAt, password_changed_at + interval '1 microsecond')
         WHERE id = @adminId
         """;
 

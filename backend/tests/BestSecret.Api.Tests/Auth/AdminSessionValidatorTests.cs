@@ -22,7 +22,7 @@ public sealed class AdminSessionValidatorTests
     {
         _query.QueryAsync(_adminId).Returns((AdminSessionModel?)null);
 
-        Assert.False(await _validator.IsValidAsync(_adminId, new DateTimeOffset(PasswordChangedAt)));
+        Assert.False(await _validator.IsValidAsync(_adminId, PasswordChangedAt.Ticks));
     }
 
     [Fact]
@@ -31,24 +31,24 @@ public sealed class AdminSessionValidatorTests
         AdminExists();
         var issuedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 9, 59, 59, DateTimeKind.Utc));
 
-        Assert.False(await _validator.IsValidAsync(_adminId, issuedAt));
+        Assert.False(await _validator.IsValidAsync(_adminId, issuedAt.Ticks));
     }
 
     [Fact]
-    public async Task Token_issued_in_the_same_second_is_valid()
+    public async Task Different_version_in_same_second_is_invalid()
     {
         AdminExists();
         var issuedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 10, 0, 0, DateTimeKind.Utc));
 
-        Assert.True(await _validator.IsValidAsync(_adminId, issuedAt));
+        Assert.False(await _validator.IsValidAsync(_adminId, issuedAt.Ticks));
     }
 
     [Fact]
-    public async Task Token_issued_later_is_valid()
+    public async Task Exact_version_is_valid()
     {
         AdminExists();
-        var issuedAt = new DateTimeOffset(new DateTime(2026, 12, 20, 10, 5, 0, DateTimeKind.Utc));
+        var issuedAt = new DateTimeOffset(PasswordChangedAt);
 
-        Assert.True(await _validator.IsValidAsync(_adminId, issuedAt));
+        Assert.True(await _validator.IsValidAsync(_adminId, issuedAt.Ticks));
     }
 }

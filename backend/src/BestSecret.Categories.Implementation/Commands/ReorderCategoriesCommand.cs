@@ -27,6 +27,7 @@ internal sealed class ReorderCategoriesCommand(IBestSecretTransactionFactory tra
         ArgumentNullException.ThrowIfNull(orderedIds);
 
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         var siblings = await transaction.QueryAsync<Guid>(SiblingsSql, new { parentId });
         if (orderedIds.Count != siblings.Count || !orderedIds.ToHashSet().SetEquals(siblings))

@@ -86,4 +86,14 @@ public sealed class RebuildProductsSearchTextCommandTests
         Assert.Equal(0, count);
         await _transactionFactory.DidNotReceive().BeginAsync();
     }
+
+    [Fact]
+    public async Task Locks_before_reading_search_inputs()
+    {
+        Products();
+        Categories();
+        Variants();
+        await _command.ExecuteAsync([_first]);
+        Assert.Equal(nameof(IBestSecretTransaction.LockCatalogAsync), _transaction.ReceivedCalls().First().GetMethodInfo().Name);
+    }
 }

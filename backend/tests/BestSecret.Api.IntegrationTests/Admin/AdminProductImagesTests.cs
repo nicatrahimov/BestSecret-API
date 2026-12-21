@@ -274,4 +274,18 @@ public sealed class AdminProductImagesTests(BestSecretApiFactory factory) : ICla
         Assert.Empty(FilesOnDisk(productId));
         Assert.False(Directory.Exists(Path.Combine(factory.ImagesPath, "products", productId.ToString())));
     }
+
+    [Fact]
+    public async Task Concurrent_uploads_allocate_distinct_positions()
+    {
+        using var client = await factory.CreateAdminClientAsync();
+        var id = await NewProductAsync("Concurrent uploads");
+        await Task.WhenAll(UploadAsync(client, id, ("a.png", Png(64, 64))), UploadAsync(client, id, ("b.png", Png(80, 80))));
+        await using var connection = new Npgsql.NpgsqlConnection(factory.ConnectionString);
+        await connection.OpenAsync(Ct);
+        await using var command = new Npgsql.NpgsqlCommand(
+            "SELECT count(DISTINCT sort_order) FROM product_images WHERE product_id = @id", connection);
+        command.Parameters.AddWithValue("id", id);
+        Assert.Equal(2L, await command.ExecuteScalarAsync(Ct));
+    }
 }

@@ -20,12 +20,13 @@ public sealed class AuthenticateAdminCommandTests
     public AuthenticateAdminCommandTests()
     {
         _transactionFactory.BeginAsync().Returns(_transaction);
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(1);
         _command = new AuthenticateAdminCommand(_transactionFactory, _hasher);
     }
 
     private void Existing(string username = "admin") =>
         _transaction.QuerySingleOrDefaultAsync<AdminCredentialRow>(Arg.Any<string>(), Arg.Any<object?>())
-            .Returns(new AdminCredentialRow(AdminId, username, "stored-hash", Created, null));
+            .Returns(new AdminCredentialRow(AdminId, username, "stored-hash", Created, null, Created));
 
     private bool Updated() =>
         _transaction.ReceivedCalls().Any(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.ExecuteAsync));
@@ -81,5 +82,15 @@ public sealed class AuthenticateAdminCommandTests
         var call = _transaction.ReceivedCalls().Single(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.QuerySingleOrDefaultAsync));
         Assert.Contains("lower(username) = lower(@username)", (string)call.GetArguments()[0]!);
         Assert.Equal("ADMIN", JsonSerializer.SerializeToElement(call.GetArguments()[1]).GetProperty("username").GetString());
+    }
+
+    [Fact]
+    public async Task Concurrent_reset_rejects_verified_snapshot()
+    {
+        Existing();
+        _hasher.Verify("stored-hash", "right-password").Returns(true);
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(0);
+        Assert.Null(await _command.ExecuteAsync("admin", "right-password"));
+        await _transaction.DidNotReceive().CommitAsync();
     }
 }
