@@ -16,6 +16,12 @@ public static class DependencyInjection
         services.AddTransient<IUpdateStoreSettingsCommand, UpdateStoreSettingsCommand>();
         services.AddTransient<IStoreSettingsValidator, StoreSettingsValidator>();
 
+        services.AddTransient<IGetAdminBannerQuery, GetAdminBannerQuery>();
+        services.AddTransient<IGetAdminBannersQuery, GetAdminBannersQuery>();
+        services.AddTransient<ISaveBannerCommand, SaveBannerCommand>();
+        services.AddTransient<IDeleteBannerCommand, DeleteBannerCommand>();
+        services.AddTransient<ISetBannerImageCommand, SetBannerImageCommand>();
+        services.AddTransient<IBannerValidator, BannerValidator>();
         return services;
     }
 }

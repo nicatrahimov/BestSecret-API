@@ -16,8 +16,9 @@ deploy/docker-compose.dev.yml   local Postgres 18
 global.json                    pins the .NET SDK
 backend/
   BestSecret.slnx  Directory.Build.props  Directory.Packages.props  .editorconfig
-  src/    BestSecret.Api, BestSecret.<Feature>(+ .Implementation), Configuration, Logging, Sql, Common (+ .Implementation)
+  src/    BestSecret.Api, BestSecret.<Feature>(+ .Implementation), Admins (+ .Implementation), Storage (+ .Implementation), Configuration, Logging, Sql, Common (+ .Implementation)
   tests/  BestSecret.Api.IntegrationTests (WebApplicationFactory + Testcontainers Postgres)
+          BestSecret.Admins.Tests, BestSecret.Storage.Tests, BestSecret.Settings.Tests, BestSecret.Audiences.Tests,
           BestSecret.Common.Tests, BestSecret.Products.Tests, BestSecret.Categories.Tests, BestSecret.Api.Tests (unit tests, NSubstitute, no Docker)
 docs/superpowers/   spec, roadmap, plans
 ```
@@ -33,6 +34,8 @@ dotnet test backend/BestSecret.slnx                      # all tests; the integr
 dotnet test --project backend/tests/BestSecret.Products.Tests   # one unit-test project, no Docker (Common, Categories, Products, Api)
 dotnet test backend/BestSecret.slnx --filter-class "*ClassName"   # one class; `--filter` does not work (MTP runner)
 ```
+
+Set `JWT__SIGNINGKEY` (at least 32 UTF-8 bytes), `ADMIN__USERNAME` and `ADMIN__PASSWORD` for first-admin seeding, and `STORAGE__IMAGESPATH` for image storage. The Development login is `admin` / `admin-dev-password`.
 
 ## Rules
 

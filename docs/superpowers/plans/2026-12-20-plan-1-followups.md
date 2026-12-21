@@ -106,3 +106,7 @@ Each ruling gives the decision, then the reason, then the cost if it turns out w
 - A dev seed that crashes partway is recovered with `docker compose -f deploy/docker-compose.dev.yml down -v`.
 - Duplicate nameAz/nameEn validation messages.
 - A filtered `dotnet test` exits with code 8 when another test project matches no tests.
+
+## Plan 5 deployment
+
+Configure forwarded headers from the trusted Caddy proxy before rate limiting and authentication. Verify login limits use the client IP and generated URLs use the public HTTPS scheme.
