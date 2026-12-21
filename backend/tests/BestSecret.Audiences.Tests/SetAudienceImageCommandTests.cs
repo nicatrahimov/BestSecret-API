@@ -2,6 +2,7 @@ using System.Text.Json;
 using BestSecret.Audiences.Exceptions;
 using BestSecret.Audiences.Implementation.Commands;
 using BestSecret.Audiences.Implementation.Commands.Rows;
+using BestSecret.Logging;
 using BestSecret.Sql.Transactions;
 using BestSecret.Storage;
 using NSubstitute;
@@ -14,6 +15,7 @@ public sealed class SetAudienceImageCommandTests
     private readonly IBestSecretTransactionFactory _transactionFactory = Substitute.For<IBestSecretTransactionFactory>();
     private readonly IBestSecretTransaction _transaction = Substitute.For<IBestSecretTransaction>();
     private readonly IImageStore _imageStore = Substitute.For<IImageStore>();
+    private readonly IBestSecretLogger _logger = Substitute.For<IBestSecretLogger>();
     private readonly MemoryStream _file = new([1, 2, 3]);
     private readonly SetAudienceImageCommand _command;
 
@@ -23,7 +25,7 @@ public sealed class SetAudienceImageCommandTests
         _transaction.QuerySingleOrDefaultAsync<ImageKeyRow>(Arg.Any<string>(), Arg.Any<object?>()).Returns(new ImageKeyRow("audiences/old/img"));
         _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(1);
         _imageStore.SaveAsync(_file, $"audiences/{_id}").Returns(new StoredImageModel("audiences/new/img", 100, 100));
-        _command = new SetAudienceImageCommand(_transactionFactory, _imageStore);
+        _command = new SetAudienceImageCommand(_transactionFactory, _imageStore, _logger);
     }
 
     [Fact]
@@ -59,6 +61,7 @@ public sealed class SetAudienceImageCommandTests
         Received.InOrder(() =>
         {
             _transaction.CommitAsync();
+            _ = _transaction.DisposeAsync().AsTask();
             _imageStore.DeleteAsync("audiences/old/img");
         });
         await _imageStore.DidNotReceive().DeleteAsync("audiences/new/img");
@@ -105,5 +108,61 @@ public sealed class SetAudienceImageCommandTests
 
         await _transaction.DidNotReceive().ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>());
         await _imageStore.DidNotReceive().DeleteAsync(Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task A_commit_that_takes_effect_then_throws_keeps_both_images_and_rethrows()
+    {
+        var publicKey = "audiences/old/img";
+        string? pendingKey = null;
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(call =>
+        {
+            pendingKey = JsonSerializer.SerializeToElement(call[1]).GetProperty("imageKey").GetString();
+            return Task.FromResult(1);
+        });
+        var commitError = new IOException("Commit acknowledgement was lost.");
+        _transaction.CommitAsync().Returns(_ =>
+        {
+            publicKey = pendingKey;
+            return Task.FromException(commitError);
+        });
+
+        var error = await Assert.ThrowsAsync<IOException>(() => _command.ExecuteAsync(_id, _file));
+
+        Assert.Same(commitError, error);
+        Assert.Equal("audiences/new/img", publicKey);
+        _logger.Received(1).LogError(commitError,
+            Arg.Is<string>(message => message.Contains("{PreviousImageKey}") && message.Contains("{NewImageKey}")),
+            _id, "audiences/old/img", "audiences/new/img");
+        await _imageStore.DidNotReceive().DeleteAsync(Arg.Any<string>());
+    }
+
+    [Fact]
+    public async Task An_old_file_delete_failure_still_returns_the_committed_key()
+    {
+        var cleanupError = new IOException("Storage unavailable.");
+        _imageStore.DeleteAsync("audiences/old/img").Returns(Task.FromException(cleanupError));
+
+        var key = await _command.ExecuteAsync(_id, _file);
+
+        Assert.Equal("audiences/new/img", key);
+        await _transaction.Received(1).CommitAsync();
+        await _imageStore.DidNotReceive().DeleteAsync(key);
+        _logger.Received(1).LogWarning(cleanupError, Arg.Is<string>(message => message.Contains("{ImageKey}")), _id, "audiences/old/img");
+    }
+
+    [Fact]
+    public async Task A_cleanup_failure_preserves_the_original_update_error()
+    {
+        var updateError = new InvalidOperationException("Update failed.");
+        _transaction.ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>()).Returns(Task.FromException<int>(updateError));
+        var cleanupError = new IOException("Storage unavailable.");
+        _imageStore.DeleteAsync("audiences/new/img").Returns(Task.FromException(cleanupError));
+
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => _command.ExecuteAsync(_id, _file));
+
+        Assert.Same(updateError, error);
+        _logger.Received(1).LogWarning(cleanupError, Arg.Is<string>(message => message.Contains("{ImageKey}")), _id, "audiences/new/img");
+        await _transaction.DidNotReceive().CommitAsync();
     }
 }
