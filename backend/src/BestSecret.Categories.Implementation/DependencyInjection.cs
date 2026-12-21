@@ -13,9 +13,18 @@ public static class DependencyInjection
     public static IServiceCollection AddBestSecretCategories(this IServiceCollection services)
     {
         services.AddTransient<ICreateCategoryCommand, CreateCategoryCommand>();
+        services.AddTransient<IUpdateCategoryCommand, UpdateCategoryCommand>();
+        services.AddTransient<IDeleteCategoryCommand, DeleteCategoryCommand>();
+        services.AddTransient<IReorderCategoriesCommand, ReorderCategoriesCommand>();
+        services.AddTransient<ISetCategoryImageCommand, SetCategoryImageCommand>();
         services.AddTransient<IGetActiveCategoryTreeQuery, GetActiveCategoryTreeQuery>();
+        services.AddTransient<IGetAdminCategoryTreeQuery, GetAdminCategoryTreeQuery>();
+        services.AddTransient<IGetAdminCategoryQuery, GetAdminCategoryQuery>();
         services.AddSingleton<ICreateCategoryValidator, CreateCategoryValidator>();
+        services.AddSingleton<IUpdateCategoryValidator, UpdateCategoryValidator>();
+        services.AddSingleton<ITreeAssembler, TreeAssembler>();
         services.AddSingleton<ICategoryTreeBuilder, CategoryTreeBuilder>();
+        services.AddSingleton<IAdminCategoryTreeBuilder, AdminCategoryTreeBuilder>();
 
         return services;
     }

@@ -2,6 +2,7 @@ using BestSecret.Common.Text;
 using BestSecret.Products.Commands;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands.Rows;
+using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Validators;
 using BestSecret.Products.Models;
 using BestSecret.Sql.Transactions;
@@ -12,7 +13,7 @@ internal sealed class SaveProductCommand(
     IBestSecretTransactionFactory transactionFactory,
     ISaveProductValidator validator,
     ISlugGenerator slugGenerator,
-    ISearchTextBuilder searchTextBuilder) : ISaveProductCommand
+    IProductSearchTextComposer searchTextComposer) : ISaveProductCommand
 {
     private const string ExistingProductSql = """
         SELECT p.slug_az AS "SlugAz", p.slug_en AS "SlugEn"
@@ -119,6 +120,7 @@ internal sealed class SaveProductCommand(
         var externalRef = NullIfBlank(model.ExternalRef);
 
         await using var transaction = await transactionFactory.BeginAsync();
+        await transaction.LockCatalogAsync();
 
         ExistingProductRow? existing = null;
         HashSet<Guid> existingVariantIds = [];
@@ -198,14 +200,12 @@ internal sealed class SaveProductCommand(
             ? explicitSlugEn ?? slugGenerator.MakeUnique(baseEn, baseEn == baseAz ? takenSlugs : new HashSet<string>(takenSlugs) { slugAz })
             : explicitSlugEn ?? existing.SlugEn;
 
-        var searchText = searchTextBuilder.Build(
-            [
-                brand,
-                nameAz,
-                nameEn,
-                .. variantList.SelectMany(v => new[] { v.Volume, v.ColorAz, v.ColorEn, v.ColorCode }),
-                .. categories.SelectMany(c => new[] { c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn })
-            ]);
+        var searchText = searchTextComposer.Compose(new ProductSearchTextParts(
+            brand,
+            nameAz,
+            nameEn,
+            [.. variantList.Select(v => new SearchVariantPart(v.Volume, v.ColorAz, v.ColorEn, v.ColorCode))],
+            [.. categories.Select(c => new SearchCategoryPart(c.NameAz, c.NameEn, c.ParentNameAz, c.ParentNameEn))]));
 
         var productParameters = new
         {
@@ -264,7 +264,7 @@ internal sealed class SaveProductCommand(
         {
             var variant = model.Variants[i];
             var isUpdate = variant.Id is { } variantId && existingVariantIds.Contains(variantId);
-            await transaction.ExecuteAsync(isUpdate ? UpdateVariantSql : InsertVariantSql, new
+            var affected = await transaction.ExecuteAsync(isUpdate ? UpdateVariantSql : InsertVariantSql, new
             {
                 id = variant.Id ?? Guid.CreateVersion7(),
                 productId,
@@ -279,6 +279,10 @@ internal sealed class SaveProductCommand(
                 inStock = variant.InStock,
                 isDefault = i == defaultIndex
             });
+            if (isUpdate && affected != 1)
+            {
+                throw new ProductValidationException(new Dictionary<string, string[]> { ["variants"] = ["Variant no longer exists."] });
+            }
         }
     }
 

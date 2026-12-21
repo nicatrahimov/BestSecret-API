@@ -4,7 +4,7 @@ using BestSecret.Products.Models;
 
 namespace BestSecret.Products.Implementation.Builders;
 
-internal sealed class CatalogSqlBuilder(ISearchTextBuilder searchTextBuilder) : ICatalogSqlBuilder
+internal sealed class CatalogSqlBuilder(ISearchTextBuilder searchTextBuilder, ILikePatternEscaper likePatternEscaper) : ICatalogSqlBuilder
 {
     private const string AudienceFilter = """
          AND EXISTS (SELECT 1 FROM product_audiences pa
@@ -55,7 +55,7 @@ internal sealed class CatalogSqlBuilder(ISearchTextBuilder searchTextBuilder) : 
         {
             // The parameter name is generated from the index; the token itself only ever travels as a value.
             where.Append(" AND p.search_text LIKE '%' || @t").Append(i).Append(" || '%'");
-            parameters[$"t{i}"] = EscapeLike(tokens[i]);
+            parameters[$"t{i}"] = likePatternEscaper.Escape(tokens[i]);
         }
 
         if (filter.OnSale) where.Append(OnSaleFilter);
@@ -79,7 +79,4 @@ internal sealed class CatalogSqlBuilder(ISearchTextBuilder searchTextBuilder) : 
             _ => RecommendedOrder
         };
     }
-
-    private string EscapeLike(string token) =>
-        token.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
 }

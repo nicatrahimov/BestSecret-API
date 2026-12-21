@@ -11,5 +11,7 @@ public interface IBestSecretTransaction : IAsyncDisposable
 
     Task<int> ExecuteAsync(string sql, object? p = null);
 
+    Task LockCatalogAsync();
+
     Task CommitAsync();
 }

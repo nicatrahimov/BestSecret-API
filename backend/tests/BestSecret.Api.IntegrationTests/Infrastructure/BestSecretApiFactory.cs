@@ -1,3 +1,5 @@
+using System.Net;
+using System.Net.Http.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -10,11 +12,14 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
     : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private readonly string _databaseName = $"t_{Guid.NewGuid():N}";
+    private readonly string _imagesPath = Path.Combine(Path.GetTempPath(), $"bestsecret-images-{Guid.NewGuid():N}");
 
     private readonly SemaphoreSlim _seedLock = new(1, 1);
     private bool _seeded;
 
     public string ConnectionString { get; private set; } = string.Empty;
+
+    public string ImagesPath => _imagesPath;
 
     public async ValueTask InitializeAsync()
     {
@@ -53,6 +58,19 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
         }
     }
 
+    /// <summary>A client on https (so the Secure cookie is kept) that is already signed in as the seeded admin.</summary>
+    public async Task<HttpClient> CreateAdminClientAsync()
+    {
+        var client = CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+        var response = await client.PostAsJsonAsync(
+            "api/v1/admin/auth/login",
+            new { username = "admin", password = "admin-test-password" },
+            TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        return client;
+    }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -60,13 +78,23 @@ public sealed class BestSecretApiFactory(PostgresContainerFixture postgres)
         builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
         [
             new("Database:ConnectionString", ConnectionString),
-            new("Site:BaseUrl", "https://bestsecret.test")
+            new("Site:BaseUrl", "https://bestsecret.test"),
+            new("Admin:Username", "admin"),
+            new("Admin:Password", "admin-test-password"),
+            new("Admin:LoginAttemptsPerMinute", "1000"),
+            new("Jwt:SigningKey", "test-signing-key-0123456789-abcdefghijklmnopqrstuvwxyz-ABCDEFGHI"),
+            new("Storage:ImagesPath", _imagesPath)
         ]));
     }
 
     async ValueTask IAsyncDisposable.DisposeAsync()
     {
         _seedLock.Dispose();
+        if (Directory.Exists(_imagesPath))
+        {
+            Directory.Delete(_imagesPath, true);
+        }
+
         await base.DisposeAsync();
     }
 }

@@ -15,7 +15,7 @@ public sealed record ValidateCartRequest : IValidatableObject
     {
         if (Lines is not null && Lines.Contains(null!))
         {
-            yield return new ValidationResult("Cart lines must not be null.", [nameof(Lines)]);
+            yield return new ValidationResult("Cart lines must not be null.", ["lines"]);
         }
     }
 

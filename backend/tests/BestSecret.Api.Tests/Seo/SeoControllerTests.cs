@@ -33,7 +33,8 @@ public sealed class SeoControllerTests
 
     private void UseBaseUrl(string baseUrl) =>
         _configuration.Global.Returns(
-            new GlobalConfiguration(new DatabaseConfiguration(""), new SiteConfiguration(new Uri(baseUrl)), new ApiConfiguration(false)));
+            new GlobalConfiguration(new DatabaseConfiguration(""), new SiteConfiguration(new Uri(baseUrl)), new ApiConfiguration(false),
+                new JwtConfiguration(""), new AdminConfiguration(null, null, 5), new StorageConfiguration("")));
 
     [Theory]
     [InlineData("https://bestsecret.test")]

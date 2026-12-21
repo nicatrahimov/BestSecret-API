@@ -31,6 +31,10 @@ internal sealed class BestSecretTransaction(NpgsqlConnection connection, NpgsqlT
         return connection.ExecuteAsync(sql, p, transaction);
     }
 
+    // Acquire before any catalog reads or row locks. Read committed gives the next statement
+    // a fresh snapshot after waiting. Commit releases this lock before any follow-up rebuild.
+    public Task LockCatalogAsync() => ExecuteAsync("SELECT pg_advisory_xact_lock(728201, 1)");
+
     public Task CommitAsync() => transaction.CommitAsync();
 
     public async ValueTask DisposeAsync()

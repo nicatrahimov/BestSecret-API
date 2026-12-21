@@ -25,8 +25,8 @@ public sealed class CreateCategoryCommandTests
             _transactionFactory, new CreateCategoryValidator(), new SlugGenerator(new SearchTextBuilder()));
     }
 
-    private CreateCategoryModel Model(Guid? parentId = null, string nameAz = "Ətir", string nameEn = "Perfume") =>
-        new(parentId, nameAz, nameEn, 4, true);
+    private CreateCategoryModel Model(Guid? parentId = null, string nameAz = "Ətir", string nameEn = "Perfume", int? sortOrder = 4) =>
+        new(parentId, nameAz, nameEn, sortOrder, true);
 
     private void TakeSlugs(params SlugRow[] rows) =>
         _transaction.QueryAsync<SlugRow>(Arg.Any<string>(), Arg.Any<object?>()).Returns(rows.ToImmutableList());
@@ -164,6 +164,60 @@ public sealed class CreateCategoryCommandTests
         var inserted = InsertedParameters();
         Assert.Equal("parfum", inserted.GetProperty("slugAz").GetString());
         Assert.Equal("parfum", inserted.GetProperty("slugEn").GetString());
+    }
+
+    [Fact]
+    public async Task Explicit_sort_order_is_used_without_looking_up_siblings()
+    {
+        await _command.ExecuteAsync(Model(sortOrder: 9));
+
+        Assert.Equal(9, InsertedParameters().GetProperty("sortOrder").GetInt32());
+        await _transaction.DidNotReceive().QuerySingleOrDefaultAsync<int>(Arg.Any<string>(), Arg.Any<object?>());
+    }
+
+    [Fact]
+    public async Task Null_sort_order_appends_after_the_last_sibling_of_the_parent()
+    {
+        var parentId = Guid.CreateVersion7();
+        _transaction.QuerySingleOrDefaultAsync<ParentRow>(Arg.Any<string>(), Arg.Any<object?>()).Returns(new ParentRow(null));
+        _transaction.QuerySingleOrDefaultAsync<int>(Arg.Any<string>(), Arg.Any<object?>()).Returns(5);
+
+        await _command.ExecuteAsync(Model(parentId, sortOrder: null));
+
+        Assert.Equal(5, InsertedParameters().GetProperty("sortOrder").GetInt32());
+        var call = _transaction.ReceivedCalls().Single(c => c.GetMethodInfo().Name == nameof(IBestSecretTransaction.QuerySingleOrDefaultAsync)
+            && c.GetMethodInfo().GetGenericArguments()[0] == typeof(int));
+        Assert.Equal(parentId, JsonSerializer.SerializeToElement(call.GetArguments()[1]).GetProperty("parentId").GetGuid());
+    }
+
+    [Fact]
+    public async Task Duplicate_azerbaijani_name_gets_a_numbered_slug()
+    {
+        TakeSlugs(new SlugRow("etirler", "perfumes"));
+
+        await _command.ExecuteAsync(Model(nameAz: "Ətirlər", nameEn: "Fragrances"));
+
+        var inserted = InsertedParameters();
+        Assert.Equal("etirler-2", inserted.GetProperty("slugAz").GetString());
+        Assert.Equal("fragrances", inserted.GetProperty("slugEn").GetString());
+    }
+
+    [Fact]
+    public async Task Name_over_100_characters_is_rejected_without_writing()
+    {
+        var exception = await Assert.ThrowsAsync<CategoryValidationException>(
+            () => _command.ExecuteAsync(Model(nameAz: new string('x', 101))));
+
+        Assert.Equal(["Name must be at most 100 characters."], exception.Errors["nameAz"]);
+        await _transaction.DidNotReceive().ExecuteAsync(Arg.Any<string>(), Arg.Any<object?>());
+    }
+
+    [Fact]
+    public async Task Name_of_exactly_100_characters_is_accepted()
+    {
+        await _command.ExecuteAsync(Model(nameAz: new string('x', 100)));
+
+        await _transaction.Received(1).CommitAsync();
     }
 
     [Fact]

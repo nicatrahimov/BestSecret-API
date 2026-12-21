@@ -9,7 +9,7 @@ public sealed class CatalogSqlBuilderTests
     private const string RecommendedOrder =
         "s.in_stock DESC, p.is_featured DESC, p.is_best_seller DESC, p.is_new DESC, p.sort_order, lower(p.brand), p.name_az";
 
-    private readonly CatalogSqlBuilder _builder = new(new SearchTextBuilder());
+    private readonly CatalogSqlBuilder _builder = new(new SearchTextBuilder(), new LikePatternEscaper());
 
     private CatalogFilterModel Filter(
         string? audience = null, string? category = null, string? query = null,

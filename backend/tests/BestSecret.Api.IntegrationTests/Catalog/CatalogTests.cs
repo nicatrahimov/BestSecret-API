@@ -30,7 +30,10 @@ public sealed class CatalogTests(BestSecretApiFactory factory) : IClassFixture<B
         var edp = await CreateCategoryAsync(perfumes, "Parfum suyu", "Eau de Parfum");
         var makeup = await catalog.CategoryAsync("Makeup");
 
-        await catalog.ProductAsync("Dior", "Sauvage", perfumes, "men", price: 100);
+        // Default variant at 100 plus a second variant at 50 that alone is on sale (40).
+        await catalog.ProductAsync(
+            "Dior", "Sauvage", perfumes, "men", price: 100,
+            extraVariants: new SaveVariantModel(null, "50 ml", null, null, null, null, 50m, 40m, true, false));
         await catalog.ProductAsync("Chanel", "Coco", edp, "women", price: 200, sale: 150);
         await catalog.ProductAsync("Gucci", "Bloom", edp, "women", price: 80, inStock: false);
         await catalog.ProductAsync("MAC", "Ruby", makeup, "women", price: 50, sale: 25);
@@ -109,8 +112,8 @@ public sealed class CatalogTests(BestSecretApiFactory factory) : IClassFixture<B
     {
         var page = await GetAsync("?onSale=true");
 
-        Assert.Equal(["Chanel", "MAC"], Brands(page).Order().ToList());
-        Assert.Equal(2, page.GetProperty("totalCount").GetInt32());
+        Assert.Equal(["Chanel", "Dior", "MAC"], Brands(page).Order().ToList());
+        Assert.Equal(3, page.GetProperty("totalCount").GetInt32());
     }
 
     [Fact]
@@ -141,6 +144,34 @@ public sealed class CatalogTests(BestSecretApiFactory factory) : IClassFixture<B
         Assert.Equal("Chanel", items[1].GetProperty("brand").GetString());
     }
 
+    // Dior Sauvage: default variant 100, second variant 50 on sale at 40; the default variant is not on sale.
+    [Fact]
+    public async Task PriceAsc_uses_default_variant_price()
+    {
+        var page = await GetAsync("?sort=priceAsc");
+
+        Assert.Equal(["MAC", "Kidsbrand", "Gucci", "Dior", "Chanel"], Brands(page));
+    }
+
+    [Fact]
+    public async Task OnSale_matches_when_any_variant_is_on_sale()
+    {
+        var page = await GetAsync("?onSale=true");
+
+        var dior = page.GetProperty("items").EnumerateArray().Single(i => i.GetProperty("brand").GetString() == "Dior");
+        Assert.Equal(JsonValueKind.Null, dior.GetProperty("defaultVariant").GetProperty("salePrice").ValueKind);
+    }
+
+    [Fact]
+    public async Task Max_discount_comes_from_any_variant()
+    {
+        var page = await GetAsync("?sort=discount");
+
+        var items = page.GetProperty("items").EnumerateArray().ToList();
+        var dior = items.Single(i => i.GetProperty("brand").GetString() == "Dior");
+        Assert.Equal(20, dior.GetProperty("maxDiscountPercent").GetInt32());
+        Assert.Equal(["MAC", "Chanel", "Dior"], items.Take(3).Select(i => i.GetProperty("brand").GetString()));
+    }
     [Fact]
     public async Task Out_of_stock_products_come_last_in_recommended()
     {

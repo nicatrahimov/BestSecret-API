@@ -4,7 +4,7 @@ using BestSecret.Products.Models;
 namespace BestSecret.Products.Implementation.Validators;
 
 /// <summary>The checks that need no database. Keys are camelCase paths of the model.</summary>
-internal sealed partial class SaveProductValidator : ISaveProductValidator
+internal sealed partial class SaveProductValidator(IActiveProductRules activeProductRules) : ISaveProductValidator
 {
     public const int MaxBrandLength = 100;
     public const int MaxNameLength = 200;
@@ -45,24 +45,11 @@ internal sealed partial class SaveProductValidator : ISaveProductValidator
 
         if (model.IsActive)
         {
-            if (nameAz.Length == 0)
+            var violations = activeProductRules.Check(
+                nameAz, nameEn, model.CategoryIds?.Count ?? 0, model.AudienceIds?.Count ?? 0);
+            foreach (var violation in violations)
             {
-                Add(errors, "nameAz", "An active product needs both names.");
-            }
-
-            if (nameEn.Length == 0)
-            {
-                Add(errors, "nameEn", "An active product needs both names.");
-            }
-
-            if (model.CategoryIds is not { Count: > 0 })
-            {
-                Add(errors, "categoryIds", "An active product needs at least one category.");
-            }
-
-            if (model.AudienceIds is not { Count: > 0 })
-            {
-                Add(errors, "audienceIds", "An active product needs at least one audience.");
+                Add(errors, violation.Key, violation.Message);
             }
         }
 
