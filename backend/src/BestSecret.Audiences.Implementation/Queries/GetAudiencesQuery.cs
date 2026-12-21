@@ -7,7 +7,7 @@ namespace BestSecret.Audiences.Implementation.Queries;
 
 internal sealed class GetAudiencesQuery(IBestSecretQuery<AudienceModel> query) : IGetAudiencesQuery
 {
-    private const string Sql = """
+    internal const string SelectSql = """
         SELECT a.id AS "Id",
                a.code AS "Code",
                a.name_az AS "NameAz",
@@ -22,8 +22,9 @@ internal sealed class GetAudiencesQuery(IBestSecretQuery<AudienceModel> query) :
                 JOIN products p ON p.id = pa.product_id
                 WHERE pa.audience_id = a.id AND p.is_active)::int AS "ProductCount"
         FROM audiences a
-        ORDER BY a.sort_order
         """;
+
+    private const string Sql = SelectSql + "\nORDER BY a.sort_order";
 
     public Task<ImmutableList<AudienceModel>> QueryAsync() => query.QueryAsync(Sql);
 }
