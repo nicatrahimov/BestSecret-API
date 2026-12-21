@@ -1,5 +1,7 @@
 using BestSecret.Api.Features.Admin.Categories.Requests;
 using BestSecret.Api.Features.Admin.Categories.Responses;
+using BestSecret.Api.Features.Admin.Shared;
+using BestSecret.Api.Features.Admin.Shared.Filters;
 using BestSecret.Api.Features.Admin.Shared.Requests;
 using BestSecret.Categories.Commands;
 using BestSecret.Categories.Queries;
@@ -63,8 +65,9 @@ public sealed class AdminCategoriesController(
     }
 
     [HttpPost("api/v1/admin/categories/{id:guid}/image")]
-    [RequestSizeLimit(11_000_000)]
-    [RequestFormLimits(MultipartBodyLengthLimit = 11_000_000)]
+    [ImageErrorKey("file")]
+    [RequestSizeLimit(UploadLimits.SingleFileRequestBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = UploadLimits.SingleFileRequestBytes)]
     public async Task<IActionResult> SetImage(Guid id, [FromForm] UploadImageRequest request)
     {
         await using var stream = request.OpenStream();

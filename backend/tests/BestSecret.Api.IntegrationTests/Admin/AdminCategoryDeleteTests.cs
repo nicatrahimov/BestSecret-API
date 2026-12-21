@@ -78,6 +78,7 @@ public sealed class AdminCategoryDeleteTests(BestSecretApiFactory factory) : ICl
     private async Task<JsonElement> RejectedErrorsAsync(HttpResponseMessage response)
     {
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
 
         return (await response.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("errors");
     }
@@ -319,7 +320,7 @@ public sealed class AdminCategoryDeleteTests(BestSecretApiFactory factory) : ICl
 
         var errors = await RejectedErrorsAsync(await UploadAsync(client, category, "not an image"u8.ToArray()));
 
-        Assert.True(errors.TryGetProperty("files", out _));
+        Assert.Equal(["file"], errors.EnumerateObject().Select(error => error.Name));
         Assert.Empty(FilesOnDisk(category));
         Assert.Equal(JsonValueKind.Null, (await AdminCategoryAsync(client, category)).GetProperty("imageKey").ValueKind);
     }
@@ -334,5 +335,30 @@ public sealed class AdminCategoryDeleteTests(BestSecretApiFactory factory) : ICl
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Empty(FilesOnDisk(id));
+    }
+
+    [Fact]
+    public async Task Upload_an_11_mb_file_returns_400_with_key_file_and_changes_nothing()
+    {
+        var category = await Catalog.CategoryAsync("Big File Cat");
+        using var client = await factory.CreateAdminClientAsync();
+
+        var errors = await RejectedErrorsAsync(await UploadAsync(client, category, new byte[11 * 1024 * 1024]));
+
+        Assert.Equal("The file must be at most 10 MB.", errors.GetProperty("file")[0].GetString());
+        Assert.Empty(FilesOnDisk(category));
+        Assert.Equal(JsonValueKind.Null, (await AdminCategoryAsync(client, category)).GetProperty("imageKey").ValueKind);
+    }
+
+    [Fact]
+    public async Task Upload_an_empty_file_returns_400_with_key_file_and_changes_nothing()
+    {
+        var category = await Catalog.CategoryAsync("Empty File Cat");
+        using var client = await factory.CreateAdminClientAsync();
+        var errors = await RejectedErrorsAsync(await UploadAsync(client, category, []));
+
+        Assert.Equal("The file must be at most 10 MB.", errors.GetProperty("file")[0].GetString());
+        Assert.Empty(FilesOnDisk(category));
+        Assert.Equal(JsonValueKind.Null, (await AdminCategoryAsync(client, category)).GetProperty("imageKey").ValueKind);
     }
 }

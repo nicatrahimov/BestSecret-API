@@ -1,5 +1,6 @@
 using BestSecret.Api.Features.Admin.Products.Requests;
 using BestSecret.Api.Features.Admin.Products.Responses;
+using BestSecret.Api.Features.Admin.Shared;
 using BestSecret.Products.Commands;
 using BestSecret.Products.Queries;
 using Microsoft.AspNetCore.Authorization;
@@ -64,8 +65,8 @@ public sealed class AdminProductsController(
     }
 
     [HttpPost("api/v1/admin/products/{id:guid}/images")]
-    [RequestSizeLimit(110_000_000)]
-    [RequestFormLimits(MultipartBodyLengthLimit = 110_000_000)]
+    [RequestSizeLimit(UploadLimits.MultiFileRequestBytes)]
+    [RequestFormLimits(MultipartBodyLengthLimit = UploadLimits.MultiFileRequestBytes)]
     public async Task<IActionResult> UploadImages(Guid id, [FromForm] UploadImagesRequest request)
     {
         var streams = request.OpenStreams();
