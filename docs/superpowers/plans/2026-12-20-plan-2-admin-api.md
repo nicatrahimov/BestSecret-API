@@ -13,11 +13,11 @@
 
 **Tech Stack:** .NET 10, ASP.NET Core controllers, Microsoft.AspNetCore.Authentication.JwtBearer, the built-in rate limiter, Microsoft.Extensions.Identity.Core (`PasswordHasher<T>` only), SkiaSharp, Dapper, Npgsql, xUnit v3, NSubstitute and Testcontainers.
 
-**Spec:** `docs/superpowers/specs/2026-12-20-best-secret-platform-design.md`. Sections §7.2–§7.6, §8, §10.5 (which admin screens need which data) and §11 apply. The Plan 2 deferred items in `docs/superpowers/plans/2026-12-20-plan-1-followups.md` are folded into the tasks below. Code: `C:\PersonalProjects\BestSecret-API`. Rules: `CLAUDE.md`.
+**Spec:** `docs/superpowers/specs/2026-12-20-best-secret-platform-design.md`. Sections §7.2–§7.6, §8, §10.5 (which admin screens need which data) and §11 apply. The Plan 2 deferred items in `docs/superpowers/plans/2026-12-20-plan-1-followups.md` are folded into the tasks below. Code: `C:\PersonalProjects\BestSecret-API`. Rules: `AGENTS.md`.
 
 ## Global Constraints
 
-- **Rules from `CLAUDE.md`, all binding:**
+- **Rules from `AGENTS.md`, all binding:**
   - Commits are a single title line, with no body and no attribution.
   - `net10.0` and zero warnings.
   - Package versions are central.
@@ -819,7 +819,7 @@ Settings:
 - Settings implementation, with `IBannerValidator`.
 - API: `Features/Admin/Banners/AdminBannersController.cs` and `Requests/`.
 - Docs:
-  - `CLAUDE.md`: in Layout, add the Admins and Storage projects and the new test projects. In Commands, add the env vars `JWT__SIGNINGKEY`, `ADMIN__USERNAME`, `ADMIN__PASSWORD`, `STORAGE__IMAGESPATH`, and the dev login `admin` / `admin-dev-password`.
+  - `AGENTS.md`: in Layout, add the Admins and Storage projects and the new test projects. In Commands, add the env vars `JWT__SIGNINGKEY`, `ADMIN__USERNAME`, `ADMIN__PASSWORD`, `STORAGE__IMAGESPATH`, and the dev login `admin` / `admin-dev-password`.
   - `docs/superpowers/plans/2026-12-20-plan-1-followups.md`: add the Plan 5 forwarded-headers note.
   - `docs/superpowers/plans/2026-12-20-best-secret-roadmap.md`: mark Plan 2 written.
 - Test: `BestSecret.Settings.Tests` and `tests/BestSecret.Api.IntegrationTests/Admin/AdminBannersTests.cs`.
