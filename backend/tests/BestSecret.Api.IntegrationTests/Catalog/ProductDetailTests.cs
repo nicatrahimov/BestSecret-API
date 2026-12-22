@@ -77,6 +77,21 @@ public sealed class ProductDetailTests(BestSecretApiFactory factory) : IClassFix
     }
 
     [Fact]
+    public async Task Detail_excludes_children_of_inactive_categories()
+    {
+        var catalog = new TestCatalog(factory);
+        var parent = await catalog.CategoryAsync("Archived", active: false);
+        var child = await catalog.CategoryAsync("Archived child", parent);
+        var id = await catalog.ProductAsync("Dior", "Public without a category", child);
+
+        var detail = await (await GetAsync("public-without-a-category")).Content.ReadFromJsonAsync<JsonElement>(
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(id, detail.GetProperty("id").GetGuid());
+        Assert.Empty(detail.GetProperty("categories").EnumerateArray());
+    }
+
+    [Fact]
     public async Task Detail_contains_ordered_variants_with_discounts()
     {
         var id = await SaveAsync(
@@ -86,6 +101,13 @@ public sealed class ProductDetailTests(BestSecretApiFactory factory) : IClassFix
         await using (var connection = new NpgsqlConnection(factory.ConnectionString))
         {
             await connection.OpenAsync(TestContext.Current.CancellationToken);
+            await using var orderVariants = new NpgsqlCommand("""
+                UPDATE product_variants
+                SET sort_order = CASE volume WHEN '100 ml' THEN 0 WHEN '30 ml' THEN 1 ELSE 2 END
+                WHERE product_id = @p
+                """, connection);
+            orderVariants.Parameters.AddWithValue("p", id);
+            await orderVariants.ExecuteNonQueryAsync(TestContext.Current.CancellationToken);
             foreach (var (key, order) in new[] { ("b.jpg", 2), ("a.jpg", 1) })
             {
                 await using var command = new NpgsqlCommand(
@@ -102,8 +124,8 @@ public sealed class ProductDetailTests(BestSecretApiFactory factory) : IClassFix
         var detail = await (await GetAsync("coco-detail")).Content.ReadFromJsonAsync<JsonElement>(TestContext.Current.CancellationToken);
 
         var variants = detail.GetProperty("variants").EnumerateArray().ToList();
-        Assert.Equal(["30 ml", "50 ml", "100 ml"], variants.Select(v => v.GetProperty("volume").GetString()));
-        Assert.Equal([25, 0, 50], variants.Select(v => v.GetProperty("discountPercent").GetInt32()));
+        Assert.Equal(["100 ml", "30 ml", "50 ml"], variants.Select(v => v.GetProperty("volume").GetString()));
+        Assert.Equal([50, 25, 0], variants.Select(v => v.GetProperty("discountPercent").GetInt32()));
         Assert.Equal(
             ["a.jpg", "b.jpg"],
             detail.GetProperty("images").EnumerateArray().Select(i => i.GetProperty("fileKey").GetString()));

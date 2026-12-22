@@ -8,7 +8,7 @@ The spec covers five subsystems. Each one gets its own plan, and each plan ends 
 |---|---|---|---|
 | 1 | **Backend foundation + public API** (`2026-12-20-plan-1-backend-foundation.md`) | Solution in the reference layout, DbUp schema, every public `api/v1` endpoint, sitemap/robots, dev seed, CI green | Written |
 | 2 | Admin API | Login (JWT cookie), first-admin seed, admin users, product/category/audience/banner/settings CRUD, image upload + WebP resizing, dashboard | Written |
-| 3 | Storefront (Angular SSR) | All public pages in AZ + EN, cart, WhatsApp checkout, SEO tags, Vitest tests | — |
+| 3 | [Storefront (Angular SSR)](2026-12-20-plan-3-storefront.md) | All public pages in AZ + EN, cart, WhatsApp checkout, SEO tags, Vitest tests | Implemented and verified locally |
 | 4 | Admin panel (Angular) | All admin screens from spec §10.5 | — |
 | 5 | Import, deployment, e2e | `import` command (spec §7.7), Docker images, production Compose + Caddy + backups, Playwright e2e in CI | — |
 

@@ -1,0 +1,192 @@
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/jost/wght.css';
+
+// Jost's Latin Extended font does not contain the two Azerbaijani schwas.
+@font-face {
+  font-family: 'Azerbaijani UI';
+  src: url('@fontsource-variable/noto-sans/files/noto-sans-latin-ext-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+018F, U+0259;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fbf8f3;
+  --cream: #f4eee4;
+  --ink: #17130f;
+  --muted: #4d453b;
+  --accent: #17130f;
+  --gold: #a8844f;
+  --gold-ink: #775528;
+  --line: #e7dfd2;
+  --surface: #fffdf8;
+  --display: 'Cormorant Garamond Variable', Georgia, serif;
+  --body: 'Azerbaijani UI', 'Jost Variable', 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.breadcrumbs a:hover {
+  color: var(--gold-ink);
+  text-decoration: underline;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+img {
+  display: block;
+  width: 100%;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.99;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 2px solid #926837;
+  outline-offset: 4px;
+}
+.container {
+  width: min(1280px, calc(100% - 76px));
+  margin-inline: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.088em;
+}
+.button--light {
+  background: #fffbf4;
+  color: var(--ink);
+}
+.button--dark {
+  background: var(--accent);
+  color: #fffbf4;
+}
+.button--outline {
+  background: transparent;
+  border-color: var(--line);
+}
+.button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px #a8844f4a;
+}
+.missing-page {
+  display: grid;
+  min-height: 60dvh;
+  place-content: center;
+  justify-items: start;
+  gap: 1rem;
+}
+.missing-page h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body:has(.cart-panel[open]) {
+  overflow: hidden;
+}
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: var(--surface);
+}
+.quantity-control button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.2rem;
+}
+.quantity-control button:hover:not(:disabled) {
+  background: var(--cream);
+}
+.quantity-control span {
+  min-width: 25px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

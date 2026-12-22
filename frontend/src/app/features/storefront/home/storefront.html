@@ -1,0 +1,536 @@
+<app-store-header
+  [language]="language()"
+  [alternatePath]="alternatePath()"
+  [alternateParams]="alternateParams()"
+  [localSearch]="!collectionProblem()"
+/>
+
+@if (collectionProblem(); as problem) {
+  <app-not-found [language]="language()" [unavailable]="problem === 'unavailable'" />
+} @else {
+  <main id="main" tabindex="-1">
+    @if (!catalogOnly()) {
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">{{ 'nav.boutique' | transloco }}</p>
+            <h1 id="hero-title">
+              @if (language() === 'en' ? banner()?.titleEn : banner()?.titleAz; as title) {
+                {{ title }}
+              } @else {
+                {{ 'hero.opening' | transloco }} <em>{{ 'hero.accent' | transloco }}</em>
+                <span class="hero-ending">{{ 'hero.ending' | transloco }}</span>
+              }
+            </h1>
+            <p class="hero-lead">
+              {{
+                (language() === 'en' ? banner()?.subtitleEn : banner()?.subtitleAz) ||
+                  ('hero.description' | transloco)
+              }}
+            </p>
+            <div class="hero-actions">
+              @if (banner()?.linkUrl; as linkUrl) {
+                <a class="button button--dark" [href]="linkUrl">
+                  {{
+                    (language() === 'en' ? banner()?.buttonTextEn : banner()?.buttonTextAz) ||
+                      ('hero.browse' | transloco)
+                  }}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              } @else {
+                <a class="button button--dark" href="#results">
+                  {{ 'hero.browse' | transloco }} <span aria-hidden="true">↓</span>
+                </a>
+              }
+              <a class="button button--outline" href="#categories">{{
+                'hero.categories' | transloco
+              }}</a>
+            </div>
+            @if (content().products; as products) {
+              @if (!query().term && !query().category) {
+                <dl class="hero-meta">
+                  <div>
+                    <dt>{{ 'hero.productCount' | transloco }}</dt>
+                    <dd>{{ products.totalCount }}</dd>
+                  </div>
+                  @if (content().categories; as categories) {
+                    <div>
+                      <dt>{{ 'hero.categoryCount' | transloco }}</dt>
+                      <dd>{{ categories.length }}</dd>
+                    </div>
+                  }
+                </dl>
+              }
+            }
+          </div>
+          <div class="hero-visual">
+            <span class="arch-frame" aria-hidden="true"></span>
+            <div class="arch">
+              @if (banner(); as activeBanner) {
+                <img
+                  class="hero-image"
+                  [src]="imagePath(activeBanner.imageKey, 1600)"
+                  alt=""
+                  fetchpriority="high"
+                />
+              } @else {
+                <img
+                  class="hero-image"
+                  src="/images/poc-fragrance.webp"
+                  alt=""
+                  fetchpriority="high"
+                />
+              }
+            </div>
+            <div class="hero-orbit">
+              <img src="/images/poc-cosmetics.webp" alt="" width="430" height="430" />
+            </div>
+            @if (spotlight(); as item) {
+              <button type="button" class="hero-product" (click)="openDetails(item)">
+                <span class="hero-product-image">
+                  @if (item.imageKey) {
+                    <img [src]="imagePath(item.imageKey, 400)" alt="" />
+                  } @else {
+                    <span aria-hidden="true">{{ item.brand.slice(0, 1) }}</span>
+                  }
+                </span>
+                <span>
+                  <small>{{ 'hero.bestSeller' | transloco }}</small>
+                  <strong>{{ localizedName(item, language()) }}</strong>
+                  {{
+                    priceFormat().format(item.defaultVariant.salePrice ?? item.defaultVariant.price)
+                  }}
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (collection(); as collection) {
+      <section class="collection-banner">
+        <div class="container collection-heading">
+          <div>
+            <nav class="breadcrumbs" [attr.aria-label]="'nav.breadcrumbs' | transloco">
+              <a [routerLink]="homePath(language())">{{ 'nav.home' | transloco }}</a>
+              <span aria-hidden="true">/</span>
+              <a [routerLink]="catalogPath(language())">{{ 'nav.catalog' | transloco }}</a>
+              @if (collection.kind === 'category' && collection.parent; as parent) {
+                <span aria-hidden="true">/</span>
+                <a [routerLink]="localizedPath('category', parent, language())">{{
+                  localizedName(parent, language())
+                }}</a>
+              }
+            </nav>
+            <h1>{{ localizedName(collection.item, language()) }}</h1>
+            @if (collection.kind === 'audience') {
+              @if (
+                language() === 'en' ? collection.item.taglineEn : collection.item.taglineAz;
+                as tagline
+              ) {
+                <p>{{ tagline }}</p>
+              }
+            }
+          </div>
+          @if (collection.item.imageKey; as key) {
+            <img class="collection-photo" [src]="imagePath(key)" alt="" />
+          } @else if (collection.kind === 'audience' && audienceArt[collection.item.code]; as art) {
+            <img class="collection-photo" [src]="art" alt="" />
+          }
+        </div>
+      </section>
+    }
+
+    <section
+      id="results"
+      tabindex="-1"
+      class="container catalog"
+      [class.catalog--page]="catalogOnly()"
+      aria-labelledby="catalog-heading"
+    >
+      @if (collection()) {
+        <h2 id="catalog-heading" class="sr-only">{{ 'catalog.heading' | transloco }}</h2>
+      } @else if (catalogOnly()) {
+        <h1 id="catalog-heading">{{ 'catalog.heading' | transloco }}</h1>
+      } @else {
+        <h2 id="catalog-heading">{{ 'catalog.title' | transloco }}</h2>
+      }
+
+      <form class="search" role="search" (submit)="submit($event)">
+        <label class="sr-only" for="catalog-search">{{ 'catalog.search' | transloco }}</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input
+          #searchField
+          id="catalog-search"
+          type="search"
+          name="q"
+          maxlength="100"
+          autocomplete="off"
+          [placeholder]="'catalog.placeholder' | transloco"
+          [value]="searchTerm()"
+          (input)="search(searchField.value)"
+        />
+        @if (searchTerm()) {
+          <button
+            class="clear-search"
+            type="button"
+            [attr.aria-label]="'catalog.clear' | transloco"
+            (click)="clearSearch(); searchField.focus()"
+          >
+            ×
+          </button>
+        }
+        <button class="button button--dark" type="submit">
+          {{ 'catalog.submit' | transloco }}
+        </button>
+      </form>
+
+      <div id="categories">
+        @if (collection(); as collection) {
+          @if (collection.kind === 'category') {
+            @if (collection.item.children.length) {
+              <nav class="categories" [attr.aria-label]="'catalog.categories' | transloco">
+                @for (child of collection.item.children; track child.id) {
+                  <a class="category" [routerLink]="localizedPath('category', child, language())">
+                    {{ localizedName(child, language()) }}
+                    <span class="category-count">{{ child.productCount }}</span>
+                  </a>
+                }
+              </nav>
+            }
+          }
+        }
+        @if (collection()?.kind !== 'category') {
+          @if (content().categories; as categories) {
+            @if (categories.length) {
+              <div
+                class="categories"
+                role="group"
+                [attr.aria-label]="'catalog.categories' | transloco"
+              >
+                <button
+                  class="category"
+                  type="button"
+                  [attr.aria-pressed]="!query().category"
+                  (click)="navigate({ category: '', page: 1 })"
+                >
+                  {{ 'catalog.all' | transloco }}
+                </button>
+                @for (category of categories; track category.id) {
+                  <button
+                    class="category"
+                    type="button"
+                    [attr.aria-pressed]="categoryGroup()?.id === category.id"
+                    (click)="navigate({ category: localizedSlug(category, language()), page: 1 })"
+                  >
+                    {{ localizedName(category, language()) }}
+                    <span class="category-count">{{ category.productCount }}</span>
+                  </button>
+                }
+              </div>
+              @if (categoryGroup()?.children; as children) {
+                @if (children.length) {
+                  <div
+                    class="categories categories--children"
+                    role="group"
+                    [attr.aria-label]="'catalog.categories' | transloco"
+                  >
+                    @for (category of children; track category.id) {
+                      <button
+                        class="category"
+                        type="button"
+                        [attr.aria-pressed]="
+                          query().category === localizedSlug(category, language())
+                        "
+                        (click)="
+                          navigate({ category: localizedSlug(category, language()), page: 1 })
+                        "
+                      >
+                        {{ localizedName(category, language()) }}
+                        <span class="category-count">{{ category.productCount }}</span>
+                      </button>
+                    }
+                  </div>
+                }
+              }
+            }
+          } @else {
+            <p class="notice">{{ 'catalog.categoryFailure' | transloco }}</p>
+          }
+        }
+      </div>
+
+      <div class="catalog-filters">
+        @if (collection()?.kind !== 'audience' && content().audiences?.length) {
+          <label>
+            {{ 'catalog.audience' | transloco }}
+            <select
+              #audienceField
+              [value]="selectedAudience()"
+              (change)="navigate({ audience: audienceField.value, page: 1 })"
+            >
+              <option value="">{{ 'catalog.allAudiences' | transloco }}</option>
+              @for (audience of content().audiences; track audience.id) {
+                <option [value]="audience.code">{{ localizedName(audience, language()) }}</option>
+              }
+            </select>
+          </label>
+        }
+        <label class="sale-filter">
+          <input
+            #saleField
+            type="checkbox"
+            [checked]="query().onSale"
+            (change)="navigate({ onSale: saleField.checked, page: 1 })"
+          />
+          {{ 'catalog.onSale' | transloco }}
+        </label>
+      </div>
+
+      <div class="result-controls">
+        <p aria-live="polite" aria-atomic="true">
+          @if (loading()) {
+            {{ 'catalog.loading' | transloco }}
+          } @else if (content().products; as products) {
+            {{ 'catalog.results' | transloco: { count: products.totalCount } }}
+          }
+        </p>
+        <label
+          >{{ 'catalog.sort' | transloco }}
+          <select #sortField [value]="query().sort" (change)="changeSort(sortField.value)">
+            <option value="recommended">{{ 'catalog.recommended' | transloco }}</option>
+            <option value="name">{{ 'catalog.name' | transloco }}</option>
+            <option value="priceAsc">{{ 'catalog.priceAsc' | transloco }}</option>
+            <option value="priceDesc">{{ 'catalog.priceDesc' | transloco }}</option>
+            <option value="discount">{{ 'catalog.discount' | transloco }}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="results" [attr.aria-busy]="loading()">
+        @if (content().products; as products) {
+          @if (products.items.length) {
+            <ul class="product-grid">
+              @for (item of products.items; track item.id) {
+                <li animate.enter="product-enter" [style.--card-index]="$index % 4">
+                  <a class="product-card" [routerLink]="localizedPath('product', item, language())">
+                    <span class="product-media">
+                      @if (item.imageKey) {
+                        <img
+                          [src]="imagePath(item.imageKey)"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      } @else {
+                        <span class="product-placeholder" aria-hidden="true">{{
+                          item.brand.slice(0, 1)
+                        }}</span>
+                      }
+                      @if (!item.inStock) {
+                        <span class="stock-label">{{ 'catalog.unavailable' | transloco }}</span>
+                      }
+                      <span class="detail-arrow" aria-hidden="true">↗</span>
+                    </span>
+                    <span class="product-info">
+                      <span class="product-brand">{{ item.brand }}</span>
+                      <span class="product-name">{{ localizedName(item, language()) }}</span>
+                      <span class="product-price">
+                        @if (item.defaultVariant.salePrice !== null) {
+                          <del>{{ priceFormat().format(item.defaultVariant.price) }}</del>
+                        }
+                        {{
+                          priceFormat().format(
+                            item.defaultVariant.salePrice ?? item.defaultVariant.price
+                          )
+                        }}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+          } @else {
+            <div class="empty">
+              <p>{{ 'catalog.noResults' | transloco }}</p>
+              <button class="button button--outline" type="button" (click)="resetFilters()">
+                {{ 'catalog.reset' | transloco }}
+              </button>
+            </div>
+          }
+          @if (pageCount() > 1 || query().page > 1) {
+            <nav class="pagination" [attr.aria-label]="'catalog.pagination' | transloco">
+              @if (query().page > 1) {
+                <a
+                  class="button button--outline"
+                  [routerLink]="[]"
+                  [queryParams]="pageParams(query().page - 1)"
+                  fragment="results"
+                >
+                  {{ 'catalog.previous' | transloco }}
+                </a>
+              }
+              <span>{{
+                'catalog.page' | transloco: { current: query().page, total: pageCount() }
+              }}</span>
+              @if (query().page < pageCount()) {
+                <a
+                  class="button button--outline"
+                  [routerLink]="[]"
+                  [queryParams]="pageParams(query().page + 1)"
+                  fragment="results"
+                >
+                  {{ 'catalog.next' | transloco }}
+                </a>
+              }
+            </nav>
+          }
+        } @else {
+          <div class="empty" role="status">
+            <p>{{ 'catalog.failure' | transloco }}</p>
+            <button class="button button--outline" type="button" (click)="retry()">
+              {{ 'catalog.retry' | transloco }}
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (discovery()) {
+      @if (content().audiences; as audiences) {
+        @if (audiences.length) {
+          <section class="container discovery-section" aria-labelledby="audience-heading">
+            <h2 id="audience-heading">{{ 'collection.audiences' | transloco }}</h2>
+            <div class="audience-grid">
+              @for (audience of audiences; track audience.id) {
+                <a
+                  class="audience-card"
+                  [routerLink]="localizedPath('audience', audience, language())"
+                >
+                  <img
+                    [src]="
+                      audience.imageKey ? imagePath(audience.imageKey) : audienceArt[audience.code]
+                    "
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span
+                    >{{ localizedName(audience, language()) }}
+                    <span aria-hidden="true">↗</span></span
+                  >
+                </a>
+              }
+            </div>
+          </section>
+        }
+      }
+      @if (content().categories; as categories) {
+        @if (categories.length) {
+          <section class="container discovery-section" aria-labelledby="collections-heading">
+            <h2 id="collections-heading">{{ 'collection.categories' | transloco }}</h2>
+            <ul class="collection-links">
+              @for (category of categories; track category.id) {
+                <li>
+                  <a [routerLink]="localizedPath('category', category, language())">
+                    {{ localizedName(category, language()) }} <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+      @for (shelf of content().shelves; track shelf.type) {
+        <section class="container discovery-section" [attr.aria-labelledby]="'shelf-' + shelf.type">
+          <h2 [id]="'shelf-' + shelf.type">{{ 'shelf.' + shelf.type | transloco }}</h2>
+          <ul class="product-grid">
+            @for (item of shelf.items; track item.id) {
+              <li>
+                <a class="product-card" [routerLink]="localizedPath('product', item, language())">
+                  <span class="product-media">
+                    @if (item.imageKey) {
+                      <img [src]="imagePath(item.imageKey)" alt="" loading="lazy" />
+                    } @else {
+                      <span class="product-placeholder" aria-hidden="true">{{
+                        item.brand.slice(0, 1)
+                      }}</span>
+                    }
+                  </span>
+                  <span class="product-info">
+                    <span class="product-brand">{{ item.brand }}</span>
+                    <span class="product-name">{{ localizedName(item, language()) }}</span>
+                    <span class="product-price">{{
+                      priceFormat().format(
+                        item.defaultVariant.salePrice ?? item.defaultVariant.price
+                      )
+                    }}</span>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </main>
+}
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="wordmark" [routerLink]="homePath(language())">Best<span>Secret</span></a>
+    @if (content().settings?.whatsappNumber; as number) {
+      <a [href]="'https://wa.me/' + number" target="_blank" rel="noopener noreferrer">
+        {{ 'nav.contact' | transloco }} <span aria-hidden="true">↗</span>
+      </a>
+    }
+  </div>
+</footer>
+
+<dialog #detailDialog class="detail-dialog" aria-labelledby="detail-title" (close)="resetDetails()">
+  <button
+    type="button"
+    class="dialog-close"
+    [attr.aria-label]="'detail.close' | transloco"
+    autofocus
+    (click)="closeDetails()"
+  >
+    ×
+  </button>
+  @if (detail(); as item) {
+    <p class="product-brand">{{ item.selected.brand }}</p>
+    <h2 id="detail-title">{{ localizedName(item.selected, language()) }}</h2>
+    @if (item.pending) {
+      <p role="status">{{ 'catalog.loading' | transloco }}</p>
+    } @else if (item.product; as product) {
+      @if (language() === 'en' ? product.descriptionEn : product.descriptionAz; as description) {
+        <p class="detail-description">{{ description }}</p>
+      }
+      <h3>{{ 'detail.variants' | transloco }}</h3>
+      <ul class="variant-list">
+        @for (variant of product.variants; track variant.id) {
+          <li>
+            <span>{{
+              variant.volume ||
+                (language() === 'en' ? variant.colorEn : variant.colorAz) ||
+                ('detail.variant' | transloco)
+            }}</span>
+            <span>{{ priceFormat().format(variant.salePrice ?? variant.price) }}</span>
+            @if (!variant.inStock) {
+              <small>{{ 'catalog.unavailable' | transloco }}</small>
+            }
+          </li>
+        }
+      </ul>
+      <a
+        class="button button--dark"
+        [routerLink]="localizedPath('product', product, language())"
+        (click)="closeDetails()"
+      >
+        {{ 'detail.productPage' | transloco }}
+      </a>
+    } @else {
+      <p role="status">{{ 'catalog.failure' | transloco }}</p>
+    }
+  }
+</dialog>

@@ -63,7 +63,7 @@ Each ruling gives the decision, then the reason, then the cost if it turns out w
 
 ### Plan 3 (storefront)
 
-**Tests to add:**
+**Regression tests added in Plan 3:**
 - Catalog: `sort=name`, `lang=en`, the audience slug_az path, and sibling order in the category tree.
 - Product detail: excludes inactive categories, and variant `sort_order` is actually applied.
 - Cart: merged lines keep the position of their first occurrence.

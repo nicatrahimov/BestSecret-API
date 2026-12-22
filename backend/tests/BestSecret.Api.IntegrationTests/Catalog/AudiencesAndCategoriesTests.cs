@@ -73,6 +73,20 @@ public sealed class AudiencesAndCategoriesTests(BestSecretApiFactory factory) : 
         Assert.Empty(root.GetProperty("children").EnumerateArray());
     }
 
+    [Fact]
+    public async Task Category_tree_respects_sibling_order_before_name()
+    {
+        var catalog = new TestCatalog(factory);
+        var parent = await catalog.CategoryAsync("Sibling order");
+        await catalog.CategoryAsync("Zebra first", parent);
+        await catalog.CategoryAsync("Apple second", parent);
+
+        var tree = await GetAsync("api/v1/categories");
+        var siblings = tree.EnumerateArray().Single(node => node.GetProperty("id").GetGuid() == parent).GetProperty("children");
+
+        Assert.Equal(["Zebra first", "Apple second"], siblings.EnumerateArray().Select(node => node.GetProperty("nameEn").GetString()));
+    }
+
     private Dictionary<string, int> CountsByCode(JsonElement json) =>
         json.EnumerateArray().ToDictionary(a => a.GetProperty("code").GetString()!, a => a.GetProperty("productCount").GetInt32());
 

@@ -1,0 +1,98 @@
+<a class="skip-link" href="#main">{{ 'nav.skip' | transloco }}</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" [routerLink]="homePath(language())">
+      <span>BEST SECRET</span>
+      <small>{{ 'nav.boutique' | transloco }}</small>
+    </a>
+    <nav class="primary-nav">
+      <a
+        [routerLink]="homePath(language())"
+        routerLinkActive
+        #homeActive="routerLinkActive"
+        [routerLinkActiveOptions]="exactPage"
+        [attr.aria-current]="homeActive.isActive ? 'page' : null"
+      >
+        {{ 'nav.home' | transloco }}
+      </a>
+      <a
+        [routerLink]="catalogPath(language())"
+        routerLinkActive
+        #catalogActive="routerLinkActive"
+        [routerLinkActiveOptions]="exactPage"
+        [attr.aria-current]="catalogActive.isActive ? 'page' : null"
+      >
+        {{ 'nav.catalog' | transloco }}
+      </a>
+      <a
+        [routerLink]="localSearch() ? [] : [catalogPath(language())]"
+        queryParamsHandling="preserve"
+        fragment="categories"
+        >{{ 'catalog.categories' | transloco }}</a
+      >
+    </nav>
+    <div class="header-actions">
+      <button
+        type="button"
+        class="header-menu"
+        popovertarget="store-navigation"
+        [attr.aria-label]="'nav.menu' | transloco"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <a
+        class="header-search"
+        [routerLink]="localSearch() ? [] : [catalogPath(language())]"
+        queryParamsHandling="preserve"
+        fragment="catalog-search"
+        [attr.aria-label]="'catalog.search' | transloco"
+      >
+        <span class="search-icon" aria-hidden="true"></span>
+      </a>
+      <button
+        type="button"
+        class="header-cart"
+        [attr.aria-label]="'cart.open' | transloco: { count: cart.count() }"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="cart.open()"
+        aria-controls="shopping-cart"
+        (click)="cart.show()"
+      >
+        <span class="bag-icon" aria-hidden="true"></span>
+        @if (cart.count()) {
+          <span class="bag-count" aria-hidden="true">{{ cart.count() }}</span>
+        }
+      </button>
+      <a
+        class="language-link"
+        [routerLink]="alternatePath()"
+        [queryParams]="alternateParams()"
+        [attr.hreflang]="alternateLanguage()"
+        [attr.lang]="alternateLanguage()"
+        [attr.aria-label]="alternateLanguage() === 'en' ? 'English' : 'Azərbaycanca'"
+      >
+        {{ alternateLanguage() === 'en' ? 'EN' : 'AZ' }}
+      </a>
+    </div>
+  </div>
+  <nav
+    id="store-navigation"
+    class="mobile-nav"
+    popover
+    #mobileNav
+    [attr.aria-label]="'nav.menu' | transloco"
+  >
+    <a [routerLink]="homePath(language())" (click)="mobileNav.hidePopover()">{{
+      'nav.home' | transloco
+    }}</a>
+    <a [routerLink]="catalogPath(language())" (click)="mobileNav.hidePopover()">{{
+      'nav.catalog' | transloco
+    }}</a>
+    <a
+      [routerLink]="[homePath(language())]"
+      fragment="categories"
+      (click)="mobileNav.hidePopover()"
+      >{{ 'catalog.categories' | transloco }}</a
+    >
+  </nav>
+</header>

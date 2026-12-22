@@ -104,6 +104,7 @@ public sealed class CatalogTests(BestSecretApiFactory factory) : IClassFixture<B
     public async Task Audience_filter_matches_code_and_slug()
     {
         Assert.Equal(["Dior"], Brands(await GetAsync("?audience=men")));
+        Assert.Equal(["Dior"], Brands(await GetAsync("?audience=kisiler")));
         Assert.Equal(3, (await GetAsync("?audience=women")).GetProperty("totalCount").GetInt32());
     }
 

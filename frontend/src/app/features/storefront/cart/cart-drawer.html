@@ -1,0 +1,224 @@
+<dialog
+  #drawer
+  id="shopping-cart"
+  class="cart-panel"
+  closedby="any"
+  aria-labelledby="cart-title"
+  (close)="onClose()"
+>
+  @if (cart.open()) {
+    <div class="cart-layout" tabindex="-1" (keydown)="keepTabInside($event)">
+      <header class="cart-head">
+        <div>
+          <h2 id="cart-title">{{ 'cart.title' | transloco }}</h2>
+          <p>{{ 'cart.items' | transloco: { count: cart.count() } }}</p>
+        </div>
+        <button
+          #closeButton
+          type="button"
+          class="cart-close"
+          autofocus
+          [attr.aria-label]="'detail.close' | transloco"
+          (click)="cart.close()"
+        >
+          ×
+        </button>
+      </header>
+
+      <div class="cart-body">
+        @if (cart.lines().length) {
+          @if (cart.changes().length) {
+            <div class="cart-notice" role="status">
+              <strong>{{ 'cart.changed' | transloco }}</strong>
+              <ul>
+                @for (change of cart.changes(); track change.variantId) {
+                  <li>
+                    <strong>{{ name(change) }}</strong>
+                    @if (variant(change); as label) {
+                      <span> ({{ label }})</span>
+                    }
+                    @if (change.priceChanged && change.price !== null && change.status === 'ok') {
+                      <span>
+                        —
+                        {{
+                          'cart.priceChanged'
+                            | transloco: { price: money(change.salePrice ?? change.price) }
+                        }}</span
+                      >
+                    }
+                    @if (change.stockChanged) {
+                      <span> — {{ 'cart.status.' + change.status | transloco }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (cart.canOrder()) {
+                <p>{{ 'cart.review' | transloco }}</p>
+              }
+            </div>
+          }
+          @if (cart.problem() === 'validation') {
+            <div class="cart-notice" role="alert">
+              <p>{{ 'cart.validationFailed' | transloco }}</p>
+              <button type="button" class="cart-text" (click)="cart.refresh()">
+                {{ 'catalog.retry' | transloco }}
+              </button>
+            </div>
+          }
+          <ul class="cart-lines" [attr.aria-busy]="cart.busy()">
+            @for (row of cart.rows(); track row.variantId) {
+              <li class="cart-line" animate.enter="cart-line-enter">
+                <div class="line-image">
+                  @if (row.quote?.imageKey; as key) {
+                    <img [src]="imagePath(key, 400)" alt="" />
+                  } @else {
+                    <span aria-hidden="true">{{ row.quote?.brand?.slice(0, 1) ?? 'B' }}</span>
+                  }
+                </div>
+                <div class="line-content">
+                  @if (row.quote; as check) {
+                    @if (productPath(check); as path) {
+                      <a class="line-name" [routerLink]="path" (click)="cart.close()">{{
+                        name(row.offer)
+                      }}</a>
+                    } @else {
+                      <strong class="line-name">{{ name(row.offer) }}</strong>
+                    }
+                    @if (variant(check); as label) {
+                      <p class="line-variant">{{ label }}</p>
+                    }
+                    @if (check.status !== 'ok') {
+                      <p class="out-of-stock">{{ 'cart.status.' + check.status | transloco }}</p>
+                    }
+                  } @else {
+                    <strong class="line-name">{{ name(row.offer) }}</strong>
+                  }
+                  <div class="line-actions">
+                    <div
+                      class="quantity-control"
+                      role="group"
+                      [attr.aria-label]="'cart.quantityFor' | transloco: { name: name(row.offer) }"
+                    >
+                      <button
+                        type="button"
+                        [attr.aria-label]="'cart.decrease' | transloco"
+                        [disabled]="row.quantity <= 1"
+                        (click)="cart.setQuantity(row.variantId, row.quantity - 1)"
+                      >
+                        −
+                      </button>
+                      <span>{{ row.quantity }}</span>
+                      <button
+                        type="button"
+                        [attr.aria-label]="'cart.increase' | transloco"
+                        [disabled]="row.quantity >= maxQuantity"
+                        (click)="cart.setQuantity(row.variantId, row.quantity + 1)"
+                      >
+                        +
+                      </button>
+                    </div>
+                    @if (row.quote; as check) {
+                      @if (check.status === 'ok') {
+                        <strong>{{ money(check.lineTotal) }}</strong>
+                      }
+                    }
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="remove-line"
+                  [attr.aria-label]="'cart.remove' | transloco: { name: name(row.offer) }"
+                  (click)="remove(row.variantId)"
+                >
+                  ×
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="cart-empty">
+            <h3>{{ 'cart.empty' | transloco }}</h3>
+            <a
+              class="button button--dark"
+              [routerLink]="catalogPath(language())"
+              (click)="cart.close()"
+              >{{ 'cart.continue' | transloco }}</a
+            >
+          </div>
+        }
+      </div>
+
+      @if (cart.lines().length) {
+        <footer class="cart-foot">
+          @if (cart.quote(); as quote) {
+            <dl class="totals">
+              <div>
+                <dt>{{ 'cart.subtotal' | transloco }}</dt>
+                <dd>{{ money(quote.subtotal) }}</dd>
+              </div>
+              @if (quote.savings > 0) {
+                <div class="savings">
+                  <dt>{{ 'cart.savings' | transloco }}</dt>
+                  <dd>−{{ money(quote.savings) }}</dd>
+                </div>
+              }
+              <div class="total">
+                <dt>{{ 'cart.total' | transloco }}</dt>
+                <dd>{{ money(quote.total) }}</dd>
+              </div>
+            </dl>
+            @if (!cart.canOrder() && !cart.busy()) {
+              <p>{{ 'cart.noneAvailable' | transloco }}</p>
+              <button type="button" class="cart-text" (click)="cart.refresh()">
+                {{ 'cart.checkAgain' | transloco }}
+              </button>
+            }
+          }
+          @if (cart.problem() === 'settings') {
+            <p class="out-of-stock" role="alert">{{ 'cart.settingsFailed' | transloco }}</p>
+          }
+          @if (cart.busy()) {
+            <p role="status">{{ 'cart.checking' | transloco }}</p>
+          }
+          <button
+            type="button"
+            class="button whatsapp-checkout"
+            [disabled]="!cart.canOrder()"
+            (click)="cart.checkout(language())"
+          >
+            {{ (cart.changes().length ? 'cart.confirmOrder' : 'cart.order') | transloco }}
+          </button>
+          <p class="checkout-note" aria-live="polite">
+            {{ (cart.whatsAppOpened() ? 'cart.opened' : 'cart.note') | transloco }}
+          </p>
+          <div class="cart-foot-actions">
+            <button type="button" class="cart-text" (click)="cart.close()">
+              {{ 'cart.continue' | transloco }}
+            </button>
+            <button
+              type="button"
+              class="cart-text"
+              [attr.aria-expanded]="clearing()"
+              (click)="clearing.set(!clearing())"
+            >
+              {{ 'cart.clear' | transloco }}
+            </button>
+          </div>
+          @if (clearing()) {
+            <div class="cart-notice">
+              <p>{{ 'cart.confirmClear' | transloco }}</p>
+              <div class="cart-foot-actions">
+                <button type="button" class="cart-text" (click)="clearing.set(false)">
+                  {{ 'cart.cancelClear' | transloco }}
+                </button>
+                <button type="button" class="cart-text" (click)="clear()">
+                  {{ 'cart.clear' | transloco }}
+                </button>
+              </div>
+            </div>
+          }
+        </footer>
+      }
+    </div>
+  }
+</dialog>
