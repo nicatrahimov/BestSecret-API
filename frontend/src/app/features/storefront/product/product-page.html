@@ -1,0 +1,152 @@
+<app-store-header [language]="language()" [alternatePath]="alternatePath()" [localSearch]="false" />
+
+@if (product(); as item) {
+  <main class="container product-page" id="main" tabindex="-1">
+    <nav class="breadcrumbs" [attr.aria-label]="'nav.breadcrumbs' | transloco">
+      <a [routerLink]="homePath(language())">{{ 'nav.home' | transloco }}</a>
+      <span aria-hidden="true">/</span>
+      <a [routerLink]="catalogPath(language())">{{ 'nav.catalog' | transloco }}</a>
+      @if (item.categories[0]; as category) {
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="localizedPath('category', category, language())">{{
+          localizedName(category, language())
+        }}</a>
+      }
+    </nav>
+    <div class="product-layout">
+      <section class="gallery" [attr.aria-label]="'detail.gallery' | transloco">
+        @if (selectedImage(); as photo) {
+          <div class="gallery-frame">
+            @for (current of [photo]; track current.id) {
+              <img
+                animate.enter="gallery-enter"
+                [src]="imagePath(current.fileKey, 800)"
+                [srcset]="imageCandidates(current)"
+                sizes="(max-width: 760px) 92vw, (max-width: 1400px) 48vw, 650px"
+                [width]="current.width"
+                [height]="current.height"
+                [alt]="photoAlt(current)"
+                fetchpriority="high"
+              />
+            }
+          </div>
+          @if (item.images.length > 1) {
+            <div class="photo-strip">
+              @for (image of item.images; track image.id; let index = $index) {
+                <button
+                  type="button"
+                  [attr.aria-pressed]="image.id === photo.id"
+                  [attr.aria-label]="'detail.photo' | transloco: { number: index + 1 }"
+                  (click)="selectedImage.set(image)"
+                >
+                  <img [src]="imagePath(image.fileKey, 400)" alt="" loading="lazy" />
+                </button>
+              }
+            </div>
+          }
+        } @else {
+          <div class="gallery-frame gallery-frame--empty">
+            <span aria-hidden="true">{{ item.brand.slice(0, 1) }}</span>
+            <p>{{ 'detail.noPhotos' | transloco }}</p>
+          </div>
+        }
+      </section>
+      <section class="product-copy" aria-labelledby="product-title">
+        <p class="brand">{{ item.brand }}</p>
+        <h1 id="product-title">{{ localizedName(item, language()) }}</h1>
+        @if (selectedVariant(); as variant) {
+          <div class="price" aria-live="polite" aria-atomic="true">
+            @if (variant.salePrice !== null) {
+              <del>{{ priceFormat().format(variant.price) }}</del>
+            }
+            <span>{{ priceFormat().format(variant.salePrice ?? variant.price) }}</span>
+            @if (variant.discountPercent > 0) {
+              <small>−{{ variant.discountPercent }}%</small>
+            }
+          </div>
+          <p class="stock" [class.stock--out]="!variant.inStock" role="status">
+            {{ (variant.inStock ? 'detail.inStock' : 'catalog.unavailable') | transloco }}
+          </p>
+          <fieldset class="variants">
+            <legend>{{ 'detail.variants' | transloco }}</legend>
+            @for (option of item.variants; track option.id) {
+              <label class="variant">
+                <input
+                  type="radio"
+                  name="variant"
+                  [checked]="variant.id === option.id"
+                  (change)="selectedVariant.set(option)"
+                />
+                <span>
+                  @if (variantColor(option.colorHex); as color) {
+                    <i [style.background]="color" aria-hidden="true"></i>
+                  }
+                  {{ variantLabel(option) }}
+                  @if (!option.inStock) {
+                    <small>{{ 'catalog.unavailable' | transloco }}</small>
+                  }
+                </span>
+              </label>
+            }
+          </fieldset>
+          <div class="buy-actions">
+            <div
+              class="quantity-control"
+              role="group"
+              [attr.aria-label]="'cart.quantity' | transloco"
+            >
+              <button
+                type="button"
+                [attr.aria-label]="'cart.decrease' | transloco"
+                [disabled]="quantity() <= 1"
+                (click)="updateQuantity(-1)"
+              >
+                −
+              </button>
+              <span aria-live="polite">{{ quantity() }}</span>
+              <button
+                type="button"
+                [attr.aria-label]="'cart.increase' | transloco"
+                [disabled]="quantity() >= maxQuantity"
+                (click)="updateQuantity(1)"
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              class="button button--dark"
+              [disabled]="!variant.inStock"
+              (click)="addToCart(variant)"
+            >
+              {{ 'cart.add' | transloco }}
+            </button>
+          </div>
+          @if (cartLimit()) {
+            <p role="alert">{{ 'cart.limit' | transloco }}</p>
+          }
+        }
+        @if (language() === 'en' ? item.descriptionEn : item.descriptionAz; as description) {
+          <section class="description" aria-labelledby="about-product">
+            <h2 id="about-product">{{ 'detail.label' | transloco }}</h2>
+            <p>{{ description }}</p>
+          </section>
+        }
+        @if (item.categories.length) {
+          <nav class="related-categories" [attr.aria-label]="'catalog.categories' | transloco">
+            @for (category of item.categories; track category.id) {
+              <a
+                class="button button--outline"
+                [routerLink]="localizedPath('category', category, language())"
+              >
+                {{ localizedName(category, language()) }}
+              </a>
+            }
+          </nav>
+        }
+      </section>
+    </div>
+  </main>
+} @else {
+  <app-not-found [language]="language()" [unavailable]="state().status === 'unavailable'" />
+}

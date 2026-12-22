@@ -18,7 +18,7 @@ public sealed class SeoController(
     [HttpGet("/sitemap.xml")]
     public async Task<IActionResult> Sitemap()
     {
-        var pages = new List<(string Az, string En, DateTime? LastMod)> { ("/", "/en", null) };
+        var pages = new List<(string Az, string En, DateTime? LastMod)> { ("/", "/en", null), ("/mehsullar", "/en/products", null) };
 
         foreach (var audience in await getAudiencesQuery.QueryAsync())
         {

@@ -114,6 +114,20 @@ public sealed class ValidateCartTests(BestSecretApiFactory factory) : IClassFixt
     }
 
     [Fact]
+    public async Task Merged_cart_keeps_first_occurrence_order()
+    {
+        var first = await CreateVariantAsync("Dior", "First in cart", 20, null);
+        var second = await CreateVariantAsync("Chanel", "Second in cart", 30, null);
+
+        var response = await PostAsync(Lines((second, 2), (first, 4), (second, 3)));
+        response.EnsureSuccessStatusCode();
+        var lines = (await ReadAsync(response)).GetProperty("lines").EnumerateArray().ToList();
+
+        Assert.Equal([second, first], lines.Select(line => line.GetProperty("variantId").GetGuid()));
+        Assert.Equal([5, 4], lines.Select(line => line.GetProperty("quantity").GetInt32()));
+    }
+
+    [Fact]
     public async Task Invalid_requests_return_400()
     {
         var id = Guid.NewGuid();

@@ -71,6 +71,7 @@ public sealed class SeoControllerTests
         Assert.Equal(
             [
                 "https://bestsecret.test/", "https://bestsecret.test/en",
+                "https://bestsecret.test/mehsullar", "https://bestsecret.test/en/products",
                 "https://bestsecret.test/qadin", "https://bestsecret.test/en/women",
                 "https://bestsecret.test/kateqoriya/etir", "https://bestsecret.test/en/category/perfume",
                 "https://bestsecret.test/kateqoriya/usaq", "https://bestsecret.test/en/category/kids",

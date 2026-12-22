@@ -14,6 +14,8 @@ public sealed class SeoTests(BestSecretApiFactory factory) : IClassFixture<BestS
         var catalog = new TestCatalog(factory);
         var parent = await catalog.CategoryAsync("Fragrance");
         var child = await catalog.CategoryAsync("Perfume", parent);
+        var hiddenCategory = await catalog.CategoryAsync("Hidden Category", active: false);
+        await catalog.CategoryAsync("Hidden Child", hiddenCategory);
         await catalog.ProductAsync("Dior", "Sauvage", child);
         await catalog.ProductAsync("Dior", "Hidden", child, active: false);
         using var client = factory.CreateClient();
@@ -27,6 +29,8 @@ public sealed class SeoTests(BestSecretApiFactory factory) : IClassFixture<BestS
 
         Assert.Contains("https://bestsecret.test/", urls.Keys);
         Assert.Contains("https://bestsecret.test/en", urls.Keys);
+        Assert.Contains("https://bestsecret.test/mehsullar", urls.Keys);
+        Assert.Contains("https://bestsecret.test/en/products", urls.Keys);
         Assert.Contains("https://bestsecret.test/qadinlar", urls.Keys);
         Assert.Contains("https://bestsecret.test/en/women", urls.Keys);
         Assert.Contains("https://bestsecret.test/kateqoriya/fragrance", urls.Keys);
@@ -39,6 +43,10 @@ public sealed class SeoTests(BestSecretApiFactory factory) : IClassFixture<BestS
             l => l.Attribute("hreflang")!.Value == "x-default" && l.Attribute("href")!.Value == "https://bestsecret.test/mehsul/sauvage");
         Assert.Matches(@"^\d{4}-\d{2}-\d{2}$", product.Element(Sm + "lastmod")!.Value);
         Assert.Contains("https://bestsecret.test/en/product/sauvage", urls.Keys);
+        Assert.Contains(urls["https://bestsecret.test/en/product/sauvage"].Elements(Xhtml + "link"),
+            l => l.Attribute("hreflang")!.Value == "az" && l.Attribute("href")!.Value == "https://bestsecret.test/mehsul/sauvage");
+        Assert.All(urls.Where(entry => !entry.Key.Contains("/mehsul/") && !entry.Key.Contains("/en/product/")),
+            entry => Assert.Null(entry.Value.Element(Sm + "lastmod")));
         Assert.DoesNotContain(urls.Keys, k => k.Contains("hidden"));
     }
 
