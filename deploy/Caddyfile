@@ -1,0 +1,36 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+
+	@api path /api/* /sitemap.xml /robots.txt
+	handle @api {
+		reverse_proxy api:8080
+	}
+
+	@media path_regexp media ^/images/(products|categories|audiences|banners)/[0-9a-f-]{36}/[0-9a-f-]{36}-(400|800|1600)\.webp$
+	handle @media {
+		root * /srv
+		header {
+			Cache-Control "public, max-age=31536000, immutable"
+			match {
+				status 2xx
+			}
+		}
+		file_server
+	}
+
+	handle /images/* {
+		respond 404
+	}
+
+	handle {
+		reverse_proxy web:4000
+	}
+}

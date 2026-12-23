@@ -14,7 +14,8 @@ internal sealed class SetProductFlagsCommand(
     private const string ProductSql = """
         SELECT p.name_az AS "NameAz", p.name_en AS "NameEn",
                (SELECT count(*) FROM product_categories pc WHERE pc.product_id = p.id)::int AS "CategoryCount",
-               (SELECT count(*) FROM product_audiences pa WHERE pa.product_id = p.id)::int AS "AudienceCount"
+               (SELECT count(*) FROM product_audiences pa WHERE pa.product_id = p.id)::int AS "AudienceCount",
+               EXISTS (SELECT 1 FROM product_variants v WHERE v.product_id = p.id AND v.is_default) AS "HasDefaultVariant"
         FROM products p
         WHERE p.id = @id
         """;
@@ -41,10 +42,14 @@ internal sealed class SetProductFlagsCommand(
         {
             var violations = activeProductRules.Check(
                 product.NameAz.Trim(), product.NameEn.Trim(), product.CategoryCount, product.AudienceCount);
-            if (violations.Count > 0)
+            var errors = violations.GroupBy(v => v.Key).ToDictionary(g => g.Key, g => g.Select(v => v.Message).ToArray());
+            if (!product.HasDefaultVariant)
             {
-                throw new ProductValidationException(
-                    violations.GroupBy(v => v.Key).ToDictionary(g => g.Key, g => g.Select(v => v.Message).ToArray()));
+                errors["variants"] = ["An active product needs a priced variant."];
+            }
+            if (errors.Count > 0)
+            {
+                throw new ProductValidationException(errors);
             }
         }
 

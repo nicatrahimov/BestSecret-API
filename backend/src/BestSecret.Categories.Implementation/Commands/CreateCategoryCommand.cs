@@ -1,7 +1,6 @@
 using BestSecret.Categories.Commands;
 using BestSecret.Categories.Exceptions;
 using BestSecret.Categories.Implementation.Commands.Rows;
-using BestSecret.Categories.Implementation.Validators;
 using BestSecret.Categories.Models;
 using BestSecret.Common.Text;
 using BestSecret.Sql.Transactions;
@@ -24,6 +23,10 @@ internal sealed class CreateCategoryCommand(
         FROM categories c
         WHERE c.slug_az LIKE @slugAz || '%' OR c.slug_en LIKE @slugAz || '%'
            OR c.slug_az LIKE @slugEn || '%' OR c.slug_en LIKE @slugEn || '%'
+        """;
+
+    private const string ExistingImportSlugSql = """
+        SELECT c.id FROM categories c WHERE c.slug_az = @slug OR c.slug_en = @slug
         """;
 
     private const string NextSortOrderSql = """
@@ -64,8 +67,15 @@ internal sealed class CreateCategoryCommand(
             throw new CategoryValidationException(errors);
         }
 
-        var baseAz = slugGenerator.From(model.NameAz, "category");
-        var baseEn = slugGenerator.From(model.NameEn, "category");
+        var importSlug = model.ImportSlug is null ? null : slugGenerator.From(model.ImportSlug, "category");
+        if (importSlug is not null &&
+            await transaction.QuerySingleOrDefaultAsync<Guid?>(ExistingImportSlugSql, new { slug = importSlug }) is { } existing)
+        {
+            return existing;
+        }
+
+        var baseAz = importSlug ?? slugGenerator.From(model.NameAz, "category");
+        var baseEn = importSlug ?? slugGenerator.From(model.NameEn, "category");
         var taken = await transaction.QueryAsync<SlugRow>(TakenSlugsSql, new { slugAz = baseAz, slugEn = baseEn });
 
         // Slugs are unique across both languages: category lookups match slug_az OR slug_en.

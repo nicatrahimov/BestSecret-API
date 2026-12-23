@@ -6,6 +6,7 @@ using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Mappers;
 using BestSecret.Products.Implementation.Queries;
 using BestSecret.Products.Implementation.Validators;
+using BestSecret.Products.Models;
 using BestSecret.Products.Queries;
 using Microsoft.Extensions.DependencyInjection;
 

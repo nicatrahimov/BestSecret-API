@@ -1,0 +1,13 @@
+.git
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/.env
+**/.env.*
+**/launchSettings.json
+backend/tests
+backend/src/BestSecret.Api/data
+frontend
+deploy

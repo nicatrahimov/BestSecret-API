@@ -2,6 +2,10 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using BestSecret.Api.IntegrationTests.Infrastructure;
+using BestSecret.Products.Commands;
+using BestSecret.Products.Models;
+using BestSecret.Products.Queries;
+using Microsoft.Extensions.DependencyInjection;
 using SkiaSharp;
 
 namespace BestSecret.Api.IntegrationTests.Admin;
@@ -72,6 +76,42 @@ public sealed class AdminProductImagesTests(BestSecretApiFactory factory) : ICla
         var body = await response.Content.ReadAsStringAsync(Ct);
         var errors = JsonDocument.Parse(body).RootElement.GetProperty("errors");
         Assert.True(errors.TryGetProperty("files", out _));
+    }
+
+    [Fact]
+    public async Task Replacing_imported_images_keeps_uploaded_images_and_publishes_the_new_file()
+    {
+        var id = await NewProductAsync("Imported Photos");
+        using var client = await factory.CreateAdminClientAsync();
+        var uploaded = await UploadAsync(client, id, ("manual.png", Png(500, 400)));
+        var manualKey = uploaded[0].GetProperty("fileKey").GetString();
+        await using var scope = factory.Services.CreateAsyncScope();
+        var current = (await scope.ServiceProvider.GetRequiredService<IGetAdminProductQuery>().QueryAsync(id))!;
+        var command = scope.ServiceProvider.GetRequiredService<ISaveProductCommand>();
+        var model = new SaveProductModel(current.Brand, current.NameAz, current.NameEn, null, null, null, null,
+            true, false, false, false, 0, "imported-photo-fixture", current.CategoryIds, current.AudienceIds,
+            [.. current.Variants.Select(variant =>
+                new SaveVariantModel(variant.Id, variant.Volume, null, null, null, null, variant.Price, null, true, variant.IsDefault))]);
+        using var first = new MemoryStream(Png(500, 500));
+        await command.ExecuteAsync(id, model with
+        {
+            ImportedImages = new ImportedProductImages(["https://images.example.com/first.png"], [first])
+        });
+        var before = await PublicDetailAsync(client, id);
+        var oldKey = before.GetProperty("images")[1].GetProperty("fileKey").GetString()!;
+
+        using var replacement = new MemoryStream(Png(650, 500));
+        await command.ExecuteAsync(id, model with
+        {
+            ImportedImages = new ImportedProductImages(["https://images.example.com/replacement.png"], [replacement])
+        });
+
+        var detail = await PublicDetailAsync(client, id);
+        var keys = detail.GetProperty("images").EnumerateArray().Select(image => image.GetProperty("fileKey").GetString()).ToArray();
+        Assert.Equal(2, keys.Length);
+        Assert.Contains(manualKey, keys);
+        Assert.DoesNotContain(oldKey, keys);
+        Assert.Equal(6, FilesOnDisk(id).Length);
     }
 
     [Fact]
