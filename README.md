@@ -48,6 +48,16 @@ The platform combines a responsive customer-facing store with an administration 
 | Database | PostgreSQL |
 | Order integration | WhatsApp |
 
+## Local Development
+
+On Windows, use Windows PowerShell 5.1 or newer, Docker Desktop, the .NET 10 SDK, and Node 24.15 or later in Node 24. Copy `.env.example` to `.env` once and fill in the three credentials. An existing local database needs its current PostgreSQL password.
+
+```powershell
+.\dev.ps1
+```
+
+The script starts PostgreSQL, the API at port 5080, and Angular at port 4200. It installs frontend dependencies when needed and prints the storefront and admin addresses once they are ready. Press Ctrl+C to stop the API and Angular. PostgreSQL and its data stay available for the next run. See the [production deployment guide](deploy/README.md) for the VPS workflow.
+
 ## Order Flow
 
 ```mermaid
