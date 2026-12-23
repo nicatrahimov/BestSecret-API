@@ -1,0 +1,70 @@
+<div class="admin-page-heading">
+  <h1>{{ 'admin.management.audiences' | transloco }}</h1>
+</div>
+<app-admin-load-state
+  [loading]="audiences.isLoading()"
+  [failed]="!!audiences.error()"
+  (retry)="audiences.reload()"
+/>
+<app-admin-feedback [operation]="operation" />
+@if (audiences.hasValue()) {
+  <div
+    class="admin-management-actions"
+    role="group"
+    [attr.aria-label]="'admin.management.audiences' | transloco"
+  >
+    @for (item of audiences.value(); track item.id) {
+      <button
+        type="button"
+        class="admin-button admin-toggle"
+        [attr.aria-pressed]="selection() === item.id"
+        [disabled]="operation.busy()"
+        (click)="open(item)"
+      >
+        {{ language.name(item) }}
+      </button>
+    } @empty {
+      <p>{{ 'admin.management.noAudiences' | transloco }}</p>
+    }
+  </div>
+  @if (selected(); as item) {
+    <section class="admin-card admin-management-form" aria-labelledby="audience-editor">
+      <h2 id="audience-editor" [adminEditorFocus]="item.id">{{ language.name(item) }}</h2>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset
+          [disabled]="operation.busy() || audiences.isLoading()"
+          class="admin-management-grid"
+        >
+          <label
+            >{{ 'admin.editor.nameAz' | transloco
+            }}<input formControlName="nameAz" maxlength="100" required
+          /></label>
+          <label
+            >{{ 'admin.editor.nameEn' | transloco
+            }}<input formControlName="nameEn" maxlength="100" required
+          /></label>
+          <label
+            >{{ 'admin.management.taglineAz' | transloco
+            }}<input formControlName="taglineAz" maxlength="200"
+          /></label>
+          <label
+            >{{ 'admin.management.taglineEn' | transloco
+            }}<input formControlName="taglineEn" maxlength="200"
+          /></label>
+          <button class="admin-button admin-button--primary" type="submit">
+            {{ 'admin.management.save' | transloco }}
+          </button>
+        </fieldset>
+      </form>
+      @for (active of [item]; track active.id) {
+        <app-managed-image
+          kind="audiences"
+          [itemId]="active.id"
+          [imageKey]="active.imageKey"
+          [disabled]="operation.busy()"
+          (changed)="audiences.reload()"
+        />
+      }
+    </section>
+  }
+}

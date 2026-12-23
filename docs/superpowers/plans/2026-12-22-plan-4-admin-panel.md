@@ -1,0 +1,10 @@
+# Plan 4 — Admin panel
+
+The Angular app loads the browser-rendered admin at `/admin`. The admin uses the existing same-origin API and its HttpOnly session cookie. Its interface language is independent of storefront URLs.
+
+1. **Admin access and catalog overview — implemented.** The browser signs in and out through the admin API, checks the existing session on protected routes, and sends the user back to sign-in after expiry. The dashboard and product list use live API data, including search, filters, pagination, flag updates, and confirmed deletion.
+2. **Product editor — implemented.** Create and edit AZ and EN names, slugs, descriptions, variants, category and audience assignments, and flags. Preview discounts and protect unsaved changes. After the first save assigns a product ID, upload photographs and set the main image by ordering them with drag and drop or buttons. Save the image order and bilingual alt text in the image section.
+3. **Store content and access — implemented.** Manage the category tree, order sibling categories, edit audience text and images, and create or update banners. Edit contact and social details in Store settings, change your own password, and create, reset, or delete other admin accounts. The browser exercises these operations against the existing API.
+4. **Verification — completed locally.** Checked AZ and EN in Chromium for all eight protected admin routes and sign-in, including 320 px and 768 px layouts. Verified keyboard sign-in, section navigation, skip links, editor focus, category and variant ordering, and image ordering. Checked that API validation keeps the form contents available for correction.
+
+An isolated PostgreSQL database and the existing API backed the browser tests. A product created through the admin with bilingual text, variants, and a photo appeared in both storefront catalogs and opened on both server-rendered product pages. The photo loaded and the AZ product page's language switch opened the corresponding EN page. The test removed the product afterwards. The full-stack Playwright CI job remains part of Plan 5.

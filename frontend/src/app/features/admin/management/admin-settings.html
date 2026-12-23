@@ -1,0 +1,90 @@
+<div class="admin-page-heading">
+  <h1>{{ 'admin.management.settings' | transloco }}</h1>
+</div>
+<app-admin-load-state
+  [loading]="settings.isLoading()"
+  [failed]="!!settings.error()"
+  (retry)="settings.reload()"
+/>
+<app-admin-feedback [operation]="operation" />
+@if (settings.hasValue()) {
+  <section class="admin-card admin-management-form" aria-labelledby="store-settings">
+    <div class="admin-management-row">
+      <h2 id="store-settings">{{ 'admin.management.contacts' | transloco }}</h2>
+      <span class="admin-chip">{{ settings.value().currencyCode }}</span>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <fieldset class="admin-management-grid" [disabled]="operation.busy() || settings.isLoading()">
+        <label
+          >{{ 'admin.management.whatsapp' | transloco
+          }}<input
+            type="tel"
+            inputmode="numeric"
+            formControlName="whatsappNumber"
+            maxlength="15"
+            placeholder="994…"
+            required
+        /></label>
+        <label
+          >{{ 'admin.management.phone' | transloco
+          }}<input type="tel" formControlName="phoneDisplay" maxlength="30"
+        /></label>
+        <label
+          >{{ 'admin.management.email' | transloco }}<input type="email" formControlName="email"
+        /></label>
+        <label
+          >{{ 'admin.management.addressAz' | transloco
+          }}<input formControlName="addressAz" maxlength="300"
+        /></label>
+        <label
+          >{{ 'admin.management.addressEn' | transloco
+          }}<input formControlName="addressEn" maxlength="300"
+        /></label>
+        <label>Instagram<input type="url" formControlName="instagramUrl" /></label>
+        <label>Facebook<input type="url" formControlName="facebookUrl" /></label>
+        <label>TikTok<input type="url" formControlName="tiktokUrl" /></label>
+        <button class="admin-button admin-button--primary" type="submit">
+          {{ 'admin.management.save' | transloco }}
+        </button>
+      </fieldset>
+    </form>
+  </section>
+}
+<section class="admin-card admin-management-form" aria-labelledby="own-password">
+  <h2 id="own-password" tabindex="-1">{{ 'admin.management.ownPassword' | transloco }}</h2>
+  <form [formGroup]="passwords" (ngSubmit)="changePassword()">
+    <fieldset class="admin-management-grid" [disabled]="operation.busy()">
+      <label
+        >{{ 'admin.management.currentPassword' | transloco
+        }}<input
+          type="password"
+          autocomplete="current-password"
+          formControlName="currentPassword"
+          maxlength="128"
+          required
+      /></label>
+      <label
+        >{{ 'admin.management.newPassword' | transloco
+        }}<input
+          type="password"
+          autocomplete="new-password"
+          formControlName="newPassword"
+          minlength="10"
+          maxlength="128"
+          required
+      /></label>
+      <label
+        >{{ 'admin.management.confirmPassword' | transloco
+        }}<input
+          type="password"
+          autocomplete="new-password"
+          formControlName="confirmation"
+          maxlength="128"
+          required
+      /></label>
+      <button class="admin-button admin-button--primary" type="submit">
+        {{ 'admin.management.updatePassword' | transloco }}
+      </button>
+    </fieldset>
+  </form>
+</section>

@@ -1,0 +1,150 @@
+<section class="admin-card product-images" aria-labelledby="product-images">
+  <div class="image-heading">
+    <h2 id="product-images" tabindex="-1">{{ 'admin.editor.images' | transloco }}</h2>
+    @if (changed()) {
+      <button
+        class="admin-button admin-button--primary"
+        type="button"
+        [disabled]="busy()"
+        (click)="saveOrder()"
+      >
+        {{ 'admin.editor.saveOrder' | transloco }}
+      </button>
+    }
+  </div>
+  <p>{{ 'admin.editor.imageOrderHint' | transloco }}</p>
+  <div class="image-upload">
+    <label>
+      {{ 'admin.editor.chooseImages' | transloco }}
+      <input
+        #picker
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp"
+        [disabled]="busy()"
+        (change)="acceptFiles(picker)"
+      />
+    </label>
+    @if (files().length) {
+      <button
+        class="admin-button admin-button--primary"
+        type="button"
+        [disabled]="busy()"
+        (click)="upload()"
+      >
+        {{ 'admin.editor.uploadCount' | transloco: { count: files().length } }}
+      </button>
+      <button class="admin-button" type="button" [disabled]="busy()" (click)="clearFiles()">
+        {{ 'admin.editor.clearFiles' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (notice(); as key) {
+    @if (key === 'badFiles' || key === 'imageFailed') {
+      <div role="alert" class="admin-alert">
+        {{ 'admin.editor.' + key | transloco }}
+        @if (errors().length) {
+          <ul>
+            @for (error of errors(); track error) {
+              <li>{{ error }}</li>
+            }
+          </ul>
+        }
+      </div>
+      @if (key === 'imageFailed') {
+        <button class="admin-button" type="button" [disabled]="busy()" (click)="reload()">
+          {{ 'admin.editor.reloadImages' | transloco }}
+        </button>
+      }
+    } @else {
+      <p role="status">{{ 'admin.editor.' + key | transloco }}</p>
+    }
+  }
+  @if (busy()) {
+    <p role="status">{{ 'admin.editor.saving' | transloco }}</p>
+  }
+
+  <ol class="image-list">
+    @for (image of images(); track image.id; let index = $index) {
+      <li
+        (dragover)="allowDrop($event)"
+        (drop)="drop($event, index)"
+        [class.dragging]="dragging() === image.id"
+      >
+        <img
+          [src]="imagePath(image.fileKey, 400)"
+          alt=""
+          width="72"
+          height="72"
+          [draggable]="!busy()"
+          (dragstart)="startDrag($event, image.id)"
+          (dragend)="dragging.set(null)"
+        />
+        <div class="image-caption">
+          <span
+            >{{ 'admin.editor.imageNumber' | transloco: { number: index + 1 } }}
+            @if (index === 0) {
+              · {{ 'admin.editor.mainImage' | transloco }}
+            }
+          </span>
+          <div class="image-alt">
+            <label
+              >{{ 'admin.editor.altAz' | transloco }}
+              <input
+                #az
+                type="text"
+                maxlength="200"
+                [value]="image.altAz ?? ''"
+                [disabled]="busy()"
+                (input)="alt(image.id, 'altAz', az.value)"
+              />
+            </label>
+            <label
+              >{{ 'admin.editor.altEn' | transloco }}
+              <input
+                #en
+                type="text"
+                maxlength="200"
+                [value]="image.altEn ?? ''"
+                [disabled]="busy()"
+                (input)="alt(image.id, 'altEn', en.value)"
+              />
+            </label>
+          </div>
+        </div>
+        <div class="image-actions">
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="busy() || index === 0"
+            data-reorder
+            [attr.aria-label]="'admin.editor.moveImageUp' | transloco: { number: index + 1 }"
+            (click)="move(index, index - 1, $event)"
+          >
+            ↑
+          </button>
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="busy() || index === images().length - 1"
+            data-reorder
+            [attr.aria-label]="'admin.editor.moveImageDown' | transloco: { number: index + 1 }"
+            (click)="move(index, index + 1, $event)"
+          >
+            ↓
+          </button>
+          <button
+            class="admin-button admin-danger"
+            type="button"
+            [disabled]="busy()"
+            [attr.aria-label]="'admin.editor.deleteImage' | transloco: { number: index + 1 }"
+            (click)="remove(image.id)"
+          >
+            {{ 'admin.delete' | transloco }}
+          </button>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

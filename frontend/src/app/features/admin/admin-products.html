@@ -1,0 +1,155 @@
+<div class="admin-page-heading">
+  <h1>{{ 'admin.products' | transloco }}</h1>
+  <a class="admin-button admin-button--primary" routerLink="/admin/products/new">
+    {{ 'admin.editor.add' | transloco }}
+  </a>
+</div>
+<form class="admin-card admin-filters" [formGroup]="form" (ngSubmit)="search()">
+  <label>
+    {{ 'admin.search' | transloco }}
+    <input type="search" formControlName="q" maxlength="100" />
+  </label>
+  <label>
+    <span id="admin-status-label">{{ 'admin.status' | transloco }}</span>
+    <select formControlName="status" aria-labelledby="admin-status-label">
+      @for (status of statuses; track status) {
+        <option [value]="status">{{ 'admin.statuses.' + status | transloco }}</option>
+      }
+    </select>
+  </label>
+  @if (options.hasValue()) {
+    <label>
+      <span id="admin-category-label">{{ 'admin.category' | transloco }}</span>
+      <select formControlName="categoryId" aria-labelledby="admin-category-label">
+        <option value="">{{ 'admin.allCategories' | transloco }}</option>
+        @for (category of options.value().categories; track category.id) {
+          <option [value]="category.id">{{ language.name(category) }}</option>
+          @for (child of category.children; track child.id) {
+            <option [value]="child.id">↳ {{ language.name(child) }}</option>
+          }
+        }
+      </select>
+    </label>
+    <label>
+      <span id="admin-audience-label">{{ 'admin.audience' | transloco }}</span>
+      <select formControlName="audience" aria-labelledby="admin-audience-label">
+        <option value="">{{ 'admin.allAudiences' | transloco }}</option>
+        @for (audience of options.value().audiences; track audience.id) {
+          <option [value]="audience.code">{{ language.name(audience) }}</option>
+        }
+      </select>
+    </label>
+  } @else if (options.error()) {
+    <div>
+      <p role="alert">{{ 'admin.filtersFailed' | transloco }}</p>
+      <button class="admin-button" type="button" (click)="options.reload()">
+        {{ 'admin.retry' | transloco }}
+      </button>
+    </div>
+  }
+  <button class="admin-button admin-button--primary" type="submit" [disabled]="saving()">
+    {{ 'admin.apply' | transloco }}
+  </button>
+</form>
+
+@if (mutationFailed()) {
+  <p class="admin-alert" role="alert">{{ 'admin.saveFailed' | transloco }}</p>
+}
+@if (products.isLoading() && !products.hasValue()) {
+  <p role="status">{{ 'admin.loading' | transloco }}</p>
+} @else if (products.error()) {
+  <p class="admin-alert" role="alert">{{ 'admin.requestFailed' | transloco }}</p>
+  <button class="admin-button" type="button" (click)="products.reload()">
+    {{ 'admin.retry' | transloco }}
+  </button>
+} @else if (products.hasValue()) {
+  @let pageData = products.value();
+  <p class="admin-count" aria-live="polite">
+    {{ 'admin.resultCount' | transloco: { count: pageData.totalCount } }}
+  </p>
+  @if (pageData.items.length) {
+    <ul class="admin-products" [attr.aria-busy]="products.isLoading()">
+      @for (item of pageData.items; track item.id) {
+        <li class="admin-card admin-product">
+          @if (item.imageKey) {
+            <img
+              [src]="imagePath(item.imageKey, 400)"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+            />
+          }
+          <div class="admin-product-name">
+            <span>{{ item.brand }}</span>
+            <h2>
+              <a [routerLink]="['/admin/products', item.id]">
+                {{ language.name(item) || ('admin.unnamed' | transloco) }}
+              </a>
+            </h2>
+          </div>
+          <div class="admin-product-meta">
+            <strong>{{ item.salePrice ?? item.price | currency: 'AZN' : 'code' : '1.0-2' }}</strong>
+            @if (item.salePrice !== null) {
+              <del>{{ item.price | currency: 'AZN' : 'code' : '1.0-2' }}</del>
+            }
+            <span>{{ 'admin.variantCount' | transloco: { count: item.variantCount } }}</span>
+            @if (!item.inStock) {
+              <span class="admin-chip">{{ 'admin.outOfStock' | transloco }}</span>
+            }
+            @if (item.needsAttention) {
+              <span class="admin-chip">{{ 'admin.statuses.needsAttention' | transloco }}</span>
+            }
+          </div>
+          <div class="admin-product-flags" role="group" [attr.aria-label]="language.name(item)">
+            <a class="admin-button" [routerLink]="['/admin/products', item.id]">
+              {{ 'admin.editor.edit' | transloco }}
+            </a>
+            @for (flag of flags; track flag) {
+              <button
+                class="admin-button admin-toggle"
+                type="button"
+                [attr.aria-pressed]="item[flag]"
+                [disabled]="saving() || products.isLoading()"
+                (click)="toggle(item, flag)"
+              >
+                {{ 'admin.flags.' + flag | transloco }}
+              </button>
+            }
+            <button
+              class="admin-button admin-danger"
+              type="button"
+              [disabled]="saving() || products.isLoading()"
+              (click)="remove(item)"
+            >
+              {{ 'admin.delete' | transloco }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="admin-card">{{ 'admin.noProducts' | transloco }}</p>
+  }
+  @if (pageCount() > 1) {
+    <nav class="admin-pagination" [attr.aria-label]="'admin.pagination' | transloco">
+      <button
+        class="admin-button"
+        type="button"
+        [disabled]="pageData.page <= 1 || saving()"
+        (click)="page(pageData.page - 1)"
+      >
+        {{ 'admin.previous' | transloco }}
+      </button>
+      <span>{{ 'admin.page' | transloco: { page: pageData.page, total: pageCount() } }}</span>
+      <button
+        class="admin-button"
+        type="button"
+        [disabled]="pageData.page >= pageCount() || saving()"
+        (click)="page(pageData.page + 1)"
+      >
+        {{ 'admin.next' | transloco }}
+      </button>
+    </nav>
+  }
+}
