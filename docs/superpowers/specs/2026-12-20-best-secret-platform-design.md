@@ -68,7 +68,7 @@ The developer (the user) knows .NET well. The backend must follow the layout and
 Calls made by the designer (the user reviewed and accepted the summary):
 
 - Translations stored as `_en` / `_az` columns, not translation tables (only two languages; simpler queries).
-- Every product has **at least one variant**; price, sale price and availability live on the variant (one pricing rule).
+- Every active product has **at least one variant**. Price, sale price and availability live on the variant. An inactive import draft awaiting a valid price may have no variants.
 - Admin is part of the same Angular app under `/admin`, lazy-loaded, browser-rendered only.
 - Admin auth: username + hashed password, JWT in an httpOnly cookie, first admin seeded from environment variables.
 - Photos resized to WebP on upload, stored on a persistent volume, served by Caddy.
@@ -165,7 +165,7 @@ Unique: `slug_az`, `slug_en`, `external_ref` (where not null; the source URL or 
 
 **product_variants**
 `id, product_id (FK, cascade), sort_order, volume (nullable, e.g. '100 ml'), color_az, color_en, color_code (e.g. '03'), color_hex (e.g. '#d9b08c'), price numeric(10,2), sale_price numeric(10,2) nullable, in_stock bool, is_default bool`
-Checks: `price > 0`, `sale_price IS NULL OR (sale_price >= 0 AND sale_price < price)`. Exactly one `is_default` per product (enforced in the save command; partial unique index `WHERE is_default`). A product must have ≥ 1 variant.
+The database requires `price > 0` and `sale_price IS NULL OR (sale_price >= 0 AND sale_price < price)`. The save command and the partial unique index `WHERE is_default` enforce one default per product with variants. Active products must have ≥ 1 variant.
 
 **product_images**
 `id, product_id (FK, cascade), sort_order, file_key, alt_az, alt_en, width, height`

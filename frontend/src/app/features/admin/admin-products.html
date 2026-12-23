@@ -89,7 +89,13 @@
             </h2>
           </div>
           <div class="admin-product-meta">
-            <strong>{{ item.salePrice ?? item.price | currency: 'AZN' : 'code' : '1.0-2' }}</strong>
+            @if (item.variantCount > 0) {
+              <strong>{{
+                item.salePrice ?? item.price | currency: 'AZN' : 'code' : '1.0-2'
+              }}</strong>
+            } @else {
+              <span class="admin-chip">{{ 'admin.priceMissing' | transloco }}</span>
+            }
             @if (item.salePrice !== null) {
               <del>{{ item.price | currency: 'AZN' : 'code' : '1.0-2' }}</del>
             }

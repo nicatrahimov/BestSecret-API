@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text.Json;
 using BestSecret.Common.Implementation.Text;
+using BestSecret.Logging;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands;
 using BestSecret.Products.Implementation.Commands.Rows;
@@ -8,6 +9,7 @@ using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Validators;
 using BestSecret.Products.Models;
 using BestSecret.Sql.Transactions;
+using BestSecret.Storage;
 using NSubstitute;
 
 namespace BestSecret.Products.Tests.Commands;
@@ -16,6 +18,7 @@ public sealed class SaveProductCommandTests
 {
     private readonly IBestSecretTransactionFactory _transactionFactory = Substitute.For<IBestSecretTransactionFactory>();
     private readonly IBestSecretTransaction _transaction = Substitute.For<IBestSecretTransaction>();
+    private readonly IImageStore _imageStore = Substitute.For<IImageStore>();
     private readonly Guid _categoryId = Guid.CreateVersion7();
     private readonly Guid _audienceId = Guid.CreateVersion7();
     private readonly SaveProductCommand _command;
@@ -31,7 +34,7 @@ public sealed class SaveProductCommandTests
         var searchTextBuilder = new SearchTextBuilder();
         _command = new SaveProductCommand(
             _transactionFactory, new SaveProductValidator(new ActiveProductRules()), new SlugGenerator(searchTextBuilder),
-            new ProductSearchTextComposer(searchTextBuilder));
+            new ProductSearchTextComposer(searchTextBuilder), _imageStore, Substitute.For<IBestSecretLogger>());
     }
 
     private void FoundCategories(params CategoryRow[] rows) =>
@@ -108,6 +111,26 @@ public sealed class SaveProductCommandTests
         Assert.DoesNotContain(Executed(), e => e.Sql.StartsWith("UPDATE products"));
         Assert.Equal(id, Product().GetProperty("id").GetGuid());
         await _transaction.Received(1).CommitAsync();
+    }
+
+    [Fact]
+    public async Task A_failed_imported_image_rolls_back_the_product_and_removes_only_the_new_file()
+    {
+        using var first = new MemoryStream([1]);
+        using var second = new MemoryStream([2]);
+        _transaction.QueryAsync<string>(Arg.Any<string>(), Arg.Any<object?>()).Returns(["products/old-image"]);
+        _imageStore.SaveAsync(first, Arg.Any<string>()).Returns(new StoredImageModel("products/new-image", 2, 2));
+        _imageStore.SaveAsync(second, Arg.Any<string>()).Returns(Task.FromException<StoredImageModel>(new IOException("Failed to store image.")));
+        var model = Model() with
+        {
+            ImportedImages = new ImportedProductImages(["https://example.com/1", "https://example.com/2"], [first, second])
+        };
+
+        await Assert.ThrowsAsync<IOException>(() => _command.ExecuteAsync(null, model));
+
+        await _transaction.DidNotReceive().CommitAsync();
+        await _imageStore.Received(1).DeleteAsync("products/new-image");
+        await _imageStore.DidNotReceive().DeleteAsync("products/old-image");
     }
 
     [Fact]

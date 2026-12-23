@@ -1,0 +1,31 @@
+{
+  "categories": [
+    { "key": "perfumes", "nameAz": "Ətirlər", "nameEn": "Perfumes" },
+    { "key": "makeup", "nameAz": "Makiyaj", "nameEn": "Makeup" }
+  ],
+  "products": [
+    {
+      "externalRef": "e2e:cedar",
+      "brand": "Best Secret",
+      "nameAz": "Sidr ətri",
+      "nameEn": "Cedar Perfume",
+      "categoryKeys": ["perfumes"],
+      "audienceCodes": ["men"],
+      "variants": [
+        { "volume": "100 ml", "price": 100, "salePrice": 80, "inStock": true, "isDefault": true },
+        { "volume": "60 ml", "price": 60, "inStock": true }
+      ]
+    },
+    {
+      "externalRef": "e2e:foundation",
+      "brand": "Best Secret",
+      "nameAz": "Maye tonal krem",
+      "nameEn": "Liquid Foundation",
+      "categoryKeys": ["makeup"],
+      "audienceCodes": ["women"],
+      "variants": [
+        { "colorAz": "Bej", "colorEn": "Beige", "colorCode": "03", "price": 35, "inStock": true }
+      ]
+    }
+  ]
+}

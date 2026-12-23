@@ -27,7 +27,7 @@ internal sealed partial class SaveProductValidator(IActiveProductRules activePro
 
         var nameAz = model.NameAz?.Trim() ?? string.Empty;
         var nameEn = model.NameEn?.Trim() ?? string.Empty;
-        if (nameAz.Length == 0 && nameEn.Length == 0)
+        if (nameAz.Length == 0 && nameEn.Length == 0 && (!model.AllowIncompleteImport || model.IsActive))
         {
             Add(errors, "nameAz", "At least one name is required.");
             Add(errors, "nameEn", "At least one name is required.");
@@ -61,7 +61,8 @@ internal sealed partial class SaveProductValidator(IActiveProductRules activePro
     private void ValidateVariants(Dictionary<string, List<string>> errors, SaveProductModel model)
     {
         var variants = model.Variants;
-        if (variants is not { Count: > 0 } || variants.Count > MaxVariants)
+        var minimum = model.AllowIncompleteImport && !model.IsActive ? 0 : 1;
+        if (variants is null || variants.Count < minimum || variants.Count > MaxVariants)
         {
             Add(errors, "variants", $"A product needs between 1 and {MaxVariants} variants.");
             if (variants is null)

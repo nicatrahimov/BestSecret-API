@@ -19,7 +19,7 @@ internal sealed class DevCatalogMapper : IDevCatalogMapper
         return new SaveProductModel(
             entry.Brand, entry.NameAz, entry.NameEn, null, null,
             entry.DescriptionAz, entry.DescriptionEn,
-            entry.IsActive, entry.IsFeatured, entry.IsBestSeller, entry.IsNew,
+            entry.IsActive ?? false, entry.IsFeatured, entry.IsBestSeller, entry.IsNew,
             position + 1, entry.ExternalRef,
             [.. entry.CategoryKeys.Select(key => categoryIds[key])],
             [.. entry.AudienceCodes.Select(code => audienceIds[code])],

@@ -3,6 +3,7 @@ using BestSecret.Categories.Implementation.Builders;
 using BestSecret.Categories.Implementation.Commands;
 using BestSecret.Categories.Implementation.Queries;
 using BestSecret.Categories.Implementation.Validators;
+using BestSecret.Categories.Models;
 using BestSecret.Categories.Queries;
 using Microsoft.Extensions.DependencyInjection;
 

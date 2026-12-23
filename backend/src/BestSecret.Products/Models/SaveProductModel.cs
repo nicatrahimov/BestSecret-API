@@ -18,4 +18,9 @@ public sealed record SaveProductModel(
     string? ExternalRef,
     ImmutableList<Guid> CategoryIds,
     ImmutableList<Guid> AudienceIds,
-    ImmutableList<SaveVariantModel> Variants);
+    ImmutableList<SaveVariantModel> Variants)
+{
+    public bool AllowIncompleteImport { get; init; }
+
+    public ImportedProductImages? ImportedImages { get; init; }
+}

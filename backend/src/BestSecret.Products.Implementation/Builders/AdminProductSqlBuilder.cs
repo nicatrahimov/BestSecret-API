@@ -20,7 +20,8 @@ internal sealed class AdminProductSqlBuilder(ISearchTextBuilder searchTextBuilde
     public string NeedsAttentionExpression { get; } = """
         NOT p.is_active AND (p.name_az = '' OR p.name_en = ''
             OR NOT EXISTS (SELECT 1 FROM product_categories pc WHERE pc.product_id = p.id)
-            OR NOT EXISTS (SELECT 1 FROM product_audiences pa WHERE pa.product_id = p.id))
+            OR NOT EXISTS (SELECT 1 FROM product_audiences pa WHERE pa.product_id = p.id)
+            OR NOT EXISTS (SELECT 1 FROM product_variants v WHERE v.product_id = p.id AND v.is_default))
         """;
 
     public (string Where, Dictionary<string, object?> Parameters) BuildWhere(AdminProductFilterModel filter)

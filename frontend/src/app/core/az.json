@@ -146,6 +146,7 @@
     "loginDescription": "Mağazanı idarə etmək üçün hesabınıza daxil olun.",
     "username": "İstifadəçi adı",
     "usernameRequired": "İstifadəçi adını yazın.",
+    "priceMissing": "Qiymət təyin edilməyib",
     "passwordRequired": "Şifrəni yazın.",
     "password": "Şifrə",
     "signingIn": "Giriş yoxlanılır…",

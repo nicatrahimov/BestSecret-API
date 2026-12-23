@@ -146,6 +146,7 @@
     "loginDescription": "Sign in to manage your store.",
     "username": "Username",
     "usernameRequired": "Enter your username.",
+    "priceMissing": "Price missing",
     "passwordRequired": "Enter your password.",
     "password": "Password",
     "signingIn": "Signing in…",

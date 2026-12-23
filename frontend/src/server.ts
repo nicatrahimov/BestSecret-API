@@ -5,12 +5,41 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import { randomBytes } from 'node:crypto';
 import { join, resolve } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+const enableCsp = process.env['ENABLE_CSP'] === 'true';
+const nonceMarker = '__BESTSECRET_CSP_NONCE__';
+
+async function secureDocument(response: Response) {
+  if (!enableCsp || !response.headers.get('content-type')?.includes('text/html')) return response;
+
+  const nonce = randomBytes(18).toString('base64');
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  headers.delete('etag');
+  headers.set('cache-control', 'no-store');
+  headers.set(
+    'content-security-policy',
+    [
+      "default-src 'self'",
+      `script-src 'self' 'nonce-${nonce}'`,
+      `style-src 'self' 'nonce-${nonce}'`,
+      "style-src-attr 'unsafe-inline'",
+      "img-src 'self' data:",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+    ].join('; '),
+  );
+  const html = await response.text();
+  return new Response(html.replaceAll(nonceMarker, nonce), { status: response.status, headers });
+}
 
 const developmentImages = process.env['DEV_IMAGE_ROOT'];
 if (developmentImages) {
@@ -31,13 +60,15 @@ if (developmentImages) {
 /**
  * Serve static files from /browser
  */
-app.use(
-  express.static(browserDistFolder, {
-    maxAge: '1y',
-    index: false,
-    redirect: false,
-  }),
-);
+const serveAssets = express.static(browserDistFolder, {
+  maxAge: '1y',
+  index: false,
+  redirect: false,
+});
+app.use((req, res, next) => {
+  if (enableCsp && decodeURI(req.path).endsWith('.html')) return next();
+  serveAssets(req, res, next);
+});
 
 /**
  * Handle all other requests by rendering the Angular application.
@@ -45,7 +76,9 @@ app.use(
 app.use((req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
+    .then(async (response) =>
+      response ? writeResponseToNodeResponse(await secureDocument(response), res) : next(),
+    )
     .catch(next);
 });
 

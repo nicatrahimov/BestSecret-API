@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:e2e": "playwright test",
     "serve:ssr:best-secret": "node dist/best-secret/server/server.mjs",
     "lint": "eslint .",
     "format:check": "prettier --check ."
@@ -35,6 +36,7 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/express": "^5.0.1",
     "@types/node": "^22.12.0",
     "angular-eslint": "22.8.0",

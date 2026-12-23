@@ -1,3 +1,4 @@
+using System.Net;
 using BestSecret.Admins.Implementation;
 using BestSecret.Audiences.Implementation;
 using BestSecret.Categories.Implementation;
@@ -12,14 +13,28 @@ using BestSecret.Products.Implementation;
 using BestSecret.Settings.Implementation;
 using BestSecret.Sql.Implementation;
 using BestSecret.Storage.Implementation;
+using Microsoft.AspNetCore.HttpOverrides;
 using Scalar.AspNetCore;
 
 namespace BestSecret.Api;
 
-public sealed class Startup(IHostEnvironment environment)
+public sealed class Startup(IHostEnvironment environment, IConfiguration configuration)
 {
     public void ConfigureServices(IServiceCollection services)
     {
+        if (configuration["ReverseProxy:Address"] is { Length: > 0 } address)
+        {
+            var proxy = IPAddress.Parse(address);
+            services.Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+                options.KnownIPNetworks.Clear();
+                options.KnownProxies.Clear();
+                options.KnownProxies.Add(proxy);
+                options.ForwardLimit = 1;
+            });
+        }
+
         // Registered first so migrations run before any other hosted service starts.
         services.AddHostedService<DatabaseMigrationHostedService>();
 
@@ -50,6 +65,10 @@ public sealed class Startup(IHostEnvironment environment)
     {
         var config = app.ApplicationServices.GetRequiredService<IBestSecretConfiguration>();
 
+        if (configuration["ReverseProxy:Address"] is { Length: > 0 })
+        {
+            app.UseForwardedHeaders();
+        }
         app.UseExceptionHandler();
         app.UseStatusCodePages();
         app.UseRouting();

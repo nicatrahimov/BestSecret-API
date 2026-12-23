@@ -1,4 +1,5 @@
 using BestSecret.Common.Text;
+using BestSecret.Logging;
 using BestSecret.Products.Commands;
 using BestSecret.Products.Exceptions;
 using BestSecret.Products.Implementation.Commands.Rows;
@@ -6,6 +7,7 @@ using BestSecret.Products.Implementation.Composers;
 using BestSecret.Products.Implementation.Validators;
 using BestSecret.Products.Models;
 using BestSecret.Sql.Transactions;
+using BestSecret.Storage;
 
 namespace BestSecret.Products.Implementation.Commands;
 
@@ -13,7 +15,9 @@ internal sealed class SaveProductCommand(
     IBestSecretTransactionFactory transactionFactory,
     ISaveProductValidator validator,
     ISlugGenerator slugGenerator,
-    IProductSearchTextComposer searchTextComposer) : ISaveProductCommand
+    IProductSearchTextComposer searchTextComposer,
+    IImageStore imageStore,
+    IBestSecretLogger logger) : ISaveProductCommand
 {
     private const string ExistingProductSql = """
         SELECT p.slug_az AS "SlugAz", p.slug_en AS "SlugEn"
@@ -105,6 +109,24 @@ internal sealed class SaveProductCommand(
 
     private const string InsertAudienceLinkSql = """
         INSERT INTO product_audiences (product_id, audience_id) VALUES (@productId, @linkId)
+        """;
+
+    private const string RemoveImportedImagesSql = """
+        DELETE FROM product_images WHERE product_id = @productId AND is_imported
+        RETURNING file_key AS "FileKey"
+        """;
+
+    private const string NextImageOrderSql = """
+        SELECT COALESCE(MAX(sort_order) + 1, 0) FROM product_images WHERE product_id = @productId
+        """;
+
+    private const string InsertImportedImageSql = """
+        INSERT INTO product_images (id, product_id, sort_order, file_key, width, height, is_imported)
+        VALUES (@id, @productId, @sortOrder, @fileKey, @width, @height, true)
+        """;
+
+    private const string UpdateImageUrlsSql = """
+        UPDATE products SET import_image_urls = @urls WHERE id = @productId
         """;
 
     public async Task<Guid> ExecuteAsync(Guid? productId, SaveProductModel model)
@@ -241,9 +263,78 @@ internal sealed class SaveProductCommand(
             await transaction.ExecuteAsync(InsertAudienceLinkSql, new { productId = id, linkId = audienceId });
         }
 
-        await transaction.CommitAsync();
+        if (model.ImportedImages is { } images)
+        {
+            await SaveImportedImagesAsync(transaction, id, images);
+        }
+        else
+        {
+            await transaction.CommitAsync();
+        }
 
         return id;
+    }
+
+    private async Task SaveImportedImagesAsync(IBestSecretTransaction transaction, Guid productId, ImportedProductImages images)
+    {
+        if (images.Urls.Count != images.Files.Count)
+        {
+            throw new ProductValidationException(new Dictionary<string, string[]> { ["imageUrls"] = ["Every URL needs one downloaded file."] });
+        }
+
+        var oldKeys = await transaction.QueryAsync<string>(RemoveImportedImagesSql, new { productId });
+        var sortOrder = await transaction.QuerySingleOrDefaultAsync<int>(NextImageOrderSql, new { productId });
+        var created = new List<string>();
+        var committing = false;
+        try
+        {
+            foreach (var file in images.Files)
+            {
+                var stored = await imageStore.SaveAsync(file, $"products/{productId}");
+                created.Add(stored.Key);
+                await transaction.ExecuteAsync(InsertImportedImageSql, new
+                {
+                    id = Guid.CreateVersion7(),
+                    productId,
+                    sortOrder = sortOrder++,
+                    fileKey = stored.Key,
+                    width = stored.Width,
+                    height = stored.Height
+                });
+            }
+            await transaction.ExecuteAsync(UpdateImageUrlsSql, new { productId, urls = images.Urls.ToArray() });
+            committing = true;
+            await transaction.CommitAsync();
+        }
+        catch (Exception exception)
+        {
+            if (committing)
+            {
+                logger.LogError(exception, "Import commit unknown for product {ProductId}. Check images {Keys}.", productId, created.ToArray());
+            }
+            else
+            {
+                await DeleteImageFilesAsync(created);
+            }
+            throw;
+        }
+
+        await DeleteImageFilesAsync(oldKeys);
+    }
+
+    private async Task DeleteImageFilesAsync(IEnumerable<string> keys)
+    {
+        foreach (var key in keys)
+        {
+            try
+            {
+                await imageStore.DeleteAsync(key);
+            }
+            catch (Exception exception)
+            {
+                logger.LogWarning(exception, "Retry image cleanup for {Key}.", key);
+            }
+        }
     }
 
     private async Task SaveVariantsAsync(

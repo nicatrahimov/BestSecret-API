@@ -23,9 +23,9 @@ public sealed class SetProductFlagsCommandTests
         _command = new SetProductFlagsCommand(_transactionFactory, new ActiveProductRules());
     }
 
-    private void Stored(string nameAz = "Ad", string nameEn = "Name", int categories = 1, int audiences = 1) =>
+    private void Stored(string nameAz = "Ad", string nameEn = "Name", int categories = 1, int audiences = 1, bool hasDefaultVariant = true) =>
         _transaction.QuerySingleOrDefaultAsync<ProductFlagsRow>(Arg.Any<string>(), Arg.Any<object?>())
-            .Returns(new ProductFlagsRow(nameAz, nameEn, categories, audiences));
+            .Returns(new ProductFlagsRow(nameAz, nameEn, categories, audiences, hasDefaultVariant));
 
     private List<JsonElement> Updates() =>
         _transaction.ReceivedCalls()
@@ -90,6 +90,16 @@ public sealed class SetProductFlagsCommandTests
 
         Assert.True(Assert.Single(Updates()).GetProperty("isActive").GetBoolean());
         await _transaction.Received(1).CommitAsync();
+    }
+
+    [Fact]
+    public async Task Activating_an_imported_draft_without_a_priced_variant_is_rejected()
+    {
+        Stored(hasDefaultVariant: false);
+
+        var exception = await RejectedAsync(new ProductFlagsModel(true, null, null, null));
+
+        Assert.Equal(["An active product needs a priced variant."], exception.Errors["variants"]);
     }
 
     [Fact]
