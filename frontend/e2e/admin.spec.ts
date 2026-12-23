@@ -91,6 +91,16 @@ test('an admin can publish a bilingual product with a photo visible to shoppers'
       await expect
         .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
         .toBeGreaterThan(0);
+
+      const shareImageUrl = `${baseURL}/images/${fileKey}-800.webp`;
+      await expect(shop.locator('head meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        shareImageUrl,
+      );
+      const shareImage = await shop.request.get(shareImageUrl);
+      expect(shareImage.status()).toBe(200);
+      expect(shareImage.headers()['content-type']).toMatch(/^image\/webp\b/);
+      expect(shareImage.headers()['cache-control']).toContain('immutable');
     }
   } finally {
     await shop.close();
