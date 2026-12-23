@@ -52,7 +52,7 @@
   - **Output files:** `{key}-{w}.webp` for w ∈ {400, 800, 1600}. Each file's width is `min(w, originalWidth)`, so all three files always exist and none is upscaled. WebP quality is 80.
   - **Keys:** the DB stores the key without size or extension: `products/{productId}/{imageId}`, `categories/{categoryId}/{imageId}`, `audiences/{audienceId}/{imageId}`, `banners/{bannerId}/{imageId}`. A replaced image gets a new id.
   - **Root folder:** `Storage:ImagesPath`, default `/data/images`. A relative path is resolved against the content root.
-- **Secrets:** dev-only values (dev admin password, dev JWT key, local images path) go only in `appsettings.Development.json`. `appsettings.json` keeps empty values.
+- **Secrets:** development credentials come from the ignored root .env. The local images path stays in `appsettings.Development.json`. `appsettings.json` keeps empty values.
 - **Business rules (spec §8 plus the Plan 1 refinement):** rule 3 (both names, ≥ 1 category, ≥ 1 audience) applies to **active** products. An inactive product may be a draft.
 - **Public endpoints do not change behaviour.** All existing integration tests stay green.
 
@@ -164,7 +164,7 @@ Solution folders: `/Features/Admins/` and `/Infrastructure/Storage/`, with the n
 - Create: `BestSecret.Configuration/Global/{JwtConfiguration,AdminConfiguration,StorageConfiguration}.cs`.
 - Modify: `GlobalConfiguration` to add them.
 - Modify: `appsettings.json`, with the empty values listed below.
-- Modify: `appsettings.Development.json`, with dev values. The dev admin is `admin` / `admin-dev-password`, the JWT key is a 64-character dev key, and the images path is `data/images`.
+- Modify: `appsettings.Development.json`, with dev values. The dev admin is `admin` / `<password from .env>`, the JWT key is set in .env, and the images path is `data/images`.
 - Modify: `.gitignore` to add `backend/src/BestSecret.Api/data/`.
 - Create: migration `0003_admin_password_changed_at.sql`: `ALTER TABLE admin_users ADD COLUMN password_changed_at timestamptz NOT NULL DEFAULT now();`.
 - Create: `BestSecret.Admins` and `BestSecret.Admins.Implementation`, plus `BestSecret.Api/HostedServices/FirstAdminHostedService.cs`.
@@ -819,7 +819,7 @@ Settings:
 - Settings implementation, with `IBannerValidator`.
 - API: `Features/Admin/Banners/AdminBannersController.cs` and `Requests/`.
 - Docs:
-  - `AGENTS.md`: in Layout, add the Admins and Storage projects and the new test projects. In Commands, add the env vars `JWT__SIGNINGKEY`, `ADMIN__USERNAME`, `ADMIN__PASSWORD`, `STORAGE__IMAGESPATH`, and the dev login `admin` / `admin-dev-password`.
+  - `AGENTS.md`: in Layout, add the Admins and Storage projects and the new test projects. In Commands, add the env vars `JWT__SIGNINGKEY`, `ADMIN__USERNAME`, `ADMIN__PASSWORD`, `STORAGE__IMAGESPATH`, and the dev login `admin` / `<password from .env>`.
   - `docs/superpowers/plans/2026-12-20-plan-1-followups.md`: add the Plan 5 forwarded-headers note.
   - `docs/superpowers/plans/2026-12-20-best-secret-roadmap.md`: mark Plan 2 written.
 - Test: `BestSecret.Settings.Tests` and `tests/BestSecret.Api.IntegrationTests/Admin/AdminBannersTests.cs`.
@@ -861,7 +861,7 @@ Settings:
   - The static grep and the one-type-per-file check are clean.
   - `AdminRoutesRequireAuthTests` lists every route added in Tasks 3–12.
 - [ ] **Step 6: Manual check.**
-  1. Start the dev database: `docker compose -f deploy/docker-compose.dev.yml up -d`.
+  1. Start the dev database: `docker compose --env-file .env -f deploy/docker-compose.dev.yml up -d`.
   2. Run the API in Development.
   3. Log in at Scalar, or with curl over `http://localhost:5080`. Browsers accept `Secure` cookies on localhost; with curl, use the cookie jar.
   4. Upload a JPEG to a dev product, then confirm the three `.webp` files exist under `backend/src/BestSecret.Api/data/images/products/{id}/`.

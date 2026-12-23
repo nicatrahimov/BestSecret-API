@@ -28,14 +28,14 @@ The backend mirrors `derived-data-report-api` (contracts project + `.Implementat
 ## Commands
 
 ```
-docker compose -f deploy/docker-compose.dev.yml up -d    # dev database (host port 5433: a local Windows Postgres may occupy 5432)
+docker compose --env-file .env -f deploy/docker-compose.dev.yml up -d    # dev database (host port 5433: a local Windows Postgres may occupy 5432)
 dotnet build backend/BestSecret.slnx
 dotnet test backend/BestSecret.slnx                      # all tests; the integration tests need Docker (Testcontainers)
 dotnet test --project backend/tests/BestSecret.Products.Tests   # one unit-test project, no Docker (Common, Categories, Products, Api)
 dotnet test backend/BestSecret.slnx --filter-class "*ClassName"   # one class; `--filter` does not work (MTP runner)
 ```
 
-Set `JWT__SIGNINGKEY` (at least 32 UTF-8 bytes), `ADMIN__USERNAME` and `ADMIN__PASSWORD` for first-admin seeding, and `STORAGE__IMAGESPATH` for image storage. The Development login is `admin` / `admin-dev-password`.
+Copy the root `.env.example` to `.env` and supply `POSTGRES_PASSWORD`, `JWT__SIGNINGKEY` (at least 32 UTF-8 bytes), and `ADMIN__PASSWORD`. Development first-admin seeding uses the `admin` username. To override image storage set `STORAGE__IMAGESPATH`.
 
 ## Rules
 
@@ -46,7 +46,7 @@ Set `JWT__SIGNINGKEY` (at least 32 UTF-8 bytes), `ADMIN__USERNAME` and `ADMIN__P
 - Dapper with raw SQL (`"""` literals), `snake_case` identifiers, every column aliased to the record parameter name in PascalCase.
 - Ids are `uuid` from `Guid.CreateVersion7()`.
 - Routes are explicit per action (`api/v1/...`), JSON camelCase, errors are `ProblemDetails`.
-- No connection string with a password in `appsettings.json`; the dev password is allowed only in `appsettings.Development.json` and `deploy/docker-compose.dev.yml`.
+- Keep development credentials in the ignored root `.env` and leave credential values blank in `.env.example`.
 - Not copied from the reference: Windows-service hosting, IdentityServer/static-token auth, file logging.
 - One type per file: one class, record, interface or enum per `.cs` file, named after the type. No nested or private helper types in the same file.
 - No static methods or static classes. Logic lives in instance classes behind an interface, registered in DI and injected. Exceptions: the `Program` entry point, the DI extension classes (`DependencyInjection`, `ServiceRegistrator`), `const`, immutable `static readonly` values, and xUnit `MemberData`/`TheoryData` sources.

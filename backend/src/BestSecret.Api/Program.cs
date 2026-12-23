@@ -1,5 +1,7 @@
 using BestSecret.Api;
 using BestSecret.Api.Features.Import;
+using DotNetEnv;
+using DotNetEnv.Configuration;
 using NLog;
 using NLog.Web;
 
@@ -31,6 +33,10 @@ try
                 EnvironmentName = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
                     ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")
             });
+            if (builder.Environment.IsDevelopment())
+            {
+                builder.Configuration.AddDotNetEnv(".env", LoadOptions.TraversePath()).AddEnvironmentVariables();
+            }
             builder.Services.AddCatalogImport();
             using var importHost = builder.Build();
             await using var scope = importHost.Services.CreateAsyncScope();
@@ -60,6 +66,13 @@ try
     logger.LogInformation("Starting up");
 
     var host = Host.CreateDefaultBuilder(args)
+        .ConfigureAppConfiguration((context, configuration) =>
+        {
+            if (context.HostingEnvironment.IsDevelopment())
+            {
+                configuration.AddDotNetEnv(".env", LoadOptions.TraversePath()).AddEnvironmentVariables().AddCommandLine(args);
+            }
+        })
         .ConfigureLogging(logging => logging.ClearProviders())
         .UseNLog()
         .ConfigureWebHostDefaults(webBuilder => webBuilder.UseStartup<Startup>())
