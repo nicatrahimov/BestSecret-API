@@ -4,9 +4,9 @@ services:
     ports:
       - "5433:5432"
     environment:
-      POSTGRES_DB: bestsecret
-      POSTGRES_USER: bestsecret
-      POSTGRES_PASSWORD: bestsecret_dev
+      - POSTGRES_DB=bestsecret
+      - POSTGRES_USER=bestsecret
+      - POSTGRES_PASSWORD
     volumes:
       - pgdata-dev:/var/lib/postgresql
 

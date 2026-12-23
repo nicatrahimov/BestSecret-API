@@ -46,7 +46,7 @@
   - No endpoint requires authentication in Plan 1. Admin authorization arrives in Plan 2.
 - **Secrets:**
   - No connection string with a password in `appsettings.json`.
-  - The dev password `bestsecret_dev` is allowed only in `appsettings.Development.json` and `deploy/docker-compose.dev.yml`.
+  - The local database password is read from the ignored root .env.
 - **Do not copy from the reference:** Windows-service hosting, IdentityServer/static-token auth, file logging.
 - **Business rules:** spec §8.
   - Refinement agreed with spec §7.7: rule 3 (≥ 1 category and ≥ 1 audience, both names) applies to **active** products.
@@ -138,14 +138,14 @@ BestSecret/
     - **Commands:** dev DB up, `dotnet build backend/BestSecret.slnx`, `dotnet test backend/BestSecret.slnx`.
     - **Rules:** a short version of the Global Constraints.
     - **Docs:** links to the spec and the roadmap.
-  - `deploy/docker-compose.dev.yml`: service `postgres`, image `postgres:18-alpine`, port `5432:5432`, `POSTGRES_DB=bestsecret`, `POSTGRES_USER=bestsecret`, `POSTGRES_PASSWORD=bestsecret_dev`, named volume `pgdata-dev`.
+  - `deploy/docker-compose.dev.yml`: service `postgres`, image `postgres:18-alpine`, port `5432:5432`, `POSTGRES_DB=bestsecret`, `POSTGRES_USER=bestsecret`, `POSTGRES_PASSWORD=<password from .env>`, named volume `pgdata-dev`.
 - [ ] **Step 2: Create the solution.**
   - Create `backend/BestSecret.slnx`, `Directory.Build.props`, `Directory.Packages.props` and `.editorconfig` (copied).
   - Create the Configuration and Logging projects and `BestSecret.Api`, mirroring the reference, minus the Windows service and file targets.
   - `nlog.config` has one async Console target, minimum level Info, with `Microsoft.*` below Warning dropped.
   - Configuration:
     - `appsettings.json`: `Site.BaseUrl=https://bestsecret.az`, `Api.DocsEnabled=false`, `Database.ConnectionString=""`, Kestrel `http://localhost:5080`.
-    - `appsettings.Development.json`: `Api.DocsEnabled=true` and `Host=localhost;Port=5432;Database=bestsecret;Username=bestsecret;Password=bestsecret_dev`.
+    - `appsettings.Development.json` enables the API docs. The development database connection string comes from the root `.env` and uses host port `5433`.
   - Startup:
     - `ServiceRegistrator.AddInternalServices()` calls `AddProblemDetails()`.
     - It also calls `AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)))`.
@@ -677,7 +677,7 @@ Sitemap: {BaseUrl}/sitemap.xml
 - [ ] **Step 3: Write `dev-catalog.json` and the seeder.**
 - [ ] **Step 4: Run the full suite** with `dotnet test backend/BestSecret.slnx`. Expected: all PASS, 0 warnings.
 - [ ] **Step 5: Manual check.**
-  1. `docker compose -f deploy/docker-compose.dev.yml up -d`
+  1. `docker compose --env-file .env -f deploy/docker-compose.dev.yml up -d`
   2. `dotnet run --project backend/src/BestSecret.Api`
   3. Open `http://localhost:5080/scalar/v1`.
   4. Expected: `GET /api/v1/products` returns the POC products.
