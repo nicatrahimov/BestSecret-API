@@ -1,6 +1,11 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
+  ...['admin', 'admin/**'].map<ServerRoute>((path) => ({
+    path,
+    renderMode: RenderMode.Client,
+    headers: { 'X-Robots-Tag': 'noindex, nofollow' },
+  })),
   { path: '', renderMode: RenderMode.Server },
   { path: 'mehsullar', renderMode: RenderMode.Server },
   { path: 'en', renderMode: RenderMode.Server },

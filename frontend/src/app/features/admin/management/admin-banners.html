@@ -1,0 +1,138 @@
+<div class="admin-page-heading">
+  <h1>{{ 'admin.management.banners' | transloco }}</h1>
+  <button
+    class="admin-button admin-button--primary"
+    type="button"
+    [disabled]="operation.busy() || !banners.hasValue()"
+    (click)="open()"
+  >
+    {{ 'admin.management.addBanner' | transloco }}
+  </button>
+</div>
+<app-admin-load-state
+  [loading]="banners.isLoading()"
+  [failed]="!!banners.error()"
+  (retry)="banners.reload()"
+/>
+<app-admin-feedback [operation]="operation" />
+@if (banners.hasValue()) {
+  @if (selection()) {
+    <section class="admin-card admin-management-form" aria-labelledby="banner-editor">
+      <div class="admin-management-row">
+        <h2 id="banner-editor" [adminEditorFocus]="selection() ?? ''">
+          {{
+            (selection() === 'new' ? 'admin.management.addBanner' : 'admin.management.editBanner')
+              | transloco
+          }}
+        </h2>
+        <button class="admin-button" type="button" [disabled]="operation.busy()" (click)="close()">
+          {{ 'admin.management.close' | transloco }}
+        </button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset
+          class="admin-management-grid"
+          [disabled]="operation.busy() || banners.isLoading()"
+        >
+          <label
+            >{{ 'admin.management.titleAz' | transloco
+            }}<input formControlName="titleAz" maxlength="150"
+          /></label>
+          <label
+            >{{ 'admin.management.titleEn' | transloco
+            }}<input formControlName="titleEn" maxlength="150"
+          /></label>
+          <label
+            >{{ 'admin.management.subtitleAz' | transloco
+            }}<input formControlName="subtitleAz" maxlength="300"
+          /></label>
+          <label
+            >{{ 'admin.management.subtitleEn' | transloco
+            }}<input formControlName="subtitleEn" maxlength="300"
+          /></label>
+          <label
+            >{{ 'admin.management.buttonTextAz' | transloco
+            }}<input formControlName="buttonTextAz" maxlength="50"
+          /></label>
+          <label
+            >{{ 'admin.management.buttonTextEn' | transloco
+            }}<input formControlName="buttonTextEn" maxlength="50"
+          /></label>
+          <label
+            >{{ 'admin.management.link' | transloco
+            }}<input formControlName="linkUrl" maxlength="500" placeholder="/mehsullar"
+          /></label>
+          <label
+            >{{ 'admin.editor.sortOrder' | transloco
+            }}<input
+              type="number"
+              step="1"
+              min="-2147483648"
+              max="2147483647"
+              formControlName="sortOrder"
+          /></label>
+          <label class="admin-management-check"
+            ><input formControlName="isActive" type="checkbox" />{{
+              'admin.flags.isActive' | transloco
+            }}</label
+          >
+          <button type="submit" class="admin-button admin-button--primary">
+            {{ 'admin.management.save' | transloco }}
+          </button>
+        </fieldset>
+      </form>
+      @if (selected(); as item) {
+        @for (active of [item]; track active.id) {
+          <app-managed-image
+            kind="banners"
+            [itemId]="active.id"
+            [imageKey]="active.imageKey"
+            [disabled]="operation.busy()"
+            (changed)="banners.reload()"
+          />
+        }
+      } @else {
+        <p class="admin-management-message">{{ 'admin.management.saveBeforeImage' | transloco }}</p>
+      }
+    </section>
+  }
+  <ul class="admin-management-list">
+    @for (item of banners.value(); track item.id) {
+      <li class="admin-card admin-management-row">
+        <div>
+          <strong>{{ title(item) || ('admin.management.untitled' | transloco) }}</strong>
+          <span class="admin-chip"
+            >{{ 'admin.editor.sortOrder' | transloco }} {{ item.sortOrder }}</span
+          >
+          <span class="admin-chip">{{
+            (item.isActive ? 'admin.statuses.active' : 'admin.statuses.inactive') | transloco
+          }}</span>
+        </div>
+        <div
+          class="admin-management-actions"
+          role="group"
+          [attr.aria-label]="title(item) || ('admin.management.untitled' | transloco)"
+        >
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="operation.busy()"
+            (click)="open(item)"
+          >
+            {{ 'admin.editor.edit' | transloco }}
+          </button>
+          <button
+            class="admin-button admin-danger"
+            type="button"
+            [disabled]="operation.busy()"
+            (click)="remove(item)"
+          >
+            {{ 'admin.delete' | transloco }}
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li>{{ 'admin.management.noBanners' | transloco }}</li>
+    }
+  </ul>
+}

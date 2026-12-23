@@ -1,0 +1,132 @@
+<div class="admin-page-heading">
+  <h1>{{ 'admin.management.users' | transloco }}</h1>
+  <button
+    class="admin-button admin-button--primary"
+    type="button"
+    [disabled]="operation.busy() || !users.hasValue()"
+    (click)="openCreate()"
+  >
+    {{ 'admin.management.addUser' | transloco }}
+  </button>
+</div>
+<app-admin-load-state
+  [loading]="users.isLoading()"
+  [failed]="!!users.error()"
+  (retry)="users.reload()"
+/>
+<app-admin-feedback [operation]="operation" />
+@if (creating()) {
+  <section class="admin-card admin-management-form" aria-labelledby="create-admin">
+    <div class="admin-management-row">
+      <h2 id="create-admin" adminEditorFocus>{{ 'admin.management.addUser' | transloco }}</h2>
+      <button class="admin-button" type="button" [disabled]="operation.busy()" (click)="cancel()">
+        {{ 'admin.management.close' | transloco }}
+      </button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="create()">
+      <fieldset class="admin-management-grid" [disabled]="operation.busy()">
+        <label
+          >{{ 'admin.username' | transloco
+          }}<input formControlName="username" autocomplete="off" maxlength="50" required
+        /></label>
+        <label
+          >{{ 'admin.password' | transloco
+          }}<input
+            type="password"
+            formControlName="password"
+            autocomplete="new-password"
+            minlength="10"
+            maxlength="128"
+            required
+        /></label>
+        <button class="admin-button admin-button--primary" type="submit">
+          {{ 'admin.management.createUser' | transloco }}
+        </button>
+      </fieldset>
+    </form>
+  </section>
+}
+@if (passwordUser(); as user) {
+  <section class="admin-card admin-management-form" aria-labelledby="reset-admin-password">
+    <div class="admin-management-row">
+      <h2 id="reset-admin-password" [adminEditorFocus]="user.id">
+        {{ 'admin.management.setPassword' | transloco }} · {{ user.username }}
+      </h2>
+      <button class="admin-button" type="button" [disabled]="operation.busy()" (click)="cancel()">
+        {{ 'admin.management.close' | transloco }}
+      </button>
+    </div>
+    <form [formGroup]="resetForm" (ngSubmit)="changePassword()">
+      <fieldset class="admin-management-grid" [disabled]="operation.busy()">
+        <label
+          >{{ 'admin.management.newPassword' | transloco
+          }}<input
+            type="password"
+            formControlName="password"
+            autocomplete="new-password"
+            minlength="10"
+            maxlength="128"
+            required
+        /></label>
+        <label
+          >{{ 'admin.management.confirmPassword' | transloco
+          }}<input
+            type="password"
+            formControlName="confirmation"
+            autocomplete="new-password"
+            maxlength="128"
+            required
+        /></label>
+        <button class="admin-button admin-button--primary" type="submit">
+          {{ 'admin.management.updatePassword' | transloco }}
+        </button>
+      </fieldset>
+    </form>
+  </section>
+}
+@if (users.hasValue()) {
+  <ul class="admin-management-list">
+    @for (user of users.value(); track user.id) {
+      <li class="admin-card admin-management-row">
+        <div class="admin-user-record">
+          <strong>{{ user.username }}</strong>
+          @if (user.id === identity()?.id) {
+            <span class="admin-chip">{{ 'admin.management.currentUser' | transloco }}</span>
+          }
+          <p>
+            {{ 'admin.management.lastLogin' | transloco }}
+            @if (user.lastLoginAt; as lastLogin) {
+              {{ dates().format(date(lastLogin)) }}
+            } @else {
+              {{ 'admin.management.never' | transloco }}
+            }
+          </p>
+        </div>
+        <div class="admin-management-actions" role="group" [attr.aria-label]="user.username">
+          @if (user.id === identity()?.id) {
+            <a class="admin-button" routerLink="/admin/settings" fragment="own-password">{{
+              'admin.management.ownPassword' | transloco
+            }}</a>
+          } @else {
+            <button
+              class="admin-button"
+              type="button"
+              [disabled]="operation.busy()"
+              (click)="openPassword(user)"
+            >
+              {{ 'admin.management.setPassword' | transloco }}
+            </button>
+            <button
+              class="admin-button admin-danger"
+              type="button"
+              [disabled]="operation.busy() || users.value().length <= 1"
+              (click)="remove(user)"
+            >
+              {{ 'admin.delete' | transloco }}
+            </button>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}

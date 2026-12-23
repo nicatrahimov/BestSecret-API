@@ -16,6 +16,8 @@ npm test -- --watch=false
 npm run build
 ```
 
+Open http://localhost:4200/admin for the admin panel. Use the account seeded by the Development API. The API sets the session cookie on the same origin through the development proxy. The admin language is remembered in the browser.
+
 The production SSR process defaults to port 4000. Configure `SITE_URL` for canonical links and `API_INTERNAL_URL` for the server's API origin. On deployment, the same public host routes `/api/*`, `/sitemap.xml` and `/robots.txt` to the API and serves uploaded `/images/*` through the reverse proxy. The built-in fragrance image is served by Angular. Run the built SSR process with `npm run serve:ssr:best-secret`.
 
 The production build accepts `bestsecret.az`, `localhost` and `127.0.0.1`. Set `NG_ALLOWED_HOSTS` to the comma-separated hostnames for additional environments, such as `preview.bestsecret.az`.

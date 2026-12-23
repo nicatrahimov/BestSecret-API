@@ -1,0 +1,57 @@
+<div class="bs-admin">
+  <a class="admin-skip" [href]="skipHref()">{{ 'admin.skip' | transloco }}</a>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a class="admin-brand" routerLink="/admin">
+        <span>Best Secret</span>
+        <small>{{ 'admin.panel' | transloco }}</small>
+      </a>
+      <div class="admin-actions">
+        <label>
+          <span id="admin-language-label" class="sr-only">{{ 'admin.language' | transloco }}</span>
+          <select
+            #locale
+            aria-labelledby="admin-language-label"
+            [value]="language.active()"
+            (change)="language.select(locale.value === 'en' ? 'en' : 'az')"
+          >
+            <option value="az" lang="az">AZ</option>
+            <option value="en" lang="en">EN</option>
+          </select>
+        </label>
+        <a class="admin-button" [routerLink]="homePath(language.active())">{{
+          'admin.storefront' | transloco
+        }}</a>
+        @if (identity()) {
+          <button class="admin-button" type="button" [disabled]="pending()" (click)="signOut()">
+            {{ 'admin.signOut' | transloco }}
+          </button>
+        }
+      </div>
+    </div>
+  </header>
+  <div class="admin-layout" [class.admin-layout--guest]="!identity()">
+    @if (identity(); as admin) {
+      <aside class="admin-sidebar">
+        <p class="admin-user">{{ admin.username }}</p>
+        <nav [attr.aria-label]="'admin.panel' | transloco">
+          @for (section of sections; track section.path) {
+            <a
+              [routerLink]="['/admin', section.path]"
+              routerLinkActive="admin-active"
+              ariaCurrentWhenActive="page"
+            >
+              {{ 'admin.' + section.heading | transloco }}
+            </a>
+          }
+        </nav>
+      </aside>
+    }
+    <main id="main" tabindex="-1" class="admin-main">
+      @if (failed()) {
+        <p class="admin-alert" role="alert">{{ 'admin.logoutFailed' | transloco }}</p>
+      }
+      <router-outlet />
+    </main>
+  </div>
+</div>

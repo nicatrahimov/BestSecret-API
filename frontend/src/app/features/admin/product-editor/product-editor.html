@@ -1,0 +1,359 @@
+<div class="admin-page-heading">
+  <h1>{{ (activeId() === 'new' ? 'admin.editor.add' : 'admin.editor.editTitle') | transloco }}</h1>
+  <div class="editor-top-actions">
+    @if (model.hasValue() && model.value().product) {
+      <a
+        class="admin-button"
+        [routerLink]="['/admin/products', activeId()]"
+        queryParamsHandling="preserve"
+        fragment="product-images"
+      >
+        {{ 'admin.editor.images' | transloco }}
+      </a>
+    }
+    <a class="admin-button" routerLink="/admin/products">{{ 'admin.editor.back' | transloco }}</a>
+  </div>
+</div>
+
+@if (model.isLoading()) {
+  <p role="status">{{ 'admin.loading' | transloco }}</p>
+} @else if (model.error()) {
+  <p role="alert" class="admin-alert">{{ 'admin.editor.loadFailed' | transloco }}</p>
+  <button class="admin-button" type="button" (click)="model.reload()">
+    {{ 'admin.retry' | transloco }}
+  </button>
+} @else if (model.hasValue()) {
+  @let data = model.value();
+  <form class="editor" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <fieldset class="editor-sections" [disabled]="saving() || requiresRefresh()">
+      <section class="admin-card editor-section" aria-labelledby="product-basics">
+        <h2 id="product-basics">{{ 'admin.editor.details' | transloco }}</h2>
+        <div class="editor-basic">
+          <label
+            >{{ 'admin.editor.brand' | transloco }}
+            <input formControlName="brand" required maxlength="100" />
+          </label>
+          <label
+            >{{ 'admin.editor.sortOrder' | transloco }}
+            <input type="number" step="1" formControlName="sortOrder" />
+          </label>
+          <div
+            class="editor-flags"
+            role="group"
+            [attr.aria-label]="'admin.editor.flags' | transloco"
+          >
+            @for (flag of flags; track flag) {
+              <label class="editor-check"
+                ><input type="checkbox" [formControlName]="flag" />{{
+                  'admin.flags.' + flag | transloco
+                }}</label
+              >
+            }
+          </div>
+        </div>
+        <div class="editor-locales">
+          <fieldset>
+            <legend>AZ</legend>
+            <label
+              >{{ 'admin.editor.nameAz' | transloco }}
+              <input formControlName="nameAz" lang="az" maxlength="200" />
+            </label>
+            <label
+              >{{ 'admin.editor.descriptionAz' | transloco }}
+              <textarea
+                formControlName="descriptionAz"
+                lang="az"
+                rows="2"
+                maxlength="5000"
+              ></textarea>
+            </label>
+            <label
+              >{{ 'admin.editor.slugAz' | transloco }}
+              <input formControlName="slugAz" dir="ltr" maxlength="80" />
+            </label>
+            @if (submitted() && form.controls.slugAz.invalid) {
+              <p class="editor-invalid">{{ 'admin.editor.slugRule' | transloco }}</p>
+            }
+          </fieldset>
+          <fieldset>
+            <legend>EN</legend>
+            <label
+              >{{ 'admin.editor.nameEn' | transloco }}
+              <input formControlName="nameEn" lang="en" maxlength="200" />
+            </label>
+            <label
+              >{{ 'admin.editor.descriptionEn' | transloco }}
+              <textarea
+                formControlName="descriptionEn"
+                lang="en"
+                rows="2"
+                maxlength="5000"
+              ></textarea>
+            </label>
+            <label
+              >{{ 'admin.editor.slugEn' | transloco }}
+              <input formControlName="slugEn" dir="ltr" maxlength="80" />
+            </label>
+            @if (submitted() && form.controls.slugEn.invalid) {
+              <p class="editor-invalid">{{ 'admin.editor.slugRule' | transloco }}</p>
+            }
+          </fieldset>
+        </div>
+        <p class="editor-hint">{{ 'admin.editor.slugHint' | transloco }}</p>
+      </section>
+
+      <section
+        class="admin-card editor-section editor-locales"
+        [attr.aria-label]="'admin.editor.assignments' | transloco"
+      >
+        <fieldset>
+          <legend>{{ 'admin.category' | transloco }}</legend>
+          <div class="editor-choices">
+            @for (category of data.categories; track category.id) {
+              <label class="editor-check">
+                <input
+                  #categoryChoice
+                  type="checkbox"
+                  [checked]="form.controls.categoryIds.value.includes(category.id)"
+                  (change)="toggleAssignment('categoryIds', category.id, categoryChoice.checked)"
+                />
+                {{ language.name(category) }}
+              </label>
+              @for (child of category.children; track child.id) {
+                <label class="editor-check child-choice">
+                  <input
+                    #childChoice
+                    type="checkbox"
+                    [checked]="form.controls.categoryIds.value.includes(child.id)"
+                    (change)="toggleAssignment('categoryIds', child.id, childChoice.checked)"
+                  />
+                  {{ language.name(child) }}
+                </label>
+              }
+            } @empty {
+              <p class="editor-hint">{{ 'admin.noCategories' | transloco }}</p>
+            }
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ 'admin.audience' | transloco }}</legend>
+          <div class="editor-choices">
+            @for (audience of data.audiences; track audience.id) {
+              <label class="editor-check">
+                <input
+                  #audienceChoice
+                  type="checkbox"
+                  [checked]="form.controls.audienceIds.value.includes(audience.id)"
+                  (change)="toggleAssignment('audienceIds', audience.id, audienceChoice.checked)"
+                />
+                {{ language.name(audience) }}
+              </label>
+            }
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="admin-card editor-section" aria-labelledby="product-variants">
+        <div class="editor-row">
+          <h2 id="product-variants">{{ 'admin.editor.variants' | transloco }}</h2>
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="variants.length >= 50"
+            (click)="addVariant()"
+          >
+            {{ 'admin.editor.addVariant' | transloco }}
+          </button>
+        </div>
+        <div formArrayName="variants" class="editor-variants">
+          @for (variant of variants.controls; track variant; let i = $index) {
+            <fieldset class="variant-row" [formGroupName]="i">
+              <legend>{{ 'admin.editor.variantNumber' | transloco: { number: i + 1 } }}</legend>
+              <div class="editor-row variant-actions">
+                <label class="editor-check">
+                  <input
+                    type="radio"
+                    name="product-default-variant"
+                    [checked]="variant.controls.isDefault.value"
+                    (change)="setDefault(i)"
+                  />
+                  {{ 'admin.editor.defaultVariant' | transloco }}
+                </label>
+                <label class="editor-check">
+                  <input type="checkbox" formControlName="inStock" />{{
+                    'admin.editor.inStock' | transloco
+                  }}
+                </label>
+                <div class="variant-buttons">
+                  <button
+                    class="admin-button"
+                    type="button"
+                    [disabled]="i === 0"
+                    data-reorder
+                    [attr.aria-label]="'admin.editor.moveVariantUp' | transloco: { number: i + 1 }"
+                    (click)="moveVariant(i, -1, $event)"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    class="admin-button"
+                    type="button"
+                    [disabled]="i === variants.length - 1"
+                    data-reorder
+                    [attr.aria-label]="
+                      'admin.editor.moveVariantDown' | transloco: { number: i + 1 }
+                    "
+                    (click)="moveVariant(i, 1, $event)"
+                  >
+                    ↓
+                  </button>
+                  <button
+                    class="admin-button admin-danger"
+                    type="button"
+                    [disabled]="variants.length === 1"
+                    [attr.aria-label]="'admin.editor.removeVariant' | transloco: { number: i + 1 }"
+                    (click)="removeVariant(i)"
+                  >
+                    {{ 'admin.delete' | transloco }}
+                  </button>
+                </div>
+              </div>
+              <div class="variant-fields">
+                <label
+                  >{{ 'admin.editor.volume' | transloco
+                  }}<input formControlName="volume" maxlength="100" placeholder="50 ml"
+                /></label>
+                <label
+                  >{{ 'admin.editor.price' | transloco }}
+                  <input
+                    type="number"
+                    min="0.01"
+                    max="99999999.99"
+                    step="0.01"
+                    formControlName="price"
+                    required
+                  />
+                </label>
+                <label
+                  >{{ 'admin.editor.salePrice' | transloco }}
+                  <input
+                    type="number"
+                    min="0"
+                    max="99999999.99"
+                    step="0.01"
+                    formControlName="salePrice"
+                  />
+                </label>
+              </div>
+              @let percent =
+                discount(variant.controls.price.value, variant.controls.salePrice.value);
+              @if (percent !== null) {
+                <p class="editor-hint">{{ 'admin.editor.discount' | transloco: { percent } }}</p>
+              }
+              @if (
+                submitted() && (variant.hasError('invalidPrice') || variant.hasError('invalidSale'))
+              ) {
+                <p class="editor-invalid">
+                  {{
+                    (variant.hasError('invalidPrice')
+                      ? 'admin.editor.invalidPrice'
+                      : 'admin.editor.invalidSale'
+                    ) | transloco
+                  }}
+                </p>
+              }
+              <details
+                [open]="
+                  !!(
+                    variant.controls.colorAz.value ||
+                    variant.controls.colorEn.value ||
+                    variant.controls.colorCode.value ||
+                    variant.controls.colorHex.value
+                  ) ||
+                  (submitted() && variant.controls.colorHex.invalid)
+                "
+              >
+                <summary>{{ 'admin.editor.colors' | transloco }}</summary>
+                <div class="variant-fields">
+                  <label
+                    >{{ 'admin.editor.colorAz' | transloco
+                    }}<input formControlName="colorAz" maxlength="100"
+                  /></label>
+                  <label
+                    >{{ 'admin.editor.colorEn' | transloco
+                    }}<input formControlName="colorEn" maxlength="100"
+                  /></label>
+                  <label
+                    >{{ 'admin.editor.colorCode' | transloco
+                    }}<input formControlName="colorCode" maxlength="100"
+                  /></label>
+                  <label
+                    >{{ 'admin.editor.colorHex' | transloco
+                    }}<input formControlName="colorHex" maxlength="7" placeholder="#aabbcc"
+                  /></label>
+                </div>
+                @if (submitted() && variant.controls.colorHex.invalid) {
+                  <p class="editor-invalid">{{ 'admin.editor.colorRule' | transloco }}</p>
+                }
+              </details>
+            </fieldset>
+          }
+        </div>
+      </section>
+    </fieldset>
+
+    <div class="admin-card editor-save">
+      @if (saved()) {
+        <p role="status">{{ 'admin.editor.saved' | transloco }}</p>
+      }
+      @if (requiresRefresh()) {
+        <p class="admin-alert" role="alert">{{ 'admin.editor.refreshNeeded' | transloco }}</p>
+        <button
+          class="admin-button"
+          type="button"
+          [disabled]="saving()"
+          (click)="refreshSavedProduct()"
+        >
+          {{ 'admin.retry' | transloco }}
+        </button>
+      }
+      @if (invalidMessage(); as message) {
+        <p class="admin-alert" role="alert">{{ 'admin.editor.' + message | transloco }}</p>
+      }
+      @if (errors(); as problems) {
+        <div class="admin-alert" role="alert">
+          {{ 'admin.saveFailed' | transloco }}
+          @if (problems.length) {
+            <ul>
+              @for (error of problems; track error) {
+                <li>{{ error }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+      @if (createdId(); as id) {
+        <a
+          class="admin-button admin-button--primary"
+          [routerLink]="['/admin/products', id]"
+          fragment="product-images"
+          >{{ 'admin.editor.images' | transloco }}</a
+        >
+      } @else {
+        <button
+          class="admin-button admin-button--primary"
+          type="submit"
+          [disabled]="saving() || requiresRefresh()"
+        >
+          {{ (saving() ? 'admin.editor.saving' : 'admin.editor.save') | transloco }}
+        </button>
+      }
+      @if (activeId() === 'new') {
+        <p class="editor-hint">{{ 'admin.editor.imagesAfterSave' | transloco }}</p>
+      }
+    </div>
+  </form>
+  @if (data.product; as product) {
+    <app-product-images-editor [productId]="product.id" [initialImages]="product.images" />
+  }
+}

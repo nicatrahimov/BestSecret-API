@@ -3,6 +3,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   Injector,
 } from '@angular/core';
@@ -14,12 +15,19 @@ import { CartDrawer } from './features/storefront/cart/cart-drawer';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, CartDrawer],
-  template: '<router-outlet /><app-cart-drawer />',
+  template: '<router-outlet /> @if (!inAdmin()) { <app-cart-drawer /> }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  private readonly router = inject(Router);
+  protected readonly inAdmin = computed(
+    () =>
+      this.router.lastSuccessfulNavigation()?.finalUrl?.root.children['primary']?.segments[0]
+        ?.path === 'admin',
+  );
+
   constructor() {
-    const router = inject(Router);
+    const router = this.router;
     const document = inject(DOCUMENT);
     const injector = inject(Injector);
     router.events

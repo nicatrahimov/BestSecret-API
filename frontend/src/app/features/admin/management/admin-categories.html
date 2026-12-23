@@ -1,0 +1,166 @@
+<div class="admin-page-heading">
+  <h1>{{ 'admin.management.categories' | transloco }}</h1>
+  <button
+    class="admin-button admin-button--primary"
+    type="button"
+    [disabled]="operation.busy() || !categories.hasValue()"
+    (click)="open()"
+  >
+    {{ 'admin.management.addCategory' | transloco }}
+  </button>
+</div>
+<app-admin-load-state
+  [loading]="categories.isLoading()"
+  [failed]="!!categories.error()"
+  (retry)="categories.reload()"
+/>
+<app-admin-feedback [operation]="operation" />
+
+@if (categories.hasValue()) {
+  @if (selection()) {
+    <section class="admin-card admin-management-form" aria-labelledby="category-editor">
+      <div class="admin-management-row">
+        <h2 id="category-editor" [adminEditorFocus]="selection() ?? ''">
+          {{
+            (selection() === 'new'
+              ? 'admin.management.addCategory'
+              : 'admin.management.editCategory'
+            ) | transloco
+          }}
+        </h2>
+        <button class="admin-button" type="button" [disabled]="operation.busy()" (click)="close()">
+          {{ 'admin.management.close' | transloco }}
+        </button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset
+          [disabled]="operation.busy() || categories.isLoading()"
+          class="admin-management-grid"
+        >
+          <label
+            >{{ 'admin.editor.nameAz' | transloco
+            }}<input formControlName="nameAz" maxlength="100" required
+          /></label>
+          <label
+            >{{ 'admin.editor.nameEn' | transloco
+            }}<input formControlName="nameEn" maxlength="100" required
+          /></label>
+          @if (selected()) {
+            <label
+              >{{ 'admin.editor.slugAz' | transloco
+              }}<input formControlName="slugAz" maxlength="80"
+            /></label>
+            <label
+              >{{ 'admin.editor.slugEn' | transloco
+              }}<input formControlName="slugEn" maxlength="80"
+            /></label>
+          }
+          <label>
+            <span id="category-parent-label">{{
+              'admin.management.parentCategory' | transloco
+            }}</span>
+            <select formControlName="parentId" aria-labelledby="category-parent-label">
+              <option value="">{{ 'admin.management.topLevel' | transloco }}</option>
+              @if (!selected()?.children?.length) {
+                @for (parent of categories.value(); track parent.id) {
+                  @if (parent.id !== selection()) {
+                    <option [value]="parent.id">{{ language.name(parent) }}</option>
+                  }
+                }
+              }
+            </select>
+          </label>
+          <label class="admin-management-check"
+            ><input formControlName="isActive" type="checkbox" />{{
+              'admin.flags.isActive' | transloco
+            }}</label
+          >
+          <button type="submit" class="admin-button admin-button--primary">
+            {{ 'admin.management.save' | transloco }}
+          </button>
+        </fieldset>
+      </form>
+      @if (selected(); as item) {
+        @for (active of [item]; track active.id) {
+          <app-managed-image
+            kind="categories"
+            [itemId]="active.id"
+            [imageKey]="active.imageKey"
+            [disabled]="operation.busy()"
+            (changed)="categories.reload()"
+          />
+        }
+      } @else {
+        <p class="admin-management-message">{{ 'admin.management.saveBeforeImage' | transloco }}</p>
+      }
+    </section>
+  }
+  <ul class="admin-management-list">
+    @for (row of rows(); track row.item.id) {
+      <li class="admin-card admin-management-row" [class.admin-child-row]="!!row.item.parentId">
+        <div>
+          <strong>{{ language.name(row.item) }}</strong>
+          @if (!row.item.isActive) {
+            <span class="admin-chip">{{ 'admin.statuses.inactive' | transloco }}</span>
+          }
+        </div>
+        <div
+          class="admin-management-actions"
+          role="group"
+          [attr.aria-label]="language.name(row.item)"
+        >
+          @if (!row.item.parentId) {
+            <button
+              class="admin-button"
+              type="button"
+              [disabled]="operation.busy()"
+              (click)="open(undefined, row.item.id)"
+            >
+              {{ 'admin.management.addChild' | transloco }}
+            </button>
+          }
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="operation.busy()"
+            (click)="open(row.item)"
+          >
+            {{ 'admin.editor.edit' | transloco }}
+          </button>
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="operation.busy() || categories.isLoading() || row.index === 0"
+            [attr.aria-label]="'admin.management.moveUp' | transloco"
+            data-reorder
+            (click)="move(row.item, row.siblings, row.index, -1, $event)"
+          >
+            ↑
+          </button>
+          <button
+            class="admin-button"
+            type="button"
+            [disabled]="
+              operation.busy() || categories.isLoading() || row.index === row.siblings.length - 1
+            "
+            [attr.aria-label]="'admin.management.moveDown' | transloco"
+            data-reorder
+            (click)="move(row.item, row.siblings, row.index, 1, $event)"
+          >
+            ↓
+          </button>
+          <button
+            class="admin-button admin-danger"
+            type="button"
+            [disabled]="operation.busy()"
+            (click)="remove(row.item)"
+          >
+            {{ 'admin.delete' | transloco }}
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li>{{ 'admin.noCategories' | transloco }}</li>
+    }
+  </ul>
+}
