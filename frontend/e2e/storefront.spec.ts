@@ -1,5 +1,41 @@
 import { expect, test } from '@playwright/test';
 
+test.describe('homepage images and social previews', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const [locale, path] of [
+    ['az', '/'],
+    ['en', '/en'],
+  ] as const) {
+    test(`${locale} homepage serves POC images and its Open Graph image`, async ({
+      page,
+      baseURL,
+    }) => {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+
+      const shareImageUrl = `${baseURL}/images/poc-fragrance.webp`;
+      await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        shareImageUrl,
+      );
+      const shareImage = await page.request.get(shareImageUrl);
+      expect(shareImage.status()).toBe(200);
+      expect(shareImage.headers()['content-type']).toMatch(/^image\/webp\b/);
+
+      for (const image of ['fragrance', 'cosmetics', 'men', 'women', 'kids']) {
+        const photo = page.locator(`main img[src="/images/poc-${image}.webp"]`);
+        await expect(photo).toBeVisible();
+        await expect
+          .poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth))
+          .toBeGreaterThan(0);
+      }
+
+      expect((await page.request.get('/images/poc-missing.webp')).status()).toBe(404);
+    });
+  }
+});
+
 test('the AZ and EN catalogs find a foundation by shade and keep the product on language switch', async ({
   page,
 }) => {
