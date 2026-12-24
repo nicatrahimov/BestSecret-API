@@ -214,21 +214,22 @@
     "menu": "Menyu"
   },
   "hero": {
-    "description": "Hər xarakterə uyğun seçilmiş lüks ətirlər və gözəllik məhsulları.",
-    "browse": "Məhsullara bax",
-    "opening": "İmza",
-    "accent": "ətrinizi",
-    "ending": "kəşf edin",
-    "categories": "Kateqoriyalara bax",
-    "productCount": "Məhsul",
-    "categoryCount": "Kateqoriya",
-    "bestSeller": "Ən çox satılan"
+    "opening": "Sizin ətriniz,",
+    "accent": "sizin imzanız.",
+    "brands": "Brendlər",
+    "selection": "Günün seçimi",
+    "browse": "Kataloqa bax",
+    "previous": "Əvvəlki şəkil",
+    "next": "Növbəti şəkil",
+    "all": "Hamısına bax",
+    "more": "Bütün kateqoriyaları göstər",
+    "less": "Daha az kateqoriya göstər"
   },
   "catalog": {
-    "title": "Kolleksiyanı kəşf et",
+    "title": "Seçilmiş məhsullar",
     "heading": "Bütün məhsullar",
     "search": "Məhsul axtar",
-    "placeholder": "Məhsul, brend və ya rəng axtar",
+    "placeholder": "Brend və ya məhsul axtar",
     "submit": "Axtar",
     "clear": "Axtarışı sil",
     "all": "Hamısı",

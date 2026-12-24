@@ -3,18 +3,16 @@ import {
   Component,
   computed,
   effect,
-  ElementRef,
   inject,
   input,
   linkedSignal,
   signal,
-  viewChild,
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { debounceTime, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { debounceTime, Subject } from 'rxjs';
 import {
   catalogPath,
   catalogPagePath,
@@ -27,14 +25,11 @@ import {
   writeCatalogQuery,
 } from '../../../core/catalog-query';
 import {
-  CatalogProduct,
   Category,
   imagePath,
   localizedName,
   localizedPath,
   localizedSlug,
-  ProductDetails,
-  StorefrontApi,
   StorefrontData,
 } from '../../../core/storefront-api';
 import { homeAlternates, StorefrontSeo } from '../../../core/storefront-seo';
@@ -42,7 +37,7 @@ import { StoreHeader } from '../shared/store-header';
 import { NotFound } from '../not-found/not-found';
 
 @Component({
-  imports: [RouterLink, TranslocoPipe, StoreHeader, NotFound],
+  imports: [NgTemplateOutlet, RouterLink, TranslocoPipe, StoreHeader, NotFound],
   templateUrl: './storefront.html',
   styleUrls: ['./hero.scss', './storefront.scss', './collections.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,14 +56,11 @@ export class Storefront {
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly api = inject(StorefrontApi);
   private readonly seo = inject(StorefrontSeo);
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
   private readonly searchChanges = new Subject<string>();
-  private readonly detailRequests = new Subject<CatalogProduct | null>();
-  private readonly detailDialog = viewChild.required<ElementRef<HTMLDialogElement>>('detailDialog');
 
   protected readonly query = computed(() => readCatalogQuery(this.params(), this.language()));
   protected readonly searchTerm = linkedSignal(() => this.query().term);
@@ -119,11 +111,31 @@ export class Storefront {
       alternate,
     );
   });
-  protected readonly banner = computed(() => this.content().banners?.[0]);
-  protected readonly spotlight = computed(() => {
-    if (!this.discovery()) return undefined;
-    return this.content().products?.items.find((item) => item.isBestSeller);
+
+  private readonly photos = ['/atelier/amber.webp', '/atelier/pink.webp', '/atelier/noir.webp'];
+  protected readonly slideCount = computed(
+    () => this.content().banners?.length || this.photos.length,
+  );
+  protected readonly slideIndex = linkedSignal({
+    source: this.slideCount,
+    computation: (): number => 0,
   });
+  protected readonly changed = signal(false);
+  protected readonly banner = computed(() => this.content().banners?.[this.slideIndex()]);
+  protected readonly slideImage = computed(() => {
+    const banner = this.banner();
+    return banner ? imagePath(banner.imageKey, 1600) : this.photos[this.slideIndex()];
+  });
+  protected readonly brands = computed(() =>
+    [
+      ...new Set(
+        this.content()
+          .products?.items.map((item) => item.brand)
+          .filter(Boolean),
+      ),
+    ].slice(0, 3),
+  );
+  protected swipeStart = 0;
   protected readonly categoryGroup = computed(() => {
     const matches = (category: Category) =>
       localizedSlug(category, this.language()) === this.query().category;
@@ -143,29 +155,10 @@ export class Storefront {
         currencyDisplay: 'code',
       }),
   );
-  protected readonly detail = signal<{
-    selected: CatalogProduct;
-    product: ProductDetails | null;
-    pending: boolean;
-  } | null>(null);
-
   constructor() {
     this.searchChanges.pipe(debounceTime(280), takeUntilDestroyed()).subscribe((term) => {
       if (term === this.searchTerm()) this.navigate({ term, page: 1 }, true);
     });
-    this.detailRequests
-      .pipe(
-        switchMap((selected) => {
-          if (!selected) return of(null);
-          return this.api.product(localizedSlug(selected, this.language())).pipe(
-            map((product) => ({ selected, product, pending: false })),
-            startWith({ selected, product: null, pending: true }),
-          );
-        }),
-        takeUntilDestroyed(),
-      )
-      .subscribe((value) => this.detail.set(value));
-
     effect(() => {
       if (this.collectionProblem()) return;
       const language = this.language();
@@ -219,10 +212,62 @@ export class Storefront {
           en: catalogPagePath(paths.en, page),
         },
         index,
+        this.catalogOnly() ? undefined : { image: '/atelier/amber.webp' },
       );
     });
   }
 
+  protected readonly expanded = signal(false);
+  private readonly artwork = [
+    'perfumes',
+    'makeup',
+    'skincare',
+    'hair-care',
+    'gift-sets',
+    'cosmetics',
+    'body-care',
+    'accessories',
+  ];
+  protected categoryArt(slug: string) {
+    return '/atelier/' + (this.artwork.includes(slug) ? slug : 'light') + '.webp';
+  }
+  protected turn(step: number) {
+    this.changed.set(true);
+    this.slideIndex.update((i) => (i + step + this.slideCount()) % this.slideCount());
+  }
+  protected slideNumber(n: number) {
+    return String(n).padStart(2, '0');
+  }
+  protected swipe(event: TouchEvent) {
+    const dx = event.changedTouches[0].clientX - this.swipeStart;
+    if (Math.abs(dx) > 50 && this.slideCount() > 1) this.turn(dx < 0 ? 1 : -1);
+  }
+  protected tilt(event: PointerEvent, portrait: HTMLElement) {
+    if (
+      event.pointerType !== 'mouse' ||
+      this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    portrait.style.setProperty('--x', ((event.clientX - rect.left) / rect.width - 0.5) * 4 + '%');
+    portrait.style.setProperty('--y', ((event.clientY - rect.top) / rect.height - 0.5) * 4 + '%');
+  }
+  protected chooseCategory(category: Category) {
+    const slug =
+      this.categoryGroup()?.id === category.id ? '' : localizedSlug(category, this.language());
+    void this.navigate({ category: slug, page: 1 }).then(() => this.showResults());
+  }
+  protected findBrand(brand: string) {
+    this.searchTerm.set(brand);
+    void this.navigate({ term: brand, page: 1 }).then(() => this.showResults());
+  }
+  private showResults() {
+    const results = this.document.getElementById(
+      this.query().category && !this.catalogOnly() ? 'categories' : 'results',
+    );
+    results?.focus({ preventScroll: true });
+    results?.scrollIntoView();
+  }
   protected search(value: string) {
     this.searchTerm.set(value);
     this.searchChanges.next(value);
@@ -230,7 +275,7 @@ export class Storefront {
 
   protected submit(event: Event) {
     event.preventDefault();
-    this.navigate({ term: this.searchTerm(), page: 1 });
+    void this.navigate({ term: this.searchTerm(), page: 1 }).then(() => this.showResults());
   }
 
   protected clearSearch() {
@@ -264,7 +309,7 @@ export class Storefront {
 
   protected navigate(patch: Partial<CatalogQuery>, replaceUrl = false) {
     const query = { ...this.query(), term: this.searchTerm(), ...patch };
-    void this.router.navigate([], {
+    return this.router.navigate([], {
       relativeTo: this.route,
       queryParams: writeCatalogQuery(query, this.language()),
       preserveFragment: true,
@@ -275,18 +320,5 @@ export class Storefront {
   protected retry() {
     // Reloading keeps the bookmarked filters and lets SSR retry every failed request.
     this.document.location.reload();
-  }
-
-  protected openDetails(product: CatalogProduct) {
-    this.detailRequests.next(product);
-    this.detailDialog().nativeElement.showModal();
-  }
-
-  protected closeDetails() {
-    this.detailDialog().nativeElement.close();
-  }
-
-  protected resetDetails() {
-    this.detailRequests.next(null);
   }
 }
