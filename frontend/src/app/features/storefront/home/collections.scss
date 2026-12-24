@@ -1,30 +1,97 @@
 .collection-banner {
-  background: linear-gradient(120deg, var(--cream), var(--paper));
+  background: var(--atelier-light);
   border-bottom: 1px solid var(--line);
+  overflow: hidden;
 }
 .collection-heading {
-  min-height: 236px;
-  display: flex;
-  gap: clamp(18px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
   align-items: center;
-  justify-content: space-between;
-  padding-block: 24px;
+  gap: 22px;
+  padding-block: 36px;
+}
+.collection-copy {
+  align-self: end;
+  animation: collection-enter 0.65s var(--ease) both;
 }
 .collection-heading h1 {
-  font-size: clamp(3rem, 8vw, 6rem);
-  margin-block: 10px;
-  animation: collection-enter 0.55s var(--ease) both;
+  font: 500 clamp(3.25rem, 6.1vw, 5.7rem)/1 var(--display);
+  letter-spacing: -0.045em;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
 }
 .collection-heading p {
-  color: var(--muted);
-  font-size: 1.08rem;
+  margin-top: 12px;
+  color: var(--gold-ink);
+  font: italic 500 clamp(1.3rem, 2.2vw, 1.8rem)/1.15 var(--display);
 }
-.collection-photo {
-  width: clamp(115px, 27vw, 305px);
-  height: clamp(150px, 25vw, 265px);
+.collection-search {
+  align-self: start;
+}
+.collection-art {
+  grid-area: 1/2/3/3;
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1.28;
+  justify-self: center;
+  animation: collection-enter 0.8s var(--ease) both;
+}
+.collection-art img {
+  height: 100%;
+  border-radius: 50%;
   object-fit: cover;
-  border-radius: 90px 90px 12px 12px;
-  animation: collection-enter 0.65s 0.08s var(--ease) both;
+  box-shadow: 0 20px 34px -18px #553f2255;
+}
+.collection-art::before,
+.collection-art::after {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px solid #aa834988;
+  transform: rotate(12deg);
+  animation: orbit-drift 8s ease-in-out infinite alternate;
+}
+.collection-art::after {
+  inset: -3%;
+  animation-direction: alternate-reverse;
+}
+.collection-art span {
+  position: absolute;
+  top: 5%;
+  right: 2%;
+  font: 36px Georgia;
+  color: #98713d;
+  animation: pulse 4s ease infinite alternate;
+}
+@keyframes orbit-drift {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+@media (max-width: 760px) {
+  .collection-heading {
+    grid-template-columns: minmax(0, 1fr) 28%;
+    padding-block: 24px;
+    gap: 20px 12px;
+  }
+  .collection-heading h1 {
+    font-size: clamp(2.25rem, 8vw, 3.25rem);
+    margin-top: 10px;
+  }
+  .collection-art {
+    grid-row: 1;
+    aspect-ratio: 0.84;
+  }
+  .collection-art span {
+    font-size: 21px;
+  }
+  .collection-search {
+    grid-column: 1/-1;
+  }
+  .collection-heading p {
+    font-size: 1.14rem;
+  }
 }
 .discovery-section {
   margin-block: 60px;
@@ -116,12 +183,6 @@
   }
 }
 @media (max-width: 640px) {
-  .collection-heading {
-    min-height: 180px;
-  }
-  .collection-photo {
-    width: min(33%, 140px);
-  }
   .audience-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -224,40 +285,5 @@
   }
   .tile img {
     width: min(14.6vw, 76px);
-  }
-}
-
-.home {
-  .product-grid {
-    gap: clamp(22px, 3vw, 36px) clamp(12px, 1.5vw, 20px);
-  }
-  .product-card {
-    background: none;
-    border: 0;
-    border-radius: 0;
-  }
-  .product-media {
-    aspect-ratio: 1;
-    background: #eee8df;
-  }
-  .product-info {
-    padding: clamp(9px, 1vw, 15px) 0 0;
-    overflow-wrap: anywhere;
-  }
-  .product-brand {
-    font-size: clamp(10px, 1vw, 11px);
-    letter-spacing: 0.16em;
-    font-weight: 500;
-  }
-  .product-name {
-    font: 600 clamp(19px, 2vw, 24px)/1.2 var(--display);
-  }
-  .detail-arrow {
-    top: 10px;
-    bottom: auto;
-  }
-  .product-card:is(:hover, :focus-visible) .detail-arrow {
-    background: var(--ink);
-    color: white;
   }
 }

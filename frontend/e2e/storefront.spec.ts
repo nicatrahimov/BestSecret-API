@@ -183,3 +183,43 @@ for (const width of [390, 1366]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
+
+for (const width of [360, 1280]) {
+  test('collection browsing and bilingual cart at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    async function checkWidth() {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+    await page.goto('/kisiler');
+    await expect(page.locator('h1')).toHaveText('Kişilər');
+    await checkWidth();
+    await page.locator('.language-link').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.locator('.category-choice').filter({ hasText: 'Perfumes' }).click();
+    await expect(page).toHaveURL(/cat=perfumes/);
+    await page.locator('a.product-card').filter({ hasText: 'Cedar Perfume' }).click();
+    await expect(page.locator('h1')).toHaveText('Cedar Perfume');
+    await checkWidth();
+    await page.locator('.related-categories a').first().click();
+    await expect(page.locator('h1')).toHaveText('Perfumes');
+    await page.locator('.language-link').click();
+    await expect(page.locator('h1')).toHaveText('Ətirlər');
+    await checkWidth();
+    await page.getByRole('searchbox').fill('Sidr');
+    await page.getByRole('searchbox').press('Enter');
+    await page.locator('a.product-card').filter({ hasText: 'Sidr ətri' }).click();
+    await page.getByRole('radio', { name: '60 ml' }).check();
+    await page.getByRole('button', { name: 'Səbətə əlavə et' }).click();
+    const cart = page.getByRole('dialog');
+    await expect(cart.locator('.total dd')).toHaveText('60 AZN');
+    await cart.getByRole('button', { name: 'Sayı artır' }).click();
+    await expect(cart.locator('.total dd')).toHaveText('120 AZN');
+    await page.keyboard.press('Escape');
+    await page.locator('.language-link').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await page.locator('.header-cart').click();
+    await expect(cart.locator('.line-name')).toHaveText('Cedar Perfume');
+    await expect(cart.locator('.quantity-control span')).toHaveText('2');
+    await checkWidth();
+  });
+}

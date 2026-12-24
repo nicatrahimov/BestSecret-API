@@ -190,3 +190,49 @@ body:has(.cart-panel[open]) {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+
+.atelier {
+  --ink: #25291e;
+  --accent: #293223;
+  --gold-ink: #805a29;
+  --line: #48361430;
+  --atelier-light:
+    radial-gradient(ellipse at 72% 40%, #faf4e6, transparent 47%),
+    linear-gradient(107deg, #eee5d3, #f8f4eb 33%, #f6eddd 68%, #e6d6bc);
+  color: var(--ink);
+}
+.atelier .button {
+  transition:
+    background-color 0.28s,
+    color 0.28s,
+    transform 0.28s var(--ease);
+}
+.atelier .button--dark:hover:not(:disabled) {
+  background: #805a29;
+}
+.atelier .button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.atelier .quantity-control button:active {
+  transform: scale(0.9);
+}
+.atelier .breadcrumbs a {
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+}
+.atelier .rose-mark {
+  display: block;
+  background: url('/atelier/best-secret.jpeg') 48.05% 39.03% / 434.7826% auto no-repeat;
+  width: 44px;
+  aspect-ratio: 230/234;
+  filter: contrast(1.22);
+  mix-blend-mode: multiply;
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier *,
+  .atelier *::before,
+  .atelier *::after {
+    animation-iteration-count: 1 !important;
+  }
+}

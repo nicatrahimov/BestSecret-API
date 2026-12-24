@@ -51,7 +51,9 @@
       <button
         type="button"
         class="header-cart"
-        [attr.aria-label]="'cart.open' | transloco: { count: cart.count() }"
+        [attr.aria-label]="
+          (cart.count() === 1 ? 'cart.openOne' : 'cart.open') | transloco: { count: cart.count() }
+        "
         aria-haspopup="dialog"
         [attr.aria-expanded]="cart.open()"
         aria-controls="shopping-cart"

@@ -15,6 +15,7 @@
   font: inherit;
 }
 .hero svg,
+.search svg,
 .expand svg {
   width: 22px;
   height: 22px;
@@ -126,7 +127,7 @@ h1 em {
   animation-delay: 0.12s;
   padding-right: 8px;
 }
-.intro .search {
+:is(.intro, .collection-search) .search {
   padding: 6px 7px 6px 22px;
   gap: 14px;
   width: min(93%, 530px);
@@ -149,6 +150,8 @@ h1 em {
   color: #777267;
 }
 .round {
+  border: 0;
+  padding: 0;
   border-radius: 50%;
   width: 48px;
   height: 48px;
@@ -419,7 +422,7 @@ h1 em {
     font-size: clamp(45px, 13.5vw, 64px);
     margin: 14px 0 19px;
   }
-  .intro .search {
+  :is(.intro, .collection-search) .search {
     height: 50px;
     width: 100%;
     padding: 5px 5px 5px 16px;
@@ -486,7 +489,7 @@ h1 em {
     gap: 9px;
   }
 }
-.intro .search {
+:is(.intro, .collection-search) .search {
   margin-top: 0;
   min-height: 0;
 }

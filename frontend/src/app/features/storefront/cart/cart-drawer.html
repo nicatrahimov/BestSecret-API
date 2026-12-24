@@ -1,7 +1,7 @@
 <dialog
   #drawer
   id="shopping-cart"
-  class="cart-panel"
+  class="cart-panel atelier"
   closedby="any"
   aria-labelledby="cart-title"
   (close)="onClose()"
@@ -9,9 +9,15 @@
   @if (cart.open()) {
     <div class="cart-layout" tabindex="-1" (keydown)="keepTabInside($event)">
       <header class="cart-head">
+        <span class="rose-mark" aria-hidden="true"></span>
         <div>
           <h2 id="cart-title">{{ 'cart.title' | transloco }}</h2>
-          <p>{{ 'cart.items' | transloco: { count: cart.count() } }}</p>
+          <p>
+            {{
+              (cart.count() === 1 ? 'cart.oneItem' : 'cart.items')
+                | transloco: { count: cart.count() }
+            }}
+          </p>
         </div>
         <button
           #closeButton
@@ -76,6 +82,9 @@
                   }
                 </div>
                 <div class="line-content">
+                  @if (row.quote?.brand; as brand) {
+                    <p class="line-brand">{{ brand }}</p>
+                  }
                   @if (row.quote; as check) {
                     @if (productPath(check); as path) {
                       <a class="line-name" [routerLink]="path" (click)="cart.close()">{{
@@ -137,6 +146,7 @@
           </ul>
         } @else {
           <div class="cart-empty">
+            <div class="cart-emblem" aria-hidden="true"><span class="rose-mark"></span></div>
             <h3>{{ 'cart.empty' | transloco }}</h3>
             <a
               class="button button--dark"
@@ -187,6 +197,7 @@
             (click)="cart.checkout(language())"
           >
             {{ (cart.changes().length ? 'cart.confirmOrder' : 'cart.order') | transloco }}
+            <span aria-hidden="true">↗</span>
           </button>
           <p class="checkout-note" aria-live="polite">
             {{ (cart.whatsAppOpened() ? 'cart.opened' : 'cart.note') | transloco }}
