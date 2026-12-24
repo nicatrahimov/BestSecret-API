@@ -255,7 +255,8 @@
     "audience": "Auditoriya",
     "allAudiences": "Hamısı",
     "onSale": "Yalnız endirimli",
-    "discount": "Ən yüksək endirim"
+    "discount": "Ən yüksək endirim",
+    "oneResult": "1 məhsul"
   },
   "detail": {
     "close": "Bağla",
@@ -324,6 +325,8 @@
       "ok": "Yenidən stokdadır",
       "outOfStock": "Stokda yoxdur",
       "notFound": "Məhsul artıq satışda deyil"
-    }
+    },
+    "oneItem": "1 məhsul",
+    "openOne": "Səbəti aç, 1 məhsul"
   }
 }

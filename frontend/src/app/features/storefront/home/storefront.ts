@@ -39,7 +39,7 @@ import { NotFound } from '../not-found/not-found';
 @Component({
   imports: [NgTemplateOutlet, RouterLink, TranslocoPipe, StoreHeader, NotFound],
   templateUrl: './storefront.html',
-  styleUrls: ['./hero.scss', './storefront.scss', './collections.scss'],
+  styleUrls: ['./hero.scss', './storefront.scss', './collections.scss', './catalog-bar.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Storefront {
@@ -77,6 +77,14 @@ export class Storefront {
   protected readonly collection = computed(() => {
     const state = this.content().collection;
     return state?.status === 'ready' ? state.collection : null;
+  });
+  protected readonly collectionImage = computed(() => {
+    const group = this.collection();
+    if (!group) return '/atelier/light.webp';
+    if (group.item.imageKey) return imagePath(group.item.imageKey, 800);
+    if (group.kind === 'audience')
+      return this.audienceArt[group.item.code] ?? '/atelier/light.webp';
+    return this.categoryArt(group.parent?.slugEn ?? group.item.slugEn);
   });
   protected readonly collectionProblem = computed(() => {
     const state = this.content().collection;

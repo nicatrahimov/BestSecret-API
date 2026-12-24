@@ -33,18 +33,11 @@
           ×
         </button>
       }
-      @if (!catalogOnly()) {
-        <button class="round" type="submit" [attr.aria-label]="'catalog.submit' | transloco">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
-        </button>
-      } @else {
-        <button class="button button--dark" type="submit">
-          {{ 'catalog.submit' | transloco }}
-        </button>
-      }
-    </form></ng-template
-  >
-  <main [class.home]="!catalogOnly()" id="main" tabindex="-1">
+      <button class="round" type="submit" [attr.aria-label]="'catalog.submit' | transloco">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
+      </button></form
+  ></ng-template>
+  <main class="atelier" id="main" tabindex="-1">
     @if (!catalogOnly()) {
       <section class="hero" aria-labelledby="hero-title" (pointermove)="tilt($event, portrait)">
         <div class="container stage">
@@ -185,40 +178,50 @@
       </div>
     }
 
-    @if (collection(); as collection) {
-      <section class="collection-banner">
+    @if (catalogOnly()) {
+      <section class="collection-banner" aria-labelledby="collection-title">
         <div class="container collection-heading">
-          <div>
+          <div class="collection-copy">
             <nav class="breadcrumbs" [attr.aria-label]="'nav.breadcrumbs' | transloco">
               <a [routerLink]="homePath(language())">{{ 'nav.home' | transloco }}</a>
-              <span aria-hidden="true">/</span>
-              <a [routerLink]="catalogPath(language())">{{ 'nav.catalog' | transloco }}</a>
-              @if (collection.kind === 'category' && collection.parent; as parent) {
+              @if (collection()) {
                 <span aria-hidden="true">/</span>
-                <a [routerLink]="localizedPath('category', parent, language())">{{
-                  localizedName(parent, language())
-                }}</a>
+                <a [routerLink]="catalogPath(language())">{{ 'nav.catalog' | transloco }}</a>
+              }
+              @if (collection(); as collection) {
+                @if (collection.kind === 'category' && collection.parent; as parent) {
+                  <span aria-hidden="true">/</span>
+                  <a [routerLink]="localizedPath('category', parent, language())">{{
+                    localizedName(parent, language())
+                  }}</a>
+                }
               }
             </nav>
-            <h1>{{ localizedName(collection.item, language()) }}</h1>
-            @if (collection.kind === 'audience') {
-              @if (
-                language() === 'en' ? collection.item.taglineEn : collection.item.taglineAz;
-                as tagline
-              ) {
-                <p>{{ tagline }}</p>
+            <h1 id="collection-title">
+              @if (collection(); as group) {
+                {{ localizedName(group.item, language()) }}
+              } @else {
+                {{ 'catalog.heading' | transloco }}
+              }
+            </h1>
+            @if (collection(); as group) {
+              @if (group.kind === 'audience') {
+                @if (
+                  language() === 'en' ? group.item.taglineEn : group.item.taglineAz;
+                  as tagline
+                ) {
+                  <p>{{ tagline }}</p>
+                }
               }
             }
           </div>
-          @if (collection.item.imageKey; as key) {
-            <img class="collection-photo" [src]="imagePath(key)" alt="" />
-          } @else if (collection.kind === 'audience' && audienceArt[collection.item.code]; as art) {
-            <img class="collection-photo" [src]="art" alt="" />
-          }
+          <div class="collection-art" aria-hidden="true">
+            <img [src]="collectionImage()" alt="" fetchpriority="high" /><span>✦</span>
+          </div>
+          <div class="collection-search"><ng-container [ngTemplateOutlet]="searchForm" /></div>
         </div>
       </section>
     }
-
     <section
       id="results"
       tabindex="-1"
@@ -226,10 +229,8 @@
       [class.catalog--page]="catalogOnly()"
       aria-labelledby="catalog-heading"
     >
-      @if (collection()) {
+      @if (catalogOnly()) {
         <h2 id="catalog-heading" class="sr-only">{{ 'catalog.heading' | transloco }}</h2>
-      } @else if (catalogOnly()) {
-        <h1 id="catalog-heading">{{ 'catalog.heading' | transloco }}</h1>
       } @else {
         <div class="catalog-row">
           <h2 id="catalog-heading">
@@ -237,10 +238,6 @@
           </h2>
           <a [routerLink]="catalogPath(language())">{{ 'hero.all' | transloco }} →</a>
         </div>
-      }
-
-      @if (catalogOnly()) {
-        <ng-container [ngTemplateOutlet]="searchForm" />
       }
 
       <div [attr.id]="catalogOnly() ? 'categories' : null">
@@ -263,30 +260,52 @@
             @if (categories.length) {
               @if (catalogOnly()) {
                 <div
-                  class="categories"
+                  class="category-strip"
+                  [class.expanded]="expanded()"
                   role="group"
                   [attr.aria-label]="'catalog.categories' | transloco"
                 >
                   <button
-                    class="category"
+                    class="category-choice"
                     type="button"
                     [attr.aria-pressed]="!query().category"
                     (click)="navigate({ category: '', page: 1 })"
                   >
-                    {{ 'catalog.all' | transloco }}
+                    <span class="all-emblem" aria-hidden="true"
+                      ><span class="rose-mark"></span></span
+                    >{{ 'catalog.all' | transloco }}
                   </button>
                   @for (category of categories; track category.id) {
                     <button
-                      class="category"
+                      class="category-choice"
                       type="button"
                       [attr.aria-pressed]="categoryGroup()?.id === category.id"
                       (click)="navigate({ category: localizedSlug(category, language()), page: 1 })"
                     >
+                      <img
+                        [src]="
+                          category.imageKey
+                            ? imagePath(category.imageKey, 400)
+                            : categoryArt(category.slugEn)
+                        "
+                        alt=""
+                      />
                       {{ localizedName(category, language()) }}
-                      <span class="category-count">{{ category.productCount }}</span>
+                      <span class="sr-only">{{ category.productCount }}</span>
                     </button>
                   }
                 </div>
+                @if (categories.length > 4) {
+                  <button
+                    type="button"
+                    class="toggle-categories"
+                    [attr.aria-expanded]="expanded()"
+                    (click)="expanded.set(!expanded())"
+                  >
+                    {{ (expanded() ? 'hero.less' : 'hero.more') | transloco }}
+                    <span aria-hidden="true">⌄</span>
+                  </button>
+                }
               }
               @if (categoryGroup()?.children; as children) {
                 @if (children.length) {
@@ -320,53 +339,57 @@
         }
       </div>
 
-      <div class="catalog-filters">
-        @if (collection()?.kind !== 'audience' && content().audiences?.length) {
-          <label>
-            {{ 'catalog.audience' | transloco }}
-            <select
-              #audienceField
-              [value]="selectedAudience()"
-              (change)="navigate({ audience: audienceField.value, page: 1 })"
-            >
-              <option value="">{{ 'catalog.allAudiences' | transloco }}</option>
-              @for (audience of content().audiences; track audience.id) {
-                <option [value]="audience.code">{{ localizedName(audience, language()) }}</option>
-              }
+      <div class="filter-row">
+        <div class="catalog-filters">
+          @if (collection()?.kind !== 'audience' && content().audiences?.length) {
+            <label>
+              {{ 'catalog.audience' | transloco }}
+              <select
+                #audienceField
+                [value]="selectedAudience()"
+                (change)="navigate({ audience: audienceField.value, page: 1 })"
+              >
+                <option value="">{{ 'catalog.allAudiences' | transloco }}</option>
+                @for (audience of content().audiences; track audience.id) {
+                  <option [value]="audience.code">{{ localizedName(audience, language()) }}</option>
+                }
+              </select>
+            </label>
+          }
+          <label class="sale-filter">
+            <input
+              #saleField
+              type="checkbox"
+              [checked]="query().onSale"
+              (change)="navigate({ onSale: saleField.checked, page: 1 })"
+            />
+            {{ 'catalog.onSale' | transloco }}
+          </label>
+        </div>
+
+        <div class="result-controls">
+          <p aria-live="polite" aria-atomic="true">
+            @if (loading()) {
+              {{ 'catalog.loading' | transloco }}
+            } @else if (content().products; as products) {
+              {{
+                (products.totalCount === 1 ? 'catalog.oneResult' : 'catalog.results')
+                  | transloco: { count: products.totalCount }
+              }}
+            }
+          </p>
+          <label
+            >{{ 'catalog.sort' | transloco }}
+            <select #sortField [value]="query().sort" (change)="changeSort(sortField.value)">
+              <option value="recommended">{{ 'catalog.recommended' | transloco }}</option>
+              <option value="name">{{ 'catalog.name' | transloco }}</option>
+              <option value="priceAsc">{{ 'catalog.priceAsc' | transloco }}</option>
+              <option value="priceDesc">{{ 'catalog.priceDesc' | transloco }}</option>
+              <option value="discount">{{ 'catalog.discount' | transloco }}</option>
             </select>
           </label>
-        }
-        <label class="sale-filter">
-          <input
-            #saleField
-            type="checkbox"
-            [checked]="query().onSale"
-            (change)="navigate({ onSale: saleField.checked, page: 1 })"
-          />
-          {{ 'catalog.onSale' | transloco }}
-        </label>
+        </div>
       </div>
-
-      <div class="result-controls">
-        <p aria-live="polite" aria-atomic="true">
-          @if (loading()) {
-            {{ 'catalog.loading' | transloco }}
-          } @else if (content().products; as products) {
-            {{ 'catalog.results' | transloco: { count: products.totalCount } }}
-          }
-        </p>
-        <label
-          >{{ 'catalog.sort' | transloco }}
-          <select #sortField [value]="query().sort" (change)="changeSort(sortField.value)">
-            <option value="recommended">{{ 'catalog.recommended' | transloco }}</option>
-            <option value="name">{{ 'catalog.name' | transloco }}</option>
-            <option value="priceAsc">{{ 'catalog.priceAsc' | transloco }}</option>
-            <option value="priceDesc">{{ 'catalog.priceDesc' | transloco }}</option>
-            <option value="discount">{{ 'catalog.discount' | transloco }}</option>
-          </select>
-        </label>
-      </div>
-
       <div class="results" [attr.aria-busy]="loading()">
         @if (content().products; as products) {
           @if (products.items.length) {

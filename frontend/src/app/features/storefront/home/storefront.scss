@@ -3,9 +3,8 @@
   scroll-margin-top: 96px;
 }
 .catalog--page {
-  margin-top: 48px;
+  margin-top: 24px;
 }
-.catalog h1,
 .catalog h2 {
   font-size: clamp(2.7rem, 5.8vw, 5rem);
 }
@@ -73,7 +72,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 15px;
+  margin-block: 8px 16px;
 }
 .categories--children {
   margin-top: 7px;
@@ -115,7 +114,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  margin: 26px 0 13px;
+  margin: 0;
   font-size: 0.88rem;
   color: var(--muted);
 }
@@ -127,7 +126,7 @@
 .result-controls select {
   min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 25px;
   background: var(--surface);
   padding: 0 8px;
   color: var(--ink);
@@ -135,7 +134,7 @@
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: clamp(22px, 3vw, 36px) clamp(12px, 1.5vw, 20px);
   padding: 0;
   list-style: none;
   margin: 0;
@@ -144,20 +143,15 @@
   display: block;
   width: 100%;
   height: 100%;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  padding: 0;
-  text-align: left;
-  background: var(--surface);
+  overflow-wrap: anywhere;
 }
 .product-media {
   display: grid;
   position: relative;
   overflow: hidden;
   place-items: center;
-  aspect-ratio: 4 / 3;
-  background: #f0e8db;
+  aspect-ratio: 1;
+  background: var(--atelier-light);
 }
 .product-media img {
   width: 100%;
@@ -184,7 +178,7 @@
 .detail-arrow {
   position: absolute;
   right: 10px;
-  bottom: 10px;
+  top: 10px;
   display: grid;
   place-items: center;
   width: 33px;
@@ -193,7 +187,9 @@
   border-radius: 50%;
   transition: transform 0.25s ease;
 }
-.product-card:hover .detail-arrow {
+.product-card:is(:hover, :focus-visible) .detail-arrow {
+  background: var(--accent);
+  color: white;
   transform: translate(2px, -2px);
 }
 .stock-label {
@@ -208,18 +204,18 @@
 }
 .product-info {
   display: grid;
-  padding: 13px 14px 15px;
+  padding: clamp(9px, 1vw, 15px) 0 0;
   gap: 5px;
 }
 .product-brand {
-  color: #78562b;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  color: var(--gold-ink);
+  font-size: clamp(10px, 1vw, 11px);
+  letter-spacing: 0.16em;
+  font-weight: 500;
   text-transform: uppercase;
 }
 .product-name {
-  font: 400 clamp(1.25rem, 2.35vw, 1.8rem)/1.08 var(--display);
+  font: 600 clamp(19px, 2vw, 24px)/1.2 var(--display);
 }
 .product-price {
   font-size: 0.85rem;
@@ -245,7 +241,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 7px 14px;
-  margin-top: 12px;
+  font-size: 0.92rem;
 }
 .catalog-filters label {
   display: inline-flex;
@@ -256,7 +252,7 @@
 .catalog-filters select {
   min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 25px;
   padding-inline: 8px;
   background: var(--surface);
 }
@@ -316,15 +312,9 @@
     gap: 8px;
     padding-left: 12px;
   }
-  .search .button {
-    padding-inline: 0.85rem;
-  }
+
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .product-info {
-    padding-inline: 9px;
   }
 }
 

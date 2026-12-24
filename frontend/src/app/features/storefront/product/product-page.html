@@ -1,7 +1,7 @@
 <app-store-header [language]="language()" [alternatePath]="alternatePath()" [localSearch]="false" />
 
 @if (product(); as item) {
-  <main class="container product-page" id="main" tabindex="-1">
+  <main class="container product-page atelier" id="main" tabindex="-1">
     <nav class="breadcrumbs" [attr.aria-label]="'nav.breadcrumbs' | transloco">
       <a [routerLink]="homePath(language())">{{ 'nav.home' | transloco }}</a>
       <span aria-hidden="true">/</span>
@@ -46,7 +46,9 @@
           }
         } @else {
           <div class="gallery-frame gallery-frame--empty">
-            <span aria-hidden="true">{{ item.brand.slice(0, 1) }}</span>
+            <span class="monogram" aria-hidden="true"
+              >{{ item.brand.slice(0, 1) }}<i class="rose-mark"></i
+            ></span>
             <p>{{ 'detail.noPhotos' | transloco }}</p>
           </div>
         }
@@ -119,7 +121,7 @@
               [disabled]="!variant.inStock"
               (click)="addToCart(variant)"
             >
-              {{ 'cart.add' | transloco }}
+              {{ 'cart.add' | transloco }} <span aria-hidden="true">↗</span>
             </button>
           </div>
           @if (cartLimit()) {

@@ -255,7 +255,8 @@
     "audience": "Audience",
     "allAudiences": "All audiences",
     "onSale": "On sale only",
-    "discount": "Highest discount"
+    "discount": "Highest discount",
+    "oneResult": "1 product"
   },
   "detail": {
     "close": "Close",
@@ -324,6 +325,8 @@
       "ok": "Back in stock",
       "outOfStock": "Out of stock",
       "notFound": "No longer sold"
-    }
+    },
+    "oneItem": "1 item",
+    "openOne": "Open cart, 1 item"
   }
 }
