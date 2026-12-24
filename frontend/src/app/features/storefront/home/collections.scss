@@ -42,6 +42,8 @@
   position: relative;
   display: grid;
   align-items: end;
+  width: 100%;
+  min-width: 0;
   min-height: 230px;
   aspect-ratio: 5 / 4;
   border-radius: 18px;
@@ -134,5 +136,128 @@
   }
   .collection-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18%, 1fr));
+  position: relative;
+  gap: 14px;
+  padding: 33px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tile {
+  gap: 15px;
+  font: 600 clamp(20px, 1.85vw, 29px) var(--display);
+  justify-content: center;
+}
+.tile img {
+  width: clamp(56px, 5.7vw, 85px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  transition:
+    transform 0.5s var(--move),
+    outline-offset 0.35s;
+  outline: 1px solid transparent;
+}
+.tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tile img {
+  flex: none;
+}
+@media (max-width: 1050px) {
+  .tile {
+    flex-direction: column;
+  }
+}
+
+.tile:hover img,
+.tile[aria-pressed='true'] img {
+  transform: scale(1.05);
+  outline-color: #9d7546;
+  outline-offset: 4px;
+}
+.cats:not(.expanded) .tile:nth-child(n + 6):not([aria-pressed='true']) {
+  display: none;
+}
+.cats .expand {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  height: 34px;
+  width: 34px;
+  display: grid;
+  place-items: center;
+}
+.expand[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.cats.expanded {
+  row-gap: 20px;
+}
+@media (max-width: 1000px) {
+  .tile {
+    gap: 9px;
+  }
+  .tile img {
+    width: 48px;
+  }
+}
+@media (max-width: 760px) {
+  .cats {
+    gap: 4px;
+    padding: 22px 0 30px;
+  }
+  .tile {
+    flex-direction: column;
+    font: 400 clamp(11px, 3vw, 15px) var(--body);
+    gap: 7px;
+    justify-content: flex-start;
+  }
+  .tile img {
+    width: min(14.6vw, 76px);
+  }
+}
+
+.home {
+  .product-grid {
+    gap: clamp(22px, 3vw, 36px) clamp(12px, 1.5vw, 20px);
+  }
+  .product-card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .product-media {
+    aspect-ratio: 1;
+    background: #eee8df;
+  }
+  .product-info {
+    padding: clamp(9px, 1vw, 15px) 0 0;
+    overflow-wrap: anywhere;
+  }
+  .product-brand {
+    font-size: clamp(10px, 1vw, 11px);
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+  .product-name {
+    font: 600 clamp(19px, 2vw, 24px)/1.2 var(--display);
+  }
+  .detail-arrow {
+    top: 10px;
+    bottom: auto;
+  }
+  .product-card:is(:hover, :focus-visible) .detail-arrow {
+    background: var(--ink);
+    color: white;
   }
 }

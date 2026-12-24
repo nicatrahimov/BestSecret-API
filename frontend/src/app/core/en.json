@@ -214,21 +214,22 @@
     "menu": "Menu"
   },
   "hero": {
-    "description": "Luxury fragrances and beauty essentials, curated for every personality.",
-    "browse": "Shop the collection",
-    "opening": "Discover your",
-    "accent": "signature",
-    "ending": "scent",
-    "categories": "Explore categories",
-    "productCount": "Products",
-    "categoryCount": "Categories",
-    "bestSeller": "Best seller"
+    "opening": "Your scent,",
+    "accent": "your signature.",
+    "brands": "Brands",
+    "selection": "Daily picks",
+    "browse": "Shop now",
+    "previous": "Previous image",
+    "next": "Next image",
+    "all": "View all",
+    "more": "Show all categories",
+    "less": "Show fewer categories"
   },
   "catalog": {
-    "title": "Explore the collection",
+    "title": "Selected products",
     "heading": "All products",
     "search": "Search products",
-    "placeholder": "Search products, brands or shades",
+    "placeholder": "Search brand or product",
     "submit": "Search",
     "clear": "Clear search",
     "all": "All products",

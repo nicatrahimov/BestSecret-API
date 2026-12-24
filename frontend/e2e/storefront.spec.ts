@@ -7,14 +7,14 @@ test.describe('homepage images and social previews', () => {
     ['az', '/'],
     ['en', '/en'],
   ] as const) {
-    test(`${locale} homepage serves POC images and its Open Graph image`, async ({
+    test(`${locale} homepage serves brand and storefront images and its Open Graph image`, async ({
       page,
       baseURL,
     }) => {
       await page.goto(path);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
 
-      const shareImageUrl = `${baseURL}/images/poc-fragrance.webp`;
+      const shareImageUrl = `${baseURL}/atelier/amber.webp`;
       await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute(
         'content',
         shareImageUrl,
@@ -23,8 +23,15 @@ test.describe('homepage images and social previews', () => {
       expect(shareImage.status()).toBe(200);
       expect(shareImage.headers()['content-type']).toMatch(/^image\/webp\b/);
 
-      for (const image of ['fragrance', 'cosmetics', 'men', 'women', 'kids']) {
-        const photo = page.locator(`main img[src="/images/poc-${image}.webp"]`);
+      const logo = await page.request.get('/atelier/best-secret.jpeg');
+      expect(logo.headers()['content-type']).toMatch(/^image\/jpeg/);
+      for (const image of [
+        '/atelier/amber.webp',
+        '/images/poc-men.webp',
+        '/images/poc-women.webp',
+        '/images/poc-kids.webp',
+      ]) {
+        const photo = page.locator(`main img[src="${image}"]`);
         await expect(photo).toBeVisible();
         await expect
           .poll(() => photo.evaluate((element: HTMLImageElement) => element.naturalWidth))
@@ -151,3 +158,28 @@ test.describe('mobile storefront', () => {
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
   });
 });
+
+for (const width of [390, 1366]) {
+  test('homepage navigation, search and cart at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/');
+    await expect(page.locator('h1')).toContainText('Sizin ətriniz,');
+    await page.getByRole('button', { name: 'Növbəti şəkil' }).click();
+    await expect(page.locator('.portrait img')).toHaveAttribute('src', '/atelier/pink.webp');
+    await page.locator('.tile').first().click();
+    await expect(page).toHaveURL(/kat=/);
+    await page.locator('.language-link').click();
+    await expect(page).toHaveURL(/en\?cat=/);
+    await page.locator('.tile[aria-pressed=true]').click();
+    await expect(page).toHaveURL(/\/en$/);
+    await page.getByRole('searchbox').fill('Cedar');
+    await page.getByRole('searchbox').press('Enter');
+    await expect(page.locator('.product-card')).toHaveCount(1);
+    await expect(page.locator('.product-card')).toContainText('Cedar Perfume');
+    await page.locator('.header-cart').click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}

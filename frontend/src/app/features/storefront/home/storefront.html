@@ -8,104 +8,181 @@
 @if (collectionProblem(); as problem) {
   <app-not-found [language]="language()" [unavailable]="problem === 'unavailable'" />
 } @else {
-  <main id="main" tabindex="-1">
+  <ng-template #searchForm
+    ><form class="search" role="search" (submit)="submit($event)">
+      <label class="sr-only" for="catalog-search">{{ 'catalog.search' | transloco }}</label>
+      <span class="search-icon" aria-hidden="true"></span>
+      <input
+        #searchField
+        id="catalog-search"
+        type="search"
+        name="q"
+        maxlength="100"
+        autocomplete="off"
+        [placeholder]="'catalog.placeholder' | transloco"
+        [value]="searchTerm()"
+        (input)="search(searchField.value)"
+      />
+      @if (searchTerm()) {
+        <button
+          class="clear-search"
+          type="button"
+          [attr.aria-label]="'catalog.clear' | transloco"
+          (click)="clearSearch(); searchField.focus()"
+        >
+          ×
+        </button>
+      }
+      @if (!catalogOnly()) {
+        <button class="round" type="submit" [attr.aria-label]="'catalog.submit' | transloco">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
+        </button>
+      } @else {
+        <button class="button button--dark" type="submit">
+          {{ 'catalog.submit' | transloco }}
+        </button>
+      }
+    </form></ng-template
+  >
+  <main [class.home]="!catalogOnly()" id="main" tabindex="-1">
     @if (!catalogOnly()) {
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="hero-eyebrow">{{ 'nav.boutique' | transloco }}</p>
+      <section class="hero" aria-labelledby="hero-title" (pointermove)="tilt($event, portrait)">
+        <div class="container stage">
+          <div class="intro">
+            <p class="eyebrow">{{ 'nav.boutique' | transloco }}</p>
             <h1 id="hero-title">
-              @if (language() === 'en' ? banner()?.titleEn : banner()?.titleAz; as title) {
-                {{ title }}
-              } @else {
-                {{ 'hero.opening' | transloco }} <em>{{ 'hero.accent' | transloco }}</em>
-                <span class="hero-ending">{{ 'hero.ending' | transloco }}</span>
-              }
+              <span
+                ><strong>{{ 'hero.opening' | transloco }}</strong></span
+              >
+              <span
+                ><em>{{ 'hero.accent' | transloco }}</em></span
+              >
             </h1>
-            <p class="hero-lead">
-              {{
-                (language() === 'en' ? banner()?.subtitleEn : banner()?.subtitleAz) ||
-                  ('hero.description' | transloco)
-              }}
-            </p>
-            <div class="hero-actions">
-              @if (banner()?.linkUrl; as linkUrl) {
-                <a class="button button--dark" [href]="linkUrl">
-                  {{
-                    (language() === 'en' ? banner()?.buttonTextEn : banner()?.buttonTextAz) ||
-                      ('hero.browse' | transloco)
-                  }}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              } @else {
-                <a class="button button--dark" href="#results">
-                  {{ 'hero.browse' | transloco }} <span aria-hidden="true">↓</span>
-                </a>
-              }
-              <a class="button button--outline" href="#categories">{{
-                'hero.categories' | transloco
-              }}</a>
-            </div>
-            @if (content().products; as products) {
-              @if (!query().term && !query().category) {
-                <dl class="hero-meta">
-                  <div>
-                    <dt>{{ 'hero.productCount' | transloco }}</dt>
-                    <dd>{{ products.totalCount }}</dd>
-                  </div>
-                  @if (content().categories; as categories) {
-                    <div>
-                      <dt>{{ 'hero.categoryCount' | transloco }}</dt>
-                      <dd>{{ categories.length }}</dd>
-                    </div>
-                  }
-                </dl>
-              }
+            <ng-container [ngTemplateOutlet]="searchForm" />
+            @if (brands().length) {
+              <div class="hints">
+                <span>{{ 'hero.brands' | transloco }}</span>
+                @for (brand of brands(); track brand) {
+                  <button type="button" (click)="findBrand(brand)">{{ brand }}</button>
+                }
+              </div>
             }
           </div>
-          <div class="hero-visual">
-            <span class="arch-frame" aria-hidden="true"></span>
-            <div class="arch">
-              @if (banner(); as activeBanner) {
-                <img
-                  class="hero-image"
-                  [src]="imagePath(activeBanner.imageKey, 1600)"
-                  alt=""
-                  fetchpriority="high"
-                />
+          <div
+            class="scene"
+            (touchstart)="swipeStart = $event.touches[0].clientX"
+            (touchend)="swipe($event)"
+          >
+            <div class="orbit"></div>
+            <div class="orbit second"></div>
+            <div class="portrait" #portrait>
+              <img
+                alt=""
+                [src]="slideImage()"
+                fetchpriority="high"
+                [class.incoming]="changed()"
+                (animationend)="changed.set(false)"
+              />
+            </div>
+            <span class="star one" aria-hidden="true">✦</span
+            ><span class="star two" aria-hidden="true">✦</span>
+            <div class="seal" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <defs>
+                  <path id="circle" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1 -76 0" />
+                </defs>
+                <text>
+                  <textPath href="#circle" textLength="236">
+                    BEST SECRET ✦ BAKU ✦ BEST SECRET ✦ BAKU ✦
+                  </textPath>
+                </text></svg
+              ><span class="rose"></span>
+            </div>
+            <div aria-live="polite">
+              @if (banner(); as ad) {
+                <a class="caption" [href]="ad.linkUrl || '#results'"
+                  ><span
+                    ><span class="label">{{
+                      language() === 'en' ? ad.buttonTextEn : ad.buttonTextAz
+                    }}</span
+                    ><strong>{{ language() === 'en' ? ad.titleEn : ad.titleAz }}</strong
+                    >{{ language() === 'en' ? ad.subtitleEn : ad.subtitleAz }}</span
+                  ><span class="round"
+                    ><svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M3 12h18m-7-7 7 7-7 7" /></svg></span
+                ></a>
               } @else {
-                <img
-                  class="hero-image"
-                  src="/images/poc-fragrance.webp"
-                  alt=""
-                  fetchpriority="high"
-                />
+                <a class="caption" [routerLink]="catalogPath(language())"
+                  ><span
+                    ><span class="label">{{ 'hero.selection' | transloco }}</span
+                    ><strong>{{ 'hero.browse' | transloco }}</strong></span
+                  ><span class="round"
+                    ><svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M3 12h18m-7-7 7 7-7 7" /></svg></span
+                ></a>
               }
             </div>
-            <div class="hero-orbit">
-              <img src="/images/poc-cosmetics.webp" alt="" width="430" height="430" />
-            </div>
-            @if (spotlight(); as item) {
-              <button type="button" class="hero-product" (click)="openDetails(item)">
-                <span class="hero-product-image">
-                  @if (item.imageKey) {
-                    <img [src]="imagePath(item.imageKey, 400)" alt="" />
-                  } @else {
-                    <span aria-hidden="true">{{ item.brand.slice(0, 1) }}</span>
-                  }
-                </span>
-                <span>
-                  <small>{{ 'hero.bestSeller' | transloco }}</small>
-                  <strong>{{ localizedName(item, language()) }}</strong>
-                  {{
-                    priceFormat().format(item.defaultVariant.salePrice ?? item.defaultVariant.price)
-                  }}
-                </span>
-              </button>
+            @if (slideCount() > 1) {
+              <div class="pager">
+                <button
+                  type="button"
+                  [attr.aria-label]="'hero.previous' | transloco"
+                  (click)="turn(-1)"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 12h18m-7-7 7 7-7 7" />
+                  </svg></button
+                ><span>{{ slideNumber(slideIndex() + 1) }} / {{ slideNumber(slideCount()) }}</span
+                ><button
+                  type="button"
+                  [attr.aria-label]="'hero.next' | transloco"
+                  (click)="turn(1)"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 12h18m-7-7 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
             }
           </div>
         </div>
       </section>
+      <div
+        class="container cats"
+        [class.expanded]="expanded()"
+        tabindex="-1"
+        id="categories"
+        role="group"
+        [attr.aria-label]="'catalog.categories' | transloco"
+      >
+        @for (category of content().categories; track category.id) {
+          <button
+            type="button"
+            class="tile"
+            [attr.aria-pressed]="categoryGroup()?.id === category.id"
+            (click)="chooseCategory(category)"
+          >
+            <img
+              [src]="
+                category.imageKey ? imagePath(category.imageKey, 400) : categoryArt(category.slugEn)
+              "
+              alt=""
+            />
+            {{ localizedName(category, language()) }}
+          </button>
+        }
+        @if ((content().categories?.length ?? 0) > 5) {
+          <button
+            class="expand"
+            type="button"
+            [attr.aria-expanded]="expanded()"
+            [attr.aria-label]="(expanded() ? 'hero.less' : 'hero.more') | transloco"
+            (click)="expanded.set(!expanded())"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+        }
+      </div>
     }
 
     @if (collection(); as collection) {
@@ -154,39 +231,19 @@
       } @else if (catalogOnly()) {
         <h1 id="catalog-heading">{{ 'catalog.heading' | transloco }}</h1>
       } @else {
-        <h2 id="catalog-heading">{{ 'catalog.title' | transloco }}</h2>
+        <div class="catalog-row">
+          <h2 id="catalog-heading">
+            {{ (discovery() ? 'catalog.title' : 'catalog.heading') | transloco }}
+          </h2>
+          <a [routerLink]="catalogPath(language())">{{ 'hero.all' | transloco }} →</a>
+        </div>
       }
 
-      <form class="search" role="search" (submit)="submit($event)">
-        <label class="sr-only" for="catalog-search">{{ 'catalog.search' | transloco }}</label>
-        <span class="search-icon" aria-hidden="true"></span>
-        <input
-          #searchField
-          id="catalog-search"
-          type="search"
-          name="q"
-          maxlength="100"
-          autocomplete="off"
-          [placeholder]="'catalog.placeholder' | transloco"
-          [value]="searchTerm()"
-          (input)="search(searchField.value)"
-        />
-        @if (searchTerm()) {
-          <button
-            class="clear-search"
-            type="button"
-            [attr.aria-label]="'catalog.clear' | transloco"
-            (click)="clearSearch(); searchField.focus()"
-          >
-            ×
-          </button>
-        }
-        <button class="button button--dark" type="submit">
-          {{ 'catalog.submit' | transloco }}
-        </button>
-      </form>
+      @if (catalogOnly()) {
+        <ng-container [ngTemplateOutlet]="searchForm" />
+      }
 
-      <div id="categories">
+      <div [attr.id]="catalogOnly() ? 'categories' : null">
         @if (collection(); as collection) {
           @if (collection.kind === 'category') {
             @if (collection.item.children.length) {
@@ -204,31 +261,33 @@
         @if (collection()?.kind !== 'category') {
           @if (content().categories; as categories) {
             @if (categories.length) {
-              <div
-                class="categories"
-                role="group"
-                [attr.aria-label]="'catalog.categories' | transloco"
-              >
-                <button
-                  class="category"
-                  type="button"
-                  [attr.aria-pressed]="!query().category"
-                  (click)="navigate({ category: '', page: 1 })"
+              @if (catalogOnly()) {
+                <div
+                  class="categories"
+                  role="group"
+                  [attr.aria-label]="'catalog.categories' | transloco"
                 >
-                  {{ 'catalog.all' | transloco }}
-                </button>
-                @for (category of categories; track category.id) {
                   <button
                     class="category"
                     type="button"
-                    [attr.aria-pressed]="categoryGroup()?.id === category.id"
-                    (click)="navigate({ category: localizedSlug(category, language()), page: 1 })"
+                    [attr.aria-pressed]="!query().category"
+                    (click)="navigate({ category: '', page: 1 })"
                   >
-                    {{ localizedName(category, language()) }}
-                    <span class="category-count">{{ category.productCount }}</span>
+                    {{ 'catalog.all' | transloco }}
                   </button>
-                }
-              </div>
+                  @for (category of categories; track category.id) {
+                    <button
+                      class="category"
+                      type="button"
+                      [attr.aria-pressed]="categoryGroup()?.id === category.id"
+                      (click)="navigate({ category: localizedSlug(category, language()), page: 1 })"
+                    >
+                      {{ localizedName(category, language()) }}
+                      <span class="category-count">{{ category.productCount }}</span>
+                    </button>
+                  }
+                </div>
+              }
               @if (categoryGroup()?.children; as children) {
                 @if (children.length) {
                   <div
@@ -478,7 +537,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="wordmark" [routerLink]="homePath(language())">Best<span>Secret</span></a>
+    <a class="signature" aria-label="Best Secret" [routerLink]="homePath(language())"></a>
     @if (content().settings?.whatsappNumber; as number) {
       <a [href]="'https://wa.me/' + number" target="_blank" rel="noopener noreferrer">
         {{ 'nav.contact' | transloco }} <span aria-hidden="true">↗</span>
@@ -486,51 +545,3 @@
     }
   </div>
 </footer>
-
-<dialog #detailDialog class="detail-dialog" aria-labelledby="detail-title" (close)="resetDetails()">
-  <button
-    type="button"
-    class="dialog-close"
-    [attr.aria-label]="'detail.close' | transloco"
-    autofocus
-    (click)="closeDetails()"
-  >
-    ×
-  </button>
-  @if (detail(); as item) {
-    <p class="product-brand">{{ item.selected.brand }}</p>
-    <h2 id="detail-title">{{ localizedName(item.selected, language()) }}</h2>
-    @if (item.pending) {
-      <p role="status">{{ 'catalog.loading' | transloco }}</p>
-    } @else if (item.product; as product) {
-      @if (language() === 'en' ? product.descriptionEn : product.descriptionAz; as description) {
-        <p class="detail-description">{{ description }}</p>
-      }
-      <h3>{{ 'detail.variants' | transloco }}</h3>
-      <ul class="variant-list">
-        @for (variant of product.variants; track variant.id) {
-          <li>
-            <span>{{
-              variant.volume ||
-                (language() === 'en' ? variant.colorEn : variant.colorAz) ||
-                ('detail.variant' | transloco)
-            }}</span>
-            <span>{{ priceFormat().format(variant.salePrice ?? variant.price) }}</span>
-            @if (!variant.inStock) {
-              <small>{{ 'catalog.unavailable' | transloco }}</small>
-            }
-          </li>
-        }
-      </ul>
-      <a
-        class="button button--dark"
-        [routerLink]="localizedPath('product', product, language())"
-        (click)="closeDetails()"
-      >
-        {{ 'detail.productPage' | transloco }}
-      </a>
-    } @else {
-      <p role="status">{{ 'catalog.failure' | transloco }}</p>
-    }
-  }
-</dialog>

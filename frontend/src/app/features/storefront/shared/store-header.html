@@ -1,10 +1,9 @@
 <a class="skip-link" href="#main">{{ 'nav.skip' | transloco }}</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" [routerLink]="homePath(language())">
-      <span>BEST SECRET</span>
-      <small>{{ 'nav.boutique' | transloco }}</small>
-    </a>
+    <a class="brand" [routerLink]="homePath(language())" aria-label="Best Secret"
+      ><span class="rose"></span><span class="wordmark"></span
+    ></a>
     <nav class="primary-nav">
       <a
         [routerLink]="homePath(language())"
