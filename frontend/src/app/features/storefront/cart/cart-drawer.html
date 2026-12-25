@@ -1,14 +1,13 @@
 <dialog
-  #drawer
   id="shopping-cart"
-  class="cart-panel atelier"
-  closedby="any"
+  class="atelier"
   aria-labelledby="cart-title"
-  (close)="onClose()"
+  [appModalDrawer]="cart.open()"
+  (closed)="onClose()"
 >
   @if (cart.open()) {
-    <div class="cart-layout" tabindex="-1" (keydown)="keepTabInside($event)">
-      <header class="cart-head">
+    <div class="drawer-layout" tabindex="-1">
+      <header class="drawer-head">
         <span class="rose-mark" aria-hidden="true"></span>
         <div>
           <h2 id="cart-title">{{ 'cart.title' | transloco }}</h2>
@@ -22,7 +21,7 @@
         <button
           #closeButton
           type="button"
-          class="cart-close"
+          class="drawer-close"
           autofocus
           [attr.aria-label]="'detail.close' | transloco"
           (click)="cart.close()"
@@ -31,7 +30,7 @@
         </button>
       </header>
 
-      <div class="cart-body">
+      <div class="drawer-body">
         @if (cart.lines().length) {
           @if (cart.changes().length) {
             <div class="cart-notice" role="status">

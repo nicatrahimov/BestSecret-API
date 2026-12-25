@@ -210,7 +210,9 @@
     "language": "Change language",
     "boutique": "Perfume and beauty boutique",
     "breadcrumbs": "Breadcrumbs",
-    "menu": "Menu"
+    "menu": "Menu",
+    "subcategories": "Subcategories: {{name}}",
+    "audiences": "Shop for"
   },
   "hero": {
     "opening": "Your scent,",

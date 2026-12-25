@@ -210,7 +210,9 @@
     "language": "Dili dəyiş",
     "boutique": "Ətir və gözəllik butiki",
     "breadcrumbs": "Naviqasiya yolu",
-    "menu": "Menyu"
+    "menu": "Menyu",
+    "subcategories": "Alt kateqoriyalar: {{name}}",
+    "audiences": "Kimin üçün"
   },
   "hero": {
     "opening": "Sizin ətriniz,",

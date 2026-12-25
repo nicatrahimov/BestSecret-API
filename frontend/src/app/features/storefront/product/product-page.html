@@ -1,4 +1,9 @@
-<app-store-header [language]="language()" [alternatePath]="alternatePath()" [localSearch]="false" />
+<app-store-header
+  [language]="language()"
+  [content]="content()"
+  [alternatePath]="alternatePath()"
+  [localSearch]="false"
+/>
 
 @if (product(); as item) {
   <main class="container product-page atelier" id="main" tabindex="-1">

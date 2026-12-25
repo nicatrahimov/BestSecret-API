@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   ElementRef,
   inject,
   signal,
@@ -16,18 +15,18 @@ import { CartOffer, MAX_QUANTITY, QuotedLine, cartLineName } from '../../../core
 import { CartStore } from '../../../core/cart/cart-store';
 import { formatCartMoney } from '../../../core/cart/whatsapp-order';
 import { imagePath } from '../../../core/storefront-api';
+import { ModalDrawer } from '../shared/modal-drawer';
 
 @Component({
   selector: 'app-cart-drawer',
-  imports: [RouterLink, TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe, ModalDrawer],
   templateUrl: './cart-drawer.html',
-  styleUrl: './cart-drawer.scss',
+  styleUrls: ['../shared/drawer.scss', './cart-drawer.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CartDrawer {
   protected readonly cart = inject(CartStore);
   private readonly transloco = inject(TranslocoService);
-  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('drawer');
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
   private readonly activeLanguage = toSignal(this.transloco.langChanges$, {
     initialValue: this.transloco.getActiveLang(),
@@ -39,15 +38,6 @@ export class CartDrawer {
   protected readonly imagePath = imagePath;
   protected readonly maxQuantity = MAX_QUANTITY;
   protected readonly clearing = signal(false);
-
-  constructor() {
-    effect(() => {
-      const dialog = this.dialog()?.nativeElement;
-      if (!dialog) return;
-      if (this.cart.open() && !dialog.open && this.closeButton()) dialog.showModal();
-      if (!this.cart.open() && dialog.open) dialog.close();
-    });
-  }
 
   protected onClose() {
     this.clearing.set(false);
@@ -63,26 +53,6 @@ export class CartDrawer {
   protected remove(variantId: string) {
     this.cart.remove(variantId);
     this.closeButton()?.nativeElement.focus();
-  }
-
-  protected keepTabInside(event: KeyboardEvent) {
-    if (event.key !== 'Tab') return;
-    const dialog = this.dialog()?.nativeElement;
-    if (!dialog?.open) return;
-    const controls = [
-      ...dialog.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]'),
-    ].filter((control) => control.getClientRects().length > 0);
-    const first = controls[0];
-    const last = controls.at(-1);
-    const active = dialog.ownerDocument.activeElement;
-    const outside = !dialog.contains(active);
-    if (event.shiftKey && (active === first || outside)) {
-      event.preventDefault();
-      last?.focus();
-    } else if (!event.shiftKey && (active === last || outside)) {
-      event.preventDefault();
-      first?.focus();
-    }
   }
 
   protected money(value: number) {

@@ -1,44 +1,21 @@
 <a class="skip-link" href="#main">{{ 'nav.skip' | transloco }}</a>
 <header class="site-header">
   <div class="container header-inner">
+    <button
+      type="button"
+      class="header-menu"
+      aria-haspopup="dialog"
+      aria-controls="category-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(true)"
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-label">{{ 'catalog.categories' | transloco }}</span>
+    </button>
     <a class="brand" [routerLink]="homePath(language())" aria-label="Best Secret"
       ><span class="rose"></span><span class="wordmark"></span
     ></a>
-    <nav class="primary-nav">
-      <a
-        [routerLink]="homePath(language())"
-        routerLinkActive
-        #homeActive="routerLinkActive"
-        [routerLinkActiveOptions]="exactPage"
-        [attr.aria-current]="homeActive.isActive ? 'page' : null"
-      >
-        {{ 'nav.home' | transloco }}
-      </a>
-      <a
-        [routerLink]="catalogPath(language())"
-        routerLinkActive
-        #catalogActive="routerLinkActive"
-        [routerLinkActiveOptions]="exactPage"
-        [attr.aria-current]="catalogActive.isActive ? 'page' : null"
-      >
-        {{ 'nav.catalog' | transloco }}
-      </a>
-      <a
-        [routerLink]="localSearch() ? [] : [catalogPath(language())]"
-        queryParamsHandling="preserve"
-        fragment="categories"
-        >{{ 'catalog.categories' | transloco }}</a
-      >
-    </nav>
     <div class="header-actions">
-      <button
-        type="button"
-        class="header-menu"
-        popovertarget="store-navigation"
-        [attr.aria-label]="'nav.menu' | transloco"
-      >
-        <span class="menu-icon" aria-hidden="true"></span>
-      </button>
       <a
         class="header-search"
         [routerLink]="localSearch() ? [] : [catalogPath(language())]"
@@ -76,24 +53,10 @@
       </a>
     </div>
   </div>
-  <nav
-    id="store-navigation"
-    class="mobile-nav"
-    popover
-    #mobileNav
-    [attr.aria-label]="'nav.menu' | transloco"
-  >
-    <a [routerLink]="homePath(language())" (click)="mobileNav.hidePopover()">{{
-      'nav.home' | transloco
-    }}</a>
-    <a [routerLink]="catalogPath(language())" (click)="mobileNav.hidePopover()">{{
-      'nav.catalog' | transloco
-    }}</a>
-    <a
-      [routerLink]="[homePath(language())]"
-      fragment="categories"
-      (click)="mobileNav.hidePopover()"
-      >{{ 'catalog.categories' | transloco }}</a
-    >
-  </nav>
 </header>
+<app-category-drawer
+  [(open)]="menuOpen"
+  [language]="language()"
+  [content]="content()"
+  [currentCategory]="currentCategory()"
+/>

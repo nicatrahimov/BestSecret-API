@@ -1,0 +1,111 @@
+<dialog
+  id="category-menu"
+  class="category-panel atelier"
+  aria-labelledby="category-menu-title"
+  [appModalDrawer]="open()"
+  (closed)="open.set(false)"
+>
+  <div class="drawer-layout" tabindex="-1">
+    <header class="drawer-head">
+      <span class="rose-mark" aria-hidden="true"></span>
+      <h2 id="category-menu-title">{{ 'catalog.categories' | transloco }}</h2>
+      <button
+        type="button"
+        class="drawer-close"
+        autofocus
+        [attr.aria-label]="'detail.close' | transloco"
+        (click)="open.set(false)"
+      >
+        ×
+      </button>
+    </header>
+
+    <nav class="drawer-body" [attr.aria-label]="'nav.menu' | transloco">
+      <ul class="pages">
+        @for (page of pages(); track page.label) {
+          <li>
+            <a
+              [routerLink]="page.path"
+              routerLinkActive
+              #active="routerLinkActive"
+              [routerLinkActiveOptions]="exactPage"
+              [attr.aria-current]="active.isActive && !currentCategory() ? 'page' : null"
+              >{{ page.label | transloco }}</a
+            >
+          </li>
+        }
+      </ul>
+
+      @if (content().categories; as categories) {
+        <ul class="groups">
+          @for (group of categories; track group.id) {
+            <li>
+              <div class="group">
+                <a
+                  [routerLink]="localizedPath('category', group, language())"
+                  [attr.aria-current]="group.id === currentCategory() ? 'true' : null"
+                >
+                  <img [src]="categoryThumbnail(group)" alt="" loading="lazy" />
+                  <span class="group-name">{{ localizedName(group, language()) }}</span>
+                  <span class="count">{{ group.productCount }}</span>
+                </a>
+                @if (group.children.length) {
+                  <button
+                    type="button"
+                    class="toggle"
+                    [attr.aria-expanded]="expandedGroup() === group.id"
+                    [attr.aria-controls]="'subcategories-' + group.id"
+                    [attr.aria-label]="
+                      'nav.subcategories' | transloco: { name: localizedName(group, language()) }
+                    "
+                    (click)="toggle(group.id)"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                }
+              </div>
+              @if (group.children.length) {
+                <ul
+                  class="children"
+                  [id]="'subcategories-' + group.id"
+                  [hidden]="expandedGroup() !== group.id"
+                >
+                  @for (child of group.children; track child.id) {
+                    <li>
+                      <a
+                        [routerLink]="localizedPath('category', child, language())"
+                        [attr.aria-current]="child.id === currentCategory() ? 'true' : null"
+                      >
+                        {{ localizedName(child, language()) }}
+                        <span class="count">{{ child.productCount }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="failure">{{ 'catalog.categoryFailure' | transloco }}</p>
+      }
+
+      @if (content().audiences?.length) {
+        <h3 id="category-menu-audiences">{{ 'nav.audiences' | transloco }}</h3>
+        <ul class="audiences" aria-labelledby="category-menu-audiences">
+          @for (audience of content().audiences; track audience.id) {
+            <li>
+              <a
+                [routerLink]="localizedPath('audience', audience, language())"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="exactPage"
+                >{{ localizedName(audience, language()) }}</a
+              >
+            </li>
+          }
+        </ul>
+      }
+    </nav>
+  </div>
+</dialog>

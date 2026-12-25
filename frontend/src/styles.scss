@@ -161,7 +161,7 @@ p {
   }
 }
 
-body:has(.cart-panel[open]) {
+body:has(.drawer[open]) {
   overflow: hidden;
 }
 .quantity-control {
