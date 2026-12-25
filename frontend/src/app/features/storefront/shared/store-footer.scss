@@ -1,0 +1,85 @@
+.site-footer {
+  padding: 54px 0 22px;
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+.columns > * {
+  min-width: 0;
+}
+.signature {
+  display: block;
+  width: 170px;
+  margin-left: -6px;
+  aspect-ratio: 674/414;
+  background: url('/atelier/best-secret.jpeg') 50% 50% / 148.37% auto no-repeat;
+  filter: contrast(1.22);
+  mix-blend-mode: multiply;
+}
+.about p {
+  max-width: 34ch;
+  margin-top: 12px;
+}
+h2 {
+  margin-bottom: 11px;
+  color: var(--ink);
+  font: 600 1.3rem/1 var(--display);
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 4px 0;
+}
+li a,
+.base a {
+  display: inline-block;
+  padding-block: 2px;
+}
+a:hover {
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 8px;
+}
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 800px) {
+  .site-footer {
+    padding-top: 36px;
+  }
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 18px;
+  }
+  .about,
+  .contact {
+    grid-column: 1 / -1;
+  }
+  .base {
+    margin-top: 26px;
+  }
+}

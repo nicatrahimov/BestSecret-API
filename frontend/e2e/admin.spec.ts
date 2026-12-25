@@ -74,7 +74,7 @@ test('an admin can publish a bilingual product with a photo visible to shoppers'
       { locale: 'en', catalog: '/en/products', detail: '/en/product/', ...en },
     ]) {
       await shop.goto(`${catalog}?q=${suffix}`);
-      const card = shop.locator('a.product-card').filter({ hasText: name });
+      const card = shop.locator('.product-card .product-link').filter({ hasText: name });
       await expect(card).toBeVisible();
       const path = await card.getAttribute('href');
       expect(path).toMatch(new RegExp(`^${detail}`));

@@ -48,9 +48,14 @@ test('the AZ and EN catalogs find a foundation by shade and keep the product on 
 }) => {
   await page.goto('/mehsullar');
   await expect(page.locator('html')).toHaveAttribute('lang', 'az');
-  await page.getByRole('searchbox', { name: 'Məhsul axtar' }).fill('03');
+  const azSearch = page.getByRole('combobox', { name: 'Məhsul axtar' });
+  await azSearch.fill('03');
+  await expect(page.getByRole('option', { name: 'Maye tonal krem' })).toBeVisible();
+  await expect(page.locator('.suggestion')).toHaveCount(1);
+  await expect(page).toHaveURL(/\/mehsullar$/);
+  await azSearch.press('Enter');
   await expect(page).toHaveURL(/\?q=03$/);
-  const cards = page.locator('a.product-card');
+  const cards = page.locator('.product-card .product-link');
   const azFoundation = cards.filter({ hasText: 'Maye tonal krem' });
   await expect(azFoundation).toBeVisible();
   await expect(cards.filter({ hasText: 'Sidr ətri' })).toHaveCount(0);
@@ -58,16 +63,181 @@ test('the AZ and EN catalogs find a foundation by shade and keep the product on 
   await expect(page).toHaveURL(/\/mehsul\/maye-tonal-krem$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maye tonal krem');
 
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'English', exact: true }).click();
   await expect(page).toHaveURL(/\/en\/product\/liquid-foundation$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Liquid Foundation');
 
   await page.goto('/en/products');
-  await page.getByRole('searchbox', { name: 'Search products' }).fill('03');
+  const enSearch = page.getByRole('combobox', { name: 'Search products' });
+  await enSearch.fill('03');
+  await enSearch.press('Enter');
   await expect(page).toHaveURL(/\?q=03$/);
   await expect(cards.filter({ hasText: 'Liquid Foundation' })).toBeVisible();
   await expect(cards.filter({ hasText: 'Cedar Perfume' })).toHaveCount(0);
+});
+
+test('search suggestions close with Escape and open a product from the keyboard', async ({
+  page,
+}) => {
+  await page.goto('/en/products');
+  const search = page.getByRole('combobox', { name: 'Search products' });
+  const suggestion = page.getByRole('option', { name: 'Cedar Perfume' });
+  await search.fill('Cedar');
+  await expect(suggestion).toBeVisible();
+  await search.press('Escape');
+  await expect(suggestion).toBeHidden();
+  await expect(search).toHaveValue('Cedar');
+
+  await search.press('ArrowDown');
+  await expect(suggestion).toBeVisible();
+  await search.press('ArrowDown');
+  await expect(suggestion).toHaveAttribute('aria-selected', 'true');
+  await search.press('Enter');
+  await expect(page).toHaveURL(/\/en\/product\/cedar-perfume$/);
+});
+
+test('product cards add to the cart or ask for a shade', async ({ page }) => {
+  await page.goto('/mehsullar');
+  const perfume = page.locator('.product-card').filter({ hasText: 'Sidr ətri' });
+  await expect(perfume.locator('.discount')).toHaveText('−20%');
+  await expect(perfume.locator('.options')).toHaveText('100 ml · 2 həcm');
+  await expect(perfume.locator('.price strong')).toHaveText('80 AZN');
+  await expect(perfume.locator('.price del')).toHaveText('100 AZN');
+  await perfume.hover();
+  await perfume.getByRole('button', { name: 'Səbətə əlavə et: Sidr ətri' }).click();
+  await expect(page.getByRole('dialog', { name: 'Səbət' }).locator('.total dd')).toHaveText(
+    '80 AZN',
+  );
+  await page.keyboard.press('Escape');
+
+  const foundation = page.locator('.product-card').filter({ hasText: 'Maye tonal krem' });
+  await expect(foundation.locator('.options')).toHaveText('2 rəng çaları');
+  await foundation.hover();
+  await foundation.getByRole('link', { name: 'Rəng seç: Maye tonal krem' }).click();
+  await expect(page).toHaveURL(/\/mehsul\/maye-tonal-krem$/);
+});
+
+test('a product card explains when the cart is full', async ({ page }) => {
+  await page.addInitScript(() => {
+    const lines = Array.from({ length: 100 }, (_, index) => ({
+      variantId: '00000000-0000-4000-8000-' + String(index).padStart(12, '0'),
+      quantity: 1,
+    }));
+    localStorage.setItem('bestsecret.cart.v1', JSON.stringify(lines));
+  });
+  await page.goto('/en/products');
+  const card = page.locator('.product-card').filter({ hasText: 'Cedar Perfume' });
+  await card.hover();
+  await card.getByRole('button', { name: 'Add to cart: Cedar Perfume' }).click();
+  await expect(card.getByRole('alert')).toHaveText(
+    'Your cart can hold up to 100 different variants.',
+  );
+});
+
+test('a product page shows trust lines and opens a related product at the top', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/mehsul/sidr-etri');
+  await expect(page.locator('.trust strong')).toHaveText([
+    'WhatsApp ilə sifariş',
+    'Əvvəlcə təsdiq',
+    'Fərdi məsləhət',
+  ]);
+  const related = page.getByRole('region', { name: 'Oxşar məhsullar' });
+  // Other tests may add perfumes, so check the known products only.
+  const relatedLink = (name: string) => related.locator('.product-link').filter({ hasText: name });
+  await expect(relatedLink('Qızılgül ətri')).toBeVisible();
+  await expect(relatedLink('Sidr ətri')).toHaveCount(0);
+  await expect(relatedLink('Yasəmən ətri')).toHaveCount(0);
+  await expect(related.getByRole('link', { name: 'Hamısına bax: Ətirlər' })).toHaveAttribute(
+    'href',
+    /^\/kateqoriya\/.+/,
+  );
+  await relatedLink('Qızılgül ətri').click();
+  await expect(page).toHaveURL(/\/mehsul\/qizilgul-etri$/);
+  await expect(page.locator('h1')).toHaveText('Qızılgül ətri');
+  await expect(relatedLink('Sidr ətri')).toBeVisible();
+  await expect(relatedLink('Qızılgül ətri')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('going back returns to the same place in a filtered catalog', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 500 });
+  const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
+  await page.goto('/mehsullar');
+  await page.getByLabel('Sıralama').selectOption({ label: 'Ada görə' });
+  await expect(page).toHaveURL(/sirala=name/);
+  const card = page.locator('.product-link').filter({ hasText: 'Sidr ətri' });
+  // Centred, so that the click does not scroll the page any further.
+  await card.evaluate((link) => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const position = await scrollY();
+  expect(position).toBeGreaterThan(100);
+
+  await card.click();
+  await expect(page.locator('h1')).toHaveText('Sidr ətri');
+  await expect.poll(scrollY).toBe(0);
+  await page.evaluate(() => window.scrollTo({ top: 200, behavior: 'instant' }));
+  await page.goBack();
+  await expect(page.locator('h1')).toHaveText('Bütün məhsullar');
+  await expect.poll(scrollY).toBe(position);
+  await page.goForward();
+  await expect(page.locator('h1')).toHaveText('Sidr ətri');
+  await expect.poll(scrollY).toBe(200);
+});
+
+test('a product still opens when related products and store details fail', async ({ page }) => {
+  await page.goto('/en/products');
+  await page.route(/\/api\/v1\/(products\?|settings|categories|audiences)/, (route) =>
+    route.abort(),
+  );
+  await page.locator('.product-link').filter({ hasText: 'Cedar Perfume' }).click();
+  await expect(page.locator('h1')).toHaveText('Cedar Perfume');
+  await expect(page.locator('.related')).toHaveCount(0);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer.getByRole('link', { name: 'All products' })).toBeVisible();
+  await expect(footer.getByRole('heading')).toHaveText(['Shop']);
+});
+
+test('the footer shows only the contact details the shop has entered', async ({ page }) => {
+  const footer = page.getByRole('contentinfo');
+  await page.goto('/mehsullar');
+  await expect(footer.getByRole('link', { name: 'WhatsApp-da yazın' })).toHaveAttribute(
+    'href',
+    'https://wa.me/994703408434',
+  );
+  await expect(footer.getByRole('link', { name: 'Ətirlər' })).toHaveAttribute(
+    'href',
+    /^\/kateqoriya\/.+/,
+  );
+  await expect(footer.getByRole('link', { name: 'Instagram' })).toHaveCount(0);
+
+  await page.route('**/api/v1/settings', (route) =>
+    route.fulfill({
+      json: {
+        whatsappNumber: '994703408434',
+        phoneDisplay: null,
+        email: 'shop@example.com',
+        addressAz: 'Bakı, Nizami küçəsi 1',
+        addressEn: null,
+        instagramUrl: 'https://instagram.com/shop',
+        facebookUrl: null,
+        tiktokUrl: null,
+        currencyCode: 'AZN',
+      },
+    }),
+  );
+  await page.locator('.product-link').filter({ hasText: 'Sidr ətri' }).click();
+  await expect(footer.locator('.contact li')).toHaveText([
+    'WhatsApp-da yazın',
+    'shop@example.com',
+    'Bakı, Nizami küçəsi 1',
+  ]);
+  await expect(footer.getByRole('link', { name: 'Instagram' })).toBeVisible();
+  await expect(footer.getByRole('link', { name: 'Facebook' })).toHaveCount(0);
+  await footer.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL(/\/en\/product\/cedar-perfume$/);
 });
 
 test('checkout revalidates both variants and opens WhatsApp with the AZ order', async ({
@@ -79,7 +249,7 @@ test('checkout revalidates both variants and opens WhatsApp with the AZ order', 
   await context.route('https://wa.me/**', (route) => route.fulfill({ body: 'WhatsApp handoff' }));
   await page.goto('/mehsul/sidr-etri');
   const cart = page.getByRole('dialog', { name: 'Səbət' });
-  const add = page.getByRole('button', { name: 'Səbətə əlavə et' });
+  const add = page.getByRole('button', { name: 'Səbətə əlavə et', exact: true });
   await page.getByRole('button', { name: 'Sayı artır' }).click();
   await add.click();
   await expect(cart.getByText('160 AZN', { exact: true }).first()).toBeVisible();
@@ -149,7 +319,7 @@ test.describe('mobile storefront', () => {
       .getByRole('link', { name: 'Catalog', exact: true })
       .tap();
     await expect(page).toHaveURL(/\/en\/products$/);
-    await page.locator('a.product-card').filter({ hasText: 'Cedar Perfume' }).tap();
+    await page.locator('.product-card .product-link').filter({ hasText: 'Cedar Perfume' }).tap();
     await page.getByRole('button', { name: 'Add to cart', exact: true }).tap();
     const cart = page.getByRole('dialog', { name: 'Your cart' });
     await expect(
@@ -172,8 +342,9 @@ for (const width of [390, 1366]) {
     await expect(page).toHaveURL(/en\?cat=/);
     await page.locator('.tile[aria-pressed=true]').click();
     await expect(page).toHaveURL(/\/en$/);
-    await page.getByRole('searchbox').fill('Cedar');
-    await page.getByRole('searchbox').press('Enter');
+    const search = page.getByRole('combobox', { name: 'Search products' });
+    await search.fill('Cedar');
+    await search.press('Enter');
     await expect(page.locator('.product-card')).toHaveCount(1);
     await expect(page.locator('.product-card')).toContainText('Cedar Perfume');
     await page.locator('.header-cart').click();
@@ -197,7 +368,7 @@ for (const width of [360, 1280]) {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await page.locator('.category-choice').filter({ hasText: 'Perfumes' }).click();
     await expect(page).toHaveURL(/cat=perfumes/);
-    await page.locator('a.product-card').filter({ hasText: 'Cedar Perfume' }).click();
+    await page.locator('.product-card .product-link').filter({ hasText: 'Cedar Perfume' }).click();
     await expect(page.locator('h1')).toHaveText('Cedar Perfume');
     await checkWidth();
     await page.locator('.related-categories a').first().click();
@@ -205,11 +376,12 @@ for (const width of [360, 1280]) {
     await page.locator('.language-link').click();
     await expect(page.locator('h1')).toHaveText('Ətirlər');
     await checkWidth();
-    await page.getByRole('searchbox').fill('Sidr');
-    await page.getByRole('searchbox').press('Enter');
-    await page.locator('a.product-card').filter({ hasText: 'Sidr ətri' }).click();
+    const search = page.getByRole('combobox', { name: 'Məhsul axtar' });
+    await search.fill('Sidr');
+    await search.press('Enter');
+    await page.locator('.product-card .product-link').filter({ hasText: 'Sidr ətri' }).click();
     await page.getByRole('radio', { name: '60 ml' }).check();
-    await page.getByRole('button', { name: 'Səbətə əlavə et' }).click();
+    await page.getByRole('button', { name: 'Səbətə əlavə et', exact: true }).click();
     const cart = page.getByRole('dialog');
     await expect(cart.locator('.total dd')).toHaveText('60 AZN');
     await cart.getByRole('button', { name: 'Sayı artır' }).click();

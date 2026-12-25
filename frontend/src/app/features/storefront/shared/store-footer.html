@@ -1,0 +1,83 @@
+<footer class="site-footer atelier">
+  <div class="container">
+    <div class="columns">
+      <div class="about">
+        <a class="signature" aria-label="Best Secret" [routerLink]="homePath(language())"></a>
+        <p>{{ 'footer.about' | transloco }}</p>
+        @if (contact()?.social?.length) {
+          <ul class="social">
+            @for (link of contact()?.social; track link.label) {
+              <li>
+                <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      <section aria-labelledby="footer-shop">
+        <h2 id="footer-shop">{{ 'footer.shop' | transloco }}</h2>
+        <ul>
+          <li>
+            <a [routerLink]="catalogPath(language())">{{ 'catalog.heading' | transloco }}</a>
+          </li>
+          @for (audience of content().audiences; track audience.id) {
+            <li>
+              <a [routerLink]="localizedPath('audience', audience, language())">{{
+                localizedName(audience, language())
+              }}</a>
+            </li>
+          }
+        </ul>
+      </section>
+      @if (categories().length) {
+        <section aria-labelledby="footer-categories">
+          <h2 id="footer-categories">{{ 'catalog.categories' | transloco }}</h2>
+          <ul>
+            @for (category of categories(); track category.id) {
+              <li>
+                <a [routerLink]="localizedPath('category', category, language())">{{
+                  localizedName(category, language())
+                }}</a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @if (contact(); as details) {
+        <section class="contact" aria-labelledby="footer-contact">
+          <h2 id="footer-contact">{{ 'footer.contact' | transloco }}</h2>
+          <ul>
+            @if (details.phone; as phone) {
+              <li>
+                <a [href]="phone.href">{{ phone.label }}</a>
+              </li>
+            }
+            <li>
+              <a [href]="details.whatsapp" target="_blank" rel="noopener noreferrer">{{
+                'footer.whatsapp' | transloco
+              }}</a>
+            </li>
+            @if (details.email; as email) {
+              <li>
+                <a [href]="email.href">{{ email.label }}</a>
+              </li>
+            }
+            @if (details.address; as address) {
+              <li>{{ address }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+    <div class="base">
+      <p>© {{ year }} Best Secret. {{ 'footer.rights' | transloco }}</p>
+      <a
+        [routerLink]="alternatePath()"
+        [queryParams]="alternateParams()"
+        [attr.hreflang]="alternateLanguage()"
+        [attr.lang]="alternateLanguage()"
+        >{{ alternateLanguage() === 'en' ? 'English' : 'Azərbaycanca' }}</a
+      >
+    </div>
+  </div>
+</footer>

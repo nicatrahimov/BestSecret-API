@@ -1,0 +1,64 @@
+<article class="product-card" [class.product-card--unavailable]="!product().inStock">
+  <div class="media">
+    @if (product().imageKey; as key) {
+      <img [src]="imagePath(key)" alt="" loading="lazy" decoding="async" />
+    } @else {
+      <span class="placeholder" aria-hidden="true">{{ product().brand.slice(0, 1) }}</span>
+    }
+    @if (label(); as label) {
+      <span class="label">{{
+        (label === 'unavailable' ? 'catalog.unavailable' : 'card.' + label) | transloco
+      }}</span>
+    }
+    @if (variant().discountPercent > 0) {
+      <span class="discount">−{{ variant().discountPercent }}%</span>
+    }
+    @if (action(); as action) {
+      @if (action === 'add') {
+        <button
+          type="button"
+          class="action"
+          [attr.aria-label]="('cart.add' | transloco) + ': ' + name()"
+          (click)="addToCart()"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>{{ 'cart.add' | transloco }}</span>
+        </button>
+      } @else {
+        <a
+          class="action"
+          [routerLink]="path()"
+          [attr.aria-label]="('card.' + action | transloco) + ': ' + name()"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
+          <span>{{ 'card.' + action | transloco }}</span>
+        </a>
+      }
+    }
+  </div>
+  <p class="brand" lang="en">{{ product().brand }}</p>
+  <h3>
+    <a class="product-link" [routerLink]="path()">{{ name() }}</a>
+  </h3>
+  @if (options().shades; as count) {
+    <p class="options">{{ 'card.shades' | transloco: { count } }}</p>
+  } @else if (options().volume; as volume) {
+    <p class="options">
+      {{ volume }}
+      @if (options().sizes; as count) {
+        · {{ 'card.sizes' | transloco: { count } }}
+      }
+    </p>
+  }
+  <p class="price">
+    <strong>{{ money(variant().salePrice ?? variant().price) }}</strong>
+    @if (variant().salePrice !== null) {
+      <del>{{ money(variant().price) }}</del>
+    }
+  </p>
+  @if (cartLimit()) {
+    <p class="limit" role="alert">{{ 'cart.limit' | transloco }}</p>
+  }
+</article>

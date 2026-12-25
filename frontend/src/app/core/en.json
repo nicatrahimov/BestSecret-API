@@ -208,7 +208,6 @@
     "catalog": "Catalog",
     "skip": "Skip to content",
     "language": "Change language",
-    "contact": "Contact on WhatsApp",
     "boutique": "Perfume and beauty boutique",
     "breadcrumbs": "Breadcrumbs",
     "menu": "Menu"
@@ -267,7 +266,29 @@
     "gallery": "Product images",
     "photo": "Image {{number}}",
     "noPhotos": "No product images available",
+    "related": "Related products",
     "inStock": "In stock"
+  },
+  "trust": {
+    "order": {
+      "title": "Order via WhatsApp",
+      "text": "No sign-up and no online payment."
+    },
+    "confirm": {
+      "title": "Confirmed first",
+      "text": "We confirm availability with you on WhatsApp."
+    },
+    "advice": {
+      "title": "Personal advice",
+      "text": "Ask us about notes and choosing a gift."
+    }
+  },
+  "footer": {
+    "about": "Luxury fragrances, cosmetics and beauty products, chosen with care for you and the people you love.",
+    "shop": "Shop",
+    "contact": "Contact",
+    "whatsapp": "Chat on WhatsApp",
+    "rights": "All rights reserved."
   },
   "missing": {
     "title": "Page not found",
@@ -282,6 +303,14 @@
   "collection": {
     "audiences": "Who are you shopping for?",
     "categories": "Explore by category"
+  },
+  "card": {
+    "bestSeller": "Best seller",
+    "isNew": "New",
+    "sizes": "{{count}} sizes",
+    "shades": "{{count}} shades",
+    "shade": "Choose shade",
+    "option": "Choose option"
   },
   "shelf": {
     "featured": "Selected products",

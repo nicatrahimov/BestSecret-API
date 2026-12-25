@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { DOCUMENT, Injectable, InjectionToken, inject } from '@angular/core';
-import { catchError, forkJoin, map, Observable, of } from 'rxjs';
+import { catchError, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { CatalogQuery, Language, collectionPath, hasCatalogFilters } from './catalog-query';
 import { CartLine, CartQuote } from './cart/cart-model';
 
@@ -36,7 +36,9 @@ export interface CatalogProduct extends LocalizedName, LocalizedSlug {
   imageKey: string | null;
   inStock: boolean;
   isBestSeller: boolean;
-  defaultVariant: { price: number; salePrice: number | null };
+  isNew: boolean;
+  variantCount: number;
+  defaultVariant: ProductVariant;
 }
 
 export interface CatalogPage {
@@ -59,6 +61,13 @@ export interface Banner {
 
 export interface StoreSettings {
   whatsappNumber: string;
+  phoneDisplay: string | null;
+  email: string | null;
+  addressAz: string | null;
+  addressEn: string | null;
+  instagramUrl: string | null;
+  facebookUrl: string | null;
+  tiktokUrl: string | null;
   currencyCode: string;
 }
 
@@ -103,15 +112,25 @@ export type ProductState =
   { status: 'ready'; product: ProductDetails } | { status: 'missing' | 'unavailable' };
 export type Shelf = 'featured' | 'onSale' | 'bestSeller' | 'isNew';
 
-export interface StorefrontData {
-  products: CatalogPage | null;
-  categories: Category[] | null;
-  banners: Banner[] | null;
+export interface StoreDetails {
   settings: StoreSettings | null;
+  categories: Category[] | null;
   audiences: Audience[] | null;
+}
+
+export interface ProductContent extends StoreDetails {
+  state: ProductState;
+  related: CatalogProduct[];
+}
+
+export interface StorefrontData extends StoreDetails {
+  products: CatalogPage | null;
+  banners: Banner[] | null;
   collection: CollectionState | null;
   shelves: { type: Shelf; items: CatalogProduct[] }[];
 }
+
+const RELATED_LIMIT = 4;
 
 export const API_ORIGIN = new InjectionToken<string>('API origin', {
   factory: () => inject(DOCUMENT).location?.origin ?? '',
@@ -122,6 +141,27 @@ export class StorefrontApi {
   private readonly http = inject(HttpClient);
   private readonly origin = inject(API_ORIGIN);
 
+  catalogPage(query: CatalogQuery, language: Language, scope?: CollectionRoute, pageSize = 12) {
+    return this.get<CatalogPage>('products', {
+      ...(query.term ? { q: query.term } : {}),
+      ...(scope?.kind === 'audience'
+        ? { audience: scope.slug }
+        : query.audience
+          ? { audience: query.audience }
+          : {}),
+      ...(scope?.kind === 'category'
+        ? { category: scope.slug }
+        : query.category
+          ? { category: query.category }
+          : {}),
+      ...(query.onSale ? { onSale: 'true' } : {}),
+      sort: query.sort,
+      lang: language,
+      page: query.page,
+      pageSize,
+    });
+  }
+
   storefront(
     query: CatalogQuery,
     language: Language,
@@ -130,24 +170,7 @@ export class StorefrontApi {
   ): Observable<StorefrontData> {
     const showDiscovery = !catalogOnly && !hasCatalogFilters(query) && query.page === 1;
     return forkJoin({
-      products: this.get<CatalogPage>('products', {
-        ...(query.term ? { q: query.term } : {}),
-        ...(scope?.kind === 'audience'
-          ? { audience: scope.slug }
-          : query.audience
-            ? { audience: query.audience }
-            : {}),
-        ...(scope?.kind === 'category'
-          ? { category: scope.slug }
-          : query.category
-            ? { category: query.category }
-            : {}),
-        ...(query.onSale ? { onSale: 'true' } : {}),
-        sort: query.sort,
-        lang: language,
-        page: query.page,
-        pageSize: 12,
-      }),
+      products: this.catalogPage(query, language, scope),
       categories: this.get<Category[]>('categories'),
       banners: catalogOnly ? of([]) : this.get<Banner[]>('banners'),
       settings: this.settings(),
@@ -185,6 +208,21 @@ export class StorefrontApi {
       );
   }
 
+  productContent(slug: string, language: Language): Observable<ProductContent> {
+    return forkJoin({
+      page: this.productPage(slug).pipe(
+        switchMap((state) =>
+          (state.status === 'ready' ? this.related(state.product, language) : of([])).pipe(
+            map((related) => ({ state, related })),
+          ),
+        ),
+      ),
+      settings: this.settings(),
+      categories: this.get<Category[]>('categories'),
+      audiences: this.get<Audience[]>('audiences'),
+    }).pipe(map(({ page, ...store }) => ({ ...page, ...store })));
+  }
+
   settings() {
     return this.get<StoreSettings>('settings');
   }
@@ -197,6 +235,18 @@ export class StorefrontApi {
         { timeout: 4000, transferCache: false },
       )
       .pipe(catchError(() => of(null)));
+  }
+
+  private related(product: ProductDetails, language: Language): Observable<CatalogProduct[]> {
+    const category = product.categories[0];
+    if (!category) return of([]);
+    // One extra item, because the category also contains the current product.
+    return this.get<CatalogPage>('products', {
+      category: localizedSlug(category, language),
+      sort: 'recommended',
+      lang: language,
+      pageSize: RELATED_LIMIT + 1,
+    }).pipe(map((page) => relatedProducts(product, page?.items ?? [])));
   }
 
   private shelves(language: Language) {
@@ -235,6 +285,12 @@ export const localizedPath = (
   item: LocalizedSlug,
   language: Language,
 ) => collectionPath(kind, language, localizedSlug(item, language));
+
+export function relatedProducts(product: LocalizedSlug, items: CatalogProduct[]) {
+  return items
+    .filter((item) => item.inStock && item.slugAz !== product.slugAz)
+    .slice(0, RELATED_LIMIT);
+}
 
 export function findCollection(
   scope: CollectionRoute,

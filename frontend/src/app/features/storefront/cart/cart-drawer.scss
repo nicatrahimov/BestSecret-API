@@ -98,6 +98,9 @@
   font: italic 500 2.8rem/1 var(--display);
 }
 .line-image img {
+  background: white;
+  padding: 4px;
+  min-height: 0;
   height: 100%;
   object-fit: contain;
 }

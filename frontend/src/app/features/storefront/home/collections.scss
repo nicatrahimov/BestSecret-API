@@ -1,7 +1,8 @@
 .collection-banner {
   background: var(--atelier-light);
   border-bottom: 1px solid var(--line);
-  overflow: hidden;
+  // Clips the rotating art sideways while search suggestions can extend below.
+  overflow-x: clip;
 }
 .collection-heading {
   display: grid;

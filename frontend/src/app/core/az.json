@@ -208,7 +208,6 @@
     "catalog": "Kataloq",
     "skip": "Məzmuna keç",
     "language": "Dili dəyiş",
-    "contact": "WhatsApp ilə əlaqə",
     "boutique": "Ətir və gözəllik butiki",
     "breadcrumbs": "Naviqasiya yolu",
     "menu": "Menyu"
@@ -267,7 +266,29 @@
     "gallery": "Məhsul şəkilləri",
     "photo": "Şəkil {{number}}",
     "noPhotos": "Bu məhsulun şəkli yoxdur",
+    "related": "Oxşar məhsullar",
     "inStock": "Stokda var"
+  },
+  "trust": {
+    "order": {
+      "title": "WhatsApp ilə sifariş",
+      "text": "Qeydiyyat və onlayn ödəniş yoxdur."
+    },
+    "confirm": {
+      "title": "Əvvəlcə təsdiq",
+      "text": "Məhsulun mövcudluğunu sizə WhatsApp-da təsdiqləyirik."
+    },
+    "advice": {
+      "title": "Fərdi məsləhət",
+      "text": "Notlar və hədiyyə seçimi barədə bizdən soruşun."
+    }
+  },
+  "footer": {
+    "about": "Lüks ətirlər, kosmetika və gözəllik məhsulları: sizin və sevdikləriniz üçün zövqlə seçilmiş.",
+    "shop": "Mağaza",
+    "contact": "Əlaqə",
+    "whatsapp": "WhatsApp-da yazın",
+    "rights": "Bütün hüquqlar qorunur."
   },
   "missing": {
     "title": "Səhifə tapılmadı",
@@ -282,6 +303,14 @@
   "collection": {
     "audiences": "Kim üçün seçirsiniz?",
     "categories": "Kateqoriyaya görə seçin"
+  },
+  "card": {
+    "bestSeller": "Ən çox satılan",
+    "isNew": "Yeni",
+    "sizes": "{{count}} həcm",
+    "shades": "{{count}} rəng çaları",
+    "shade": "Rəng seç",
+    "option": "Seçim et"
   },
   "shelf": {
     "featured": "Seçilmiş məhsullar",

@@ -9,10 +9,10 @@ import {
   signal,
 } from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { debounceTime, Subject } from 'rxjs';
+import { of, startWith, Subject, switchMap, timer } from 'rxjs';
 import {
   catalogPath,
   catalogPagePath,
@@ -30,16 +30,34 @@ import {
   localizedName,
   localizedPath,
   localizedSlug,
+  StorefrontApi,
   StorefrontData,
 } from '../../../core/storefront-api';
+import { formatCartMoney } from '../../../core/cart/whatsapp-order';
 import { homeAlternates, StorefrontSeo } from '../../../core/storefront-seo';
+import { ProductCard } from '../shared/product-card';
+import { StoreFooter } from '../shared/store-footer';
 import { StoreHeader } from '../shared/store-header';
 import { NotFound } from '../not-found/not-found';
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink, TranslocoPipe, StoreHeader, NotFound],
+  imports: [
+    NgTemplateOutlet,
+    RouterLink,
+    TranslocoPipe,
+    StoreHeader,
+    StoreFooter,
+    ProductCard,
+    NotFound,
+  ],
   templateUrl: './storefront.html',
-  styleUrls: ['./hero.scss', './storefront.scss', './collections.scss', './catalog-bar.scss'],
+  styleUrls: [
+    './hero.scss',
+    './storefront.scss',
+    './collections.scss',
+    './catalog-bar.scss',
+    './suggestions.scss',
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Storefront {
@@ -60,7 +78,27 @@ export class Storefront {
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
+  private readonly api = inject(StorefrontApi);
   private readonly searchChanges = new Subject<string>();
+  protected readonly suggestionsOpen = signal(false);
+  protected readonly activeIndex = signal(-1);
+  protected readonly suggestions = toSignal(
+    this.searchChanges.pipe(
+      switchMap((term) => {
+        if (!term) return of(undefined);
+        const collection = this.collection();
+        const scope = collection
+          ? { kind: collection.kind, slug: localizedSlug(collection.item, this.language()) }
+          : undefined;
+        return timer(180).pipe(
+          switchMap(() =>
+            this.api.catalogPage({ ...this.query(), term, page: 1 }, this.language(), scope, 6),
+          ),
+          startWith(undefined),
+        );
+      }),
+    ),
+  );
 
   protected readonly query = computed(() => readCatalogQuery(this.params(), this.language()));
   protected readonly searchTerm = linkedSignal(() => this.query().term);
@@ -155,18 +193,8 @@ export class Storefront {
     const products = this.content().products;
     return products ? Math.max(1, Math.ceil(products.totalCount / products.pageSize)) : 1;
   });
-  protected readonly priceFormat = computed(
-    () =>
-      new Intl.NumberFormat(this.language() === 'en' ? 'en-AZ' : 'az-AZ', {
-        style: 'currency',
-        currency: this.content().settings?.currencyCode ?? 'AZN',
-        currencyDisplay: 'code',
-      }),
-  );
+  protected readonly currency = computed(() => this.content().settings?.currencyCode ?? 'AZN');
   constructor() {
-    this.searchChanges.pipe(debounceTime(280), takeUntilDestroyed()).subscribe((term) => {
-      if (term === this.searchTerm()) this.navigate({ term, page: 1 }, true);
-    });
     effect(() => {
       if (this.collectionProblem()) return;
       const language = this.language();
@@ -236,6 +264,10 @@ export class Storefront {
     'body-care',
     'accessories',
   ];
+  protected money(value: number) {
+    return formatCartMoney(value, this.language(), this.currency());
+  }
+
   protected categoryArt(slug: string) {
     return '/atelier/' + (this.artwork.includes(slug) ? slug : 'light') + '.webp';
   }
@@ -278,17 +310,60 @@ export class Storefront {
   }
   protected search(value: string) {
     this.searchTerm.set(value);
-    this.searchChanges.next(value);
+    this.activeIndex.set(-1);
+    this.suggestionsOpen.set(!!value.trim());
+    this.searchChanges.next(value.trim());
+  }
+
+  protected closeSuggestions() {
+    if (!this.suggestionsOpen()) return;
+    this.suggestionsOpen.set(false);
+    this.activeIndex.set(-1);
+    this.searchChanges.next('');
+  }
+
+  protected leaveSearch(event: FocusEvent) {
+    if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null))
+      this.closeSuggestions();
+  }
+
+  protected searchKey(event: KeyboardEvent) {
+    if (event.isComposing) return;
+    if (event.key === 'Escape' && this.suggestionsOpen()) {
+      event.preventDefault();
+      this.closeSuggestions();
+      return;
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    if (!this.searchTerm().trim()) return;
+    event.preventDefault();
+    if (!this.suggestionsOpen()) this.search(this.searchTerm());
+    const count = this.suggestions()?.items.length ?? 0;
+    if (!count) return;
+    const current = this.activeIndex();
+    const index =
+      event.key === 'ArrowDown' ? (current + 1) % count : current <= 0 ? count - 1 : current - 1;
+    this.activeIndex.set(index);
+    this.document
+      .getElementById('suggestion-' + index)
+      ?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
   protected submit(event: Event) {
     event.preventDefault();
-    void this.navigate({ term: this.searchTerm(), page: 1 }).then(() => this.showResults());
+    const selected = this.suggestions()?.items[this.activeIndex()];
+    this.closeSuggestions();
+    if (selected) {
+      void this.router.navigateByUrl(localizedPath('product', selected, this.language()));
+      return;
+    }
+    void this.navigate({ term: this.searchTerm().trim(), page: 1 }).then(() => this.showResults());
   }
 
   protected clearSearch() {
+    this.closeSuggestions();
     this.searchTerm.set('');
-    this.navigate({ term: '', page: 1 });
+    if (this.query().term) this.navigate({ term: '', page: 1 });
   }
 
   protected changeSort(value: string) {
@@ -315,13 +390,13 @@ export class Storefront {
     return writeCatalogQuery({ ...this.query(), page }, this.language());
   }
 
-  protected navigate(patch: Partial<CatalogQuery>, replaceUrl = false) {
-    const query = { ...this.query(), term: this.searchTerm(), ...patch };
+  protected navigate(patch: Partial<CatalogQuery>) {
+    this.closeSuggestions();
+    const query = { ...this.query(), ...patch };
     return this.router.navigate([], {
       relativeTo: this.route,
       queryParams: writeCatalogQuery(query, this.language()),
       preserveFragment: true,
-      replaceUrl,
     });
   }
 
