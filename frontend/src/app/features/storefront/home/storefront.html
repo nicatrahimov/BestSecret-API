@@ -1,5 +1,7 @@
 <app-store-header
   [language]="language()"
+  [content]="content()"
+  [currentCategory]="currentCategory()"
   [alternatePath]="alternatePath()"
   [alternateParams]="alternateParams()"
   [localSearch]="!collectionProblem()"
@@ -222,12 +224,7 @@
             [attr.aria-pressed]="categoryGroup()?.id === category.id"
             (click)="chooseCategory(category)"
           >
-            <img
-              [src]="
-                category.imageKey ? imagePath(category.imageKey, 400) : categoryArt(category.slugEn)
-              "
-              alt=""
-            />
+            <img [src]="categoryThumbnail(category)" alt="" />
             {{ localizedName(category, language()) }}
           </button>
         }
@@ -349,14 +346,7 @@
                       [attr.aria-pressed]="categoryGroup()?.id === category.id"
                       (click)="navigate({ category: localizedSlug(category, language()), page: 1 })"
                     >
-                      <img
-                        [src]="
-                          category.imageKey
-                            ? imagePath(category.imageKey, 400)
-                            : categoryArt(category.slugEn)
-                        "
-                        alt=""
-                      />
+                      <img [src]="categoryThumbnail(category)" alt="" />
                       {{ localizedName(category, language()) }}
                       <span class="sr-only">{{ category.productCount }}</span>
                     </button>

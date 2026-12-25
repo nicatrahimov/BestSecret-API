@@ -308,15 +308,93 @@ test('checkout revalidates both variants and opens WhatsApp with the AZ order', 
   );
 });
 
+test('the category drawer opens from the left and follows the current category', async ({
+  page,
+}) => {
+  await page.goto('/mehsullar');
+  const menu = page.getByRole('banner').getByRole('button', { name: 'Kateqoriyalar' });
+  const drawer = page.getByRole('dialog', { name: 'Kateqoriyalar' });
+  await menu.click();
+  await expect(drawer.getByRole('button', { name: 'Bağla' })).toBeFocused();
+  await expect(drawer.getByRole('link', { name: 'Bütün məhsullar' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect.poll(async () => (await drawer.boundingBox())?.x).toBe(0);
+
+  await drawer.getByRole('button', { name: 'Alt kateqoriyalar: Makiyaj' }).click();
+  await drawer.getByRole('link', { name: /^Üz/ }).click();
+  await expect(page).toHaveURL(/\/kateqoriya\/.+/);
+  await expect(page.locator('h1')).toHaveText('Üz');
+  await expect(drawer).toBeHidden();
+
+  await menu.click();
+  await expect(drawer.getByRole('link', { name: /^Üz/ })).toHaveAttribute('aria-current', 'true');
+  await drawer.getByRole('link', { name: 'Kişilər' }).click();
+  await expect(page.locator('h1')).toHaveText('Kişilər');
+  await menu.click();
+  await drawer.getByRole('link', { name: 'Ana səhifə' }).click();
+  await expect(page.locator('h1')).toContainText('Sizin ətriniz,');
+  await expect(drawer).toBeHidden();
+});
+
+test('both drawers close the same way, return focus and never overlap', async ({ page }) => {
+  await page.goto('/en/product/cedar-perfume');
+  const header = page.getByRole('banner');
+  // The backdrop click lands on the button that opens the other drawer.
+  for (const [button, name, other] of [
+    [header.getByRole('button', { name: 'Categories' }), 'Categories', '.header-cart'],
+    [header.locator('.header-cart'), 'Your cart', '.header-menu'],
+  ] as const) {
+    const drawer = page.getByRole('dialog', { name });
+    const close = drawer.getByRole('button', { name: 'Close' });
+
+    await button.click();
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(drawer.locator(':focus')).toHaveCount(1);
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(drawer).toBeHidden();
+    await expect(button).toBeFocused();
+
+    await button.click();
+    await close.click();
+    await expect(drawer).toBeHidden();
+    await expect(button).toBeFocused();
+
+    await button.click();
+    await expect(drawer).toBeVisible();
+    const target = (await page.locator(other).boundingBox())!;
+    await page.mouse.click(target.x + target.width / 2, target.y + target.height / 2);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(button).toBeFocused();
+  }
+});
+
+test('the category drawer appears without sliding when reduced motion is requested', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en');
+  await page.getByRole('banner').getByRole('button', { name: 'Categories' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Categories' });
+  await expect(drawer).toBeVisible();
+  expect(
+    await drawer.evaluate((panel) => parseFloat(getComputedStyle(panel).animationDuration)),
+  ).toBeLessThan(0.001);
+});
+
 test.describe('mobile storefront', () => {
   test.use({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
 
-  test('the mobile menu, catalog and cart fit and work with touch', async ({ page }) => {
+  test('the category drawer, catalog and cart fit and work with touch', async ({ page }) => {
     await page.goto('/en');
-    await page.getByRole('button', { name: 'Menu', exact: true }).tap();
+    await page.getByRole('banner').getByRole('button', { name: 'Categories' }).tap();
     await page
-      .getByRole('navigation', { name: 'Menu', exact: true })
-      .getByRole('link', { name: 'Catalog', exact: true })
+      .getByRole('dialog', { name: 'Categories' })
+      .getByRole('link', { name: 'All products', exact: true })
       .tap();
     await expect(page).toHaveURL(/\/en\/products$/);
     await page.locator('.product-card .product-link').filter({ hasText: 'Cedar Perfume' }).tap();

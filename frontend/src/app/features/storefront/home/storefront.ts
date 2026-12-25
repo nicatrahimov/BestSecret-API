@@ -35,6 +35,7 @@ import {
 } from '../../../core/storefront-api';
 import { formatCartMoney } from '../../../core/cart/whatsapp-order';
 import { homeAlternates, StorefrontSeo } from '../../../core/storefront-seo';
+import { categoryArt, categoryThumbnail } from '../shared/category-art';
 import { ProductCard } from '../shared/product-card';
 import { StoreFooter } from '../shared/store-footer';
 import { StoreHeader } from '../shared/store-header';
@@ -71,6 +72,7 @@ export class Storefront {
   protected readonly localizedName = localizedName;
   protected readonly localizedPath = localizedPath;
   protected readonly localizedSlug = localizedSlug;
+  protected readonly categoryThumbnail = categoryThumbnail;
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -122,7 +124,7 @@ export class Storefront {
     if (group.item.imageKey) return imagePath(group.item.imageKey, 800);
     if (group.kind === 'audience')
       return this.audienceArt[group.item.code] ?? '/atelier/light.webp';
-    return this.categoryArt(group.parent?.slugEn ?? group.item.slugEn);
+    return categoryArt(group.parent?.slugEn ?? group.item.slugEn);
   });
   protected readonly collectionProblem = computed(() => {
     const state = this.content().collection;
@@ -144,13 +146,21 @@ export class Storefront {
     women: '/images/poc-women.webp',
     kids: '/images/poc-kids.webp',
   };
-  protected readonly alternateParams = computed(() => {
+  private readonly filteredCategory = computed(() => {
     const group = this.categoryGroup();
-    const active =
+    return (
       group &&
       [group, ...group.children].find(
         (item) => localizedSlug(item, this.language()) === this.query().category,
-      );
+      )
+    );
+  });
+  protected readonly currentCategory = computed(() => {
+    const collection = this.collection();
+    return (collection?.kind === 'category' ? collection.item : this.filteredCategory())?.id;
+  });
+  protected readonly alternateParams = computed(() => {
+    const active = this.filteredCategory();
     const alternate = this.alternateLanguage();
     return writeCatalogQuery(
       { ...this.query(), category: active ? localizedSlug(active, alternate) : '' },
@@ -254,23 +264,10 @@ export class Storefront {
   }
 
   protected readonly expanded = signal(false);
-  private readonly artwork = [
-    'perfumes',
-    'makeup',
-    'skincare',
-    'hair-care',
-    'gift-sets',
-    'cosmetics',
-    'body-care',
-    'accessories',
-  ];
   protected money(value: number) {
     return formatCartMoney(value, this.language(), this.currency());
   }
 
-  protected categoryArt(slug: string) {
-    return '/atelier/' + (this.artwork.includes(slug) ? slug : 'light') + '.webp';
-  }
   protected turn(step: number) {
     this.changed.set(true);
     this.slideIndex.update((i) => (i + step + this.slideCount()) % this.slideCount());

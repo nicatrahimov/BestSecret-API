@@ -1,7 +1,8 @@
 {
   "categories": [
     { "key": "perfumes", "nameAz": "Ətirlər", "nameEn": "Perfumes" },
-    { "key": "makeup", "nameAz": "Makiyaj", "nameEn": "Makeup" }
+    { "key": "makeup", "nameAz": "Makiyaj", "nameEn": "Makeup" },
+    { "key": "face", "parentKey": "makeup", "nameAz": "Üz", "nameEn": "Face" }
   ],
   "products": [
     {
@@ -39,7 +40,7 @@
       "brand": "Best Secret",
       "nameAz": "Maye tonal krem",
       "nameEn": "Liquid Foundation",
-      "categoryKeys": ["makeup"],
+      "categoryKeys": ["makeup", "face"],
       "audienceCodes": ["women"],
       "variants": [
         { "colorAz": "Bej", "colorEn": "Beige", "colorCode": "03", "price": 35, "inStock": true },
