@@ -23,6 +23,23 @@ export interface CartOffer {
   colorCode?: string | null;
 }
 
+export function variantOffer(
+  names: Pick<CartOffer, 'nameAz' | 'nameEn'>,
+  variant: Omit<CartOffer, 'status' | 'nameAz' | 'nameEn'>,
+): CartOffer {
+  return {
+    status: 'ok',
+    price: variant.price,
+    salePrice: variant.salePrice,
+    nameAz: names.nameAz,
+    nameEn: names.nameEn,
+    volume: variant.volume,
+    colorAz: variant.colorAz,
+    colorEn: variant.colorEn,
+    colorCode: variant.colorCode,
+  };
+}
+
 export interface QuotedLine extends CartLine, CartOffer {
   slugAz: string | null;
   slugEn: string | null;

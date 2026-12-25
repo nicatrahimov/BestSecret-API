@@ -9,12 +9,19 @@
   <app-not-found [language]="language()" [unavailable]="problem === 'unavailable'" />
 } @else {
   <ng-template #searchForm
-    ><form class="search" role="search" (submit)="submit($event)">
+    ><form class="search" role="search" (focusout)="leaveSearch($event)" (submit)="submit($event)">
       <label class="sr-only" for="catalog-search">{{ 'catalog.search' | transloco }}</label>
       <span class="search-icon" aria-hidden="true"></span>
       <input
         #searchField
         id="catalog-search"
+        role="combobox"
+        aria-autocomplete="list"
+        [attr.aria-expanded]="suggestionsOpen()"
+        [attr.aria-controls]="suggestionsOpen() ? 'product-suggestions' : null"
+        [attr.aria-activedescendant]="activeIndex() >= 0 ? 'suggestion-' + activeIndex() : null"
+        (focus)="search(searchField.value)"
+        (keydown)="searchKey($event)"
         type="search"
         name="q"
         maxlength="100"
@@ -35,11 +42,71 @@
       }
       <button class="round" type="submit" [attr.aria-label]="'catalog.submit' | transloco">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
-      </button></form
-  ></ng-template>
+      </button>
+      @if (suggestionsOpen()) {
+        <div class="suggestions">
+          @let page = suggestions();
+          <div
+            id="product-suggestions"
+            role="listbox"
+            [attr.aria-label]="'catalog.search' | transloco"
+            [attr.aria-busy]="page === undefined"
+          >
+            @for (product of page?.items; track product.id; let i = $index) {
+              <a
+                class="suggestion"
+                role="option"
+                tabindex="-1"
+                [id]="'suggestion-' + i"
+                [attr.aria-selected]="activeIndex() === i"
+                [routerLink]="localizedPath('product', product, language())"
+                (mousedown)="$event.preventDefault()"
+              >
+                @if (product.imageKey) {
+                  <img [src]="imagePath(product.imageKey, 400)" alt="" />
+                } @else {
+                  <span class="initial" aria-hidden="true">{{ product.brand.slice(0, 1) }}</span>
+                }
+                <span class="suggestion-copy"
+                  ><strong>{{ localizedName(product, language()) }}</strong
+                  ><small>{{ product.brand }}</small></span
+                >
+                <span class="suggestion-price"
+                  >{{ money(product.defaultVariant.salePrice ?? product.defaultVariant.price) }}
+                  @if (!product.inStock) {
+                    <small>{{ 'catalog.unavailable' | transloco }}</small>
+                  }
+                </span>
+              </a>
+            }
+          </div>
+          <div role="status">
+            @if (page === undefined) {
+              <p>{{ 'catalog.loading' | transloco }}</p>
+            } @else if (!page) {
+              <p>{{ 'catalog.failure' | transloco }}</p>
+            } @else if (!page.items.length) {
+              <p>{{ 'catalog.noResults' | transloco }}</p>
+            } @else {
+              <span class="sr-only">{{
+                (page.totalCount === 1 ? 'catalog.oneResult' : 'catalog.results')
+                  | transloco: { count: page.totalCount }
+              }}</span>
+            }
+          </div>
+          @if (page && page.totalCount > page.items.length) {
+            <button class="more-results" type="submit">
+              {{ 'hero.all' | transloco }} ({{ page.totalCount }}) →
+            </button>
+          }
+        </div>
+      }
+    </form></ng-template
+  >
   <main class="atelier" id="main" tabindex="-1">
     @if (!catalogOnly()) {
       <section class="hero" aria-labelledby="hero-title" (pointermove)="tilt($event, portrait)">
+        <div class="hero-light" aria-hidden="true"></div>
         <div class="container stage">
           <div class="intro">
             <p class="eyebrow">{{ 'nav.boutique' | transloco }}</p>
@@ -396,40 +463,11 @@
             <ul class="product-grid">
               @for (item of products.items; track item.id) {
                 <li animate.enter="product-enter" [style.--card-index]="$index % 4">
-                  <a class="product-card" [routerLink]="localizedPath('product', item, language())">
-                    <span class="product-media">
-                      @if (item.imageKey) {
-                        <img
-                          [src]="imagePath(item.imageKey)"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      } @else {
-                        <span class="product-placeholder" aria-hidden="true">{{
-                          item.brand.slice(0, 1)
-                        }}</span>
-                      }
-                      @if (!item.inStock) {
-                        <span class="stock-label">{{ 'catalog.unavailable' | transloco }}</span>
-                      }
-                      <span class="detail-arrow" aria-hidden="true">↗</span>
-                    </span>
-                    <span class="product-info">
-                      <span class="product-brand">{{ item.brand }}</span>
-                      <span class="product-name">{{ localizedName(item, language()) }}</span>
-                      <span class="product-price">
-                        @if (item.defaultVariant.salePrice !== null) {
-                          <del>{{ priceFormat().format(item.defaultVariant.price) }}</del>
-                        }
-                        {{
-                          priceFormat().format(
-                            item.defaultVariant.salePrice ?? item.defaultVariant.price
-                          )
-                        }}
-                      </span>
-                    </span>
-                  </a>
+                  <app-product-card
+                    [product]="item"
+                    [language]="language()"
+                    [currency]="currency()"
+                  />
                 </li>
               }
             </ul>
@@ -529,26 +567,11 @@
           <ul class="product-grid">
             @for (item of shelf.items; track item.id) {
               <li>
-                <a class="product-card" [routerLink]="localizedPath('product', item, language())">
-                  <span class="product-media">
-                    @if (item.imageKey) {
-                      <img [src]="imagePath(item.imageKey)" alt="" loading="lazy" />
-                    } @else {
-                      <span class="product-placeholder" aria-hidden="true">{{
-                        item.brand.slice(0, 1)
-                      }}</span>
-                    }
-                  </span>
-                  <span class="product-info">
-                    <span class="product-brand">{{ item.brand }}</span>
-                    <span class="product-name">{{ localizedName(item, language()) }}</span>
-                    <span class="product-price">{{
-                      priceFormat().format(
-                        item.defaultVariant.salePrice ?? item.defaultVariant.price
-                      )
-                    }}</span>
-                  </span>
-                </a>
+                <app-product-card
+                  [product]="item"
+                  [language]="language()"
+                  [currency]="currency()"
+                />
               </li>
             }
           </ul>
@@ -558,13 +581,9 @@
   </main>
 }
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <a class="signature" aria-label="Best Secret" [routerLink]="homePath(language())"></a>
-    @if (content().settings?.whatsappNumber; as number) {
-      <a [href]="'https://wa.me/' + number" target="_blank" rel="noopener noreferrer">
-        {{ 'nav.contact' | transloco }} <span aria-hidden="true">↗</span>
-      </a>
-    }
-  </div>
-</footer>
+<app-store-footer
+  [language]="language()"
+  [content]="content()"
+  [alternatePath]="alternatePath()"
+  [alternateParams]="alternateParams()"
+/>

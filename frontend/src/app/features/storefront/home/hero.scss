@@ -40,11 +40,17 @@
     linear-gradient(107deg, #eee5d3, #f8f4eb 33%, #f6eddd 68%, #e6d6bc);
   border-block: 1px solid #6a492116;
   position: relative;
-  overflow: hidden;
   isolation: isolate;
 }
-.hero:before,
-.hero:after {
+.hero-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-light:before,
+.hero-light:after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -67,7 +73,7 @@
   );
   animation: sun 16s ease-in-out infinite alternate;
 }
-.hero:after {
+.hero-light:after {
   inset: 0 -12% 0 67%;
   background: url('/atelier/light.webp') center/cover;
   opacity: 0.15;

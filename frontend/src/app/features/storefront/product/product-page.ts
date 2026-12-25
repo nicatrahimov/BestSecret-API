@@ -6,24 +6,25 @@ import {
   inject,
   input,
   linkedSignal,
-  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { catalogPath, homePath, Language, otherLanguage } from '../../../core/catalog-query';
-import { MAX_QUANTITY } from '../../../core/cart/cart-model';
+import { MAX_QUANTITY, variantOffer } from '../../../core/cart/cart-model';
 import { CartStore } from '../../../core/cart/cart-store';
+import { formatCartMoney } from '../../../core/cart/whatsapp-order';
 import {
   imagePath,
   localizedName,
   localizedPath,
+  ProductContent,
   ProductImage,
-  ProductState,
   ProductVariant,
-  StoreSettings,
 } from '../../../core/storefront-api';
 import { StorefrontSeo } from '../../../core/storefront-seo';
 import { NotFound } from '../not-found/not-found';
+import { ProductCard } from '../shared/product-card';
+import { StoreFooter } from '../shared/store-footer';
 import { StoreHeader } from '../shared/store-header';
 
 export function defaultVariant(variants: ProductVariant[]) {
@@ -44,15 +45,21 @@ export function variantColor(colorHex: string | null) {
   return colorHex && /^#[0-9a-f]{6}$/i.test(colorHex) ? colorHex : null;
 }
 
+const TRUST_LINES = [
+  { key: 'order', icon: 'M4 20l1.3-4A8 8 0 1 1 8.6 19L4 20Z' },
+  { key: 'confirm', icon: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-4 8.5 3 3 5-6' },
+  { key: 'advice', icon: 'M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5' },
+];
+
 @Component({
-  imports: [RouterLink, TranslocoPipe, StoreHeader, NotFound],
+  imports: [RouterLink, TranslocoPipe, StoreHeader, StoreFooter, ProductCard, NotFound],
   templateUrl: './product-page.html',
   styleUrl: './product-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductPage {
   readonly language = input.required<Language>();
-  readonly content = input.required<{ state: ProductState; settings: StoreSettings | null }>();
+  readonly content = input.required<ProductContent>();
   protected readonly homePath = homePath;
   protected readonly catalogPath = catalogPath;
   protected readonly localizedName = localizedName;
@@ -77,20 +84,14 @@ export class ProductPage {
     computation: () => 1,
   });
   protected readonly maxQuantity = MAX_QUANTITY;
-  protected readonly cartLimit = signal(false);
+  protected readonly cartLimit = linkedSignal({ source: this.product, computation: () => false });
+  protected readonly trustLines = TRUST_LINES;
   protected readonly alternatePath = computed(() => {
     const language = otherLanguage(this.language());
     const product = this.product();
     return product ? localizedPath('product', product, language) : homePath(language);
   });
-  protected readonly priceFormat = computed(
-    () =>
-      new Intl.NumberFormat(this.language() === 'en' ? 'en-AZ' : 'az-AZ', {
-        style: 'currency',
-        currency: this.content().settings?.currencyCode ?? 'AZN',
-        currencyDisplay: 'code',
-      }),
-  );
+  protected readonly currency = computed(() => this.content().settings?.currencyCode ?? 'AZN');
 
   constructor() {
     effect(() => {
@@ -110,7 +111,7 @@ export class ProductPage {
       const offer = variant
         ? {
             '@type': 'Offer',
-            priceCurrency: this.content().settings?.currencyCode ?? 'AZN',
+            priceCurrency: this.currency(),
             price: variant.salePrice ?? variant.price,
             availability: 'https://schema.org/' + (variant.inStock ? 'InStock' : 'OutOfStock'),
           }
@@ -140,6 +141,10 @@ export class ProductPage {
     });
   }
 
+  protected money(value: number) {
+    return formatCartMoney(value, this.language(), this.currency());
+  }
+
   protected variantLabel(variant: ProductVariant) {
     return (
       [
@@ -167,17 +172,7 @@ export class ProductPage {
   protected addToCart(variant: ProductVariant) {
     const product = this.product();
     if (!product || !variant.inStock) return;
-    const added = this.cart.add(variant.id, this.quantity(), {
-      status: 'ok',
-      price: variant.price,
-      salePrice: variant.salePrice,
-      nameAz: product.nameAz,
-      nameEn: product.nameEn,
-      volume: variant.volume,
-      colorAz: variant.colorAz,
-      colorEn: variant.colorEn,
-      colorCode: variant.colorCode,
-    });
+    const added = this.cart.add(variant.id, this.quantity(), variantOffer(product, variant));
     this.cartLimit.set(!added);
   }
 }

@@ -1,0 +1,184 @@
+:host {
+  display: block;
+  height: 100%;
+}
+.product-card {
+  position: relative;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+.media {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 13px;
+  border-radius: 4px;
+  background: var(--tile);
+}
+.media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 13% 11%;
+  object-fit: contain;
+  // Product photos have a white background; multiplying it leaves only the cream tile.
+  mix-blend-mode: multiply;
+  transition: transform 0.42s var(--ease);
+}
+.product-card:hover .media img {
+  transform: scale(1.045);
+}
+.product-card--unavailable .media img {
+  opacity: 0.45;
+  filter: grayscale(0.7);
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 55%;
+  aspect-ratio: 1;
+  border: 1px solid #a8844f75;
+  border-radius: 50%;
+  color: #78562b;
+  font: italic clamp(2rem, 7vw, 5rem)/1 var(--display);
+}
+.label,
+.discount {
+  position: absolute;
+  top: 10px;
+}
+.label {
+  left: 12px;
+  max-width: 62%;
+  font: italic 600 1.06rem/1.25 var(--display);
+}
+.discount {
+  right: 12px;
+  color: var(--gold-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.brand {
+  color: var(--gold-ink);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+h3 {
+  margin: 3px 0 0;
+  font: 600 clamp(19px, 2vw, 23px)/1.15 var(--display);
+}
+// The name link covers the whole card; the action stays above it.
+.product-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+}
+.product-link:focus-visible {
+  outline: none;
+}
+.product-link:focus-visible::after {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 4px;
+}
+.options {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 9px;
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.price strong {
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+.price del {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.limit {
+  margin-top: 6px;
+  color: var(--gold-ink);
+  font-size: 0.86rem;
+}
+.action {
+  display: flex;
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  bottom: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--accent);
+  color: var(--surface);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--ease),
+    background-color 0.25s;
+}
+.action:hover {
+  background: var(--gold-ink);
+}
+.action svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.action span {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+  .action {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .action span {
+    display: inline;
+  }
+  .product-card:is(:hover, :focus-within) .action {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .media img {
+    padding: 16% 11%;
+  }
+  .label,
+  .discount {
+    top: 8px;
+  }
+  .label {
+    left: 9px;
+    font-size: 0.95rem;
+  }
+  .discount {
+    right: 9px;
+  }
+}

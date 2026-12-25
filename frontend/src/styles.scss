@@ -196,6 +196,7 @@ body:has(.cart-panel[open]) {
   --accent: #293223;
   --gold-ink: #805a29;
   --line: #48361430;
+  --tile: radial-gradient(circle at 50% 42%, #fbf6ea, #efe5d2);
   --atelier-light:
     radial-gradient(ellipse at 72% 40%, #faf4e6, transparent 47%),
     linear-gradient(107deg, #eee5d3, #f8f4eb 33%, #f6eddd 68%, #e6d6bc);

@@ -17,6 +17,24 @@
       ]
     },
     {
+      "externalRef": "e2e:rose",
+      "brand": "Best Secret",
+      "nameAz": "Qızılgül ətri",
+      "nameEn": "Rose Perfume",
+      "categoryKeys": ["perfumes"],
+      "audienceCodes": ["women"],
+      "variants": [{ "volume": "50 ml", "price": 90, "inStock": true }]
+    },
+    {
+      "externalRef": "e2e:jasmine",
+      "brand": "Best Secret",
+      "nameAz": "Yasəmən ətri",
+      "nameEn": "Jasmine Perfume",
+      "categoryKeys": ["perfumes"],
+      "audienceCodes": ["women"],
+      "variants": [{ "volume": "50 ml", "price": 70, "inStock": false }]
+    },
+    {
       "externalRef": "e2e:foundation",
       "brand": "Best Secret",
       "nameAz": "Maye tonal krem",
@@ -24,7 +42,8 @@
       "categoryKeys": ["makeup"],
       "audienceCodes": ["women"],
       "variants": [
-        { "colorAz": "Bej", "colorEn": "Beige", "colorCode": "03", "price": 35, "inStock": true }
+        { "colorAz": "Bej", "colorEn": "Beige", "colorCode": "03", "price": 35, "inStock": true },
+        { "colorAz": "Qum", "colorEn": "Sand", "colorCode": "05", "price": 35, "inStock": true }
       ]
     }
   ]

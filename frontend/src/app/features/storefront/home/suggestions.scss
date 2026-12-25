@@ -1,0 +1,105 @@
+.search {
+  position: relative;
+  z-index: 2;
+}
+.hero:has(.suggestions) {
+  z-index: 2;
+}
+.suggestions {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto;
+  text-align: left;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px #38250522;
+}
+#product-suggestions {
+  max-height: min(390px, 45dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.suggestion {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.suggestion + .suggestion,
+.suggestions .more-results {
+  border-top: 1px solid var(--line);
+}
+.suggestion:hover,
+.suggestion[aria-selected='true'] {
+  background: var(--cream);
+}
+.suggestion[aria-selected='true'] {
+  box-shadow: inset 3px 0 var(--gold);
+}
+.suggestion img,
+.initial {
+  height: 48px;
+  width: 48px;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+.initial {
+  display: grid;
+  place-items: center;
+  color: var(--gold-ink);
+  font: italic 500 28px var(--display);
+}
+.suggestion-copy {
+  overflow-wrap: anywhere;
+}
+.suggestion strong {
+  font-weight: 500;
+}
+.suggestion small {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.suggestion-price {
+  text-align: right;
+  font-size: 0.91rem;
+  font-weight: 500;
+}
+.suggestions p,
+.suggestions .more-results {
+  padding: 14px;
+  text-align: center;
+  font-size: 0.91rem;
+  color: var(--gold-ink);
+}
+.suggestions .more-results {
+  background: none;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.suggestions .more-results:hover {
+  background: var(--cream);
+}
+@media (max-width: 600px) {
+  .suggestion {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 9px 10px;
+    font-size: 0.91rem;
+  }
+  .suggestion img,
+  .initial {
+    width: 40px;
+    height: 40px;
+  }
+  .suggestion-price {
+    font-size: 0.82rem;
+  }
+}

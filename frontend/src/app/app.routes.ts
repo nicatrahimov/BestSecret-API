@@ -1,14 +1,13 @@
 import { inject, RESPONSE_INIT } from '@angular/core';
 import { ResolveFn, Route, Routes } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { forkJoin, map, tap } from 'rxjs';
+import { map, tap } from 'rxjs';
 import { Language, readCatalogQuery } from './core/catalog-query';
 import {
   CollectionRoute,
-  ProductState,
+  ProductContent,
   StorefrontApi,
   StorefrontData,
-  StoreSettings,
 } from './core/storefront-api';
 
 function updateResponseStatus(response: ResponseInit | null, status: string | undefined) {
@@ -46,13 +45,12 @@ const loadStorefront: ResolveFn<StorefrontData> = (route) => {
     );
 };
 
-const loadProduct: ResolveFn<{ state: ProductState; settings: StoreSettings | null }> = (route) => {
+const loadProduct: ResolveFn<ProductContent> = (route) => {
   const response = inject(RESPONSE_INIT);
-  const api = inject(StorefrontApi);
-  return forkJoin({
-    state: api.productPage(route.paramMap.get('slug') ?? ''),
-    settings: api.settings(),
-  }).pipe(tap((content) => updateResponseStatus(response, content.state.status)));
+  const language: Language = route.data['language'] === 'en' ? 'en' : 'az';
+  return inject(StorefrontApi)
+    .productContent(route.paramMap.get('slug') ?? '', language)
+    .pipe(tap((content) => updateResponseStatus(response, content.state.status)));
 };
 
 function storefront(
